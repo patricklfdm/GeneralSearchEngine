@@ -3,7 +3,7 @@
 Status: source audit implemented; native qualification and Phase 3 remain OPEN.
 
 The [witness plan](phase3-coverage-witnesses.json) associates all twelve Phase 3
-requirements with twenty-two specific candidate witnesses in the existing twelve
+requirements with twenty-four specific candidate witnesses in the existing twelve
 hosted subsets. A witness names its original archive, complete history set,
 reader suite/stage, exact negative case and expected rejection reason. It also
 states its limited scope and the remaining work for the requirement. These are
@@ -29,6 +29,22 @@ twenty-first and twenty-second. The byte-pressure witness requires both real
 refusal modes and the complete-source positive control from the same original
 learner history before its exact negative result can count. None of these
 associations splits an original. The source inspector itself runs no job or workload.
+
+Two resource witnesses use the complete carried SOURCE-count refusal histories.
+The INTENT/halt case checks the reason the receiver refused an extra SOURCE.
+The FINAL/SIGKILL case checks that the temporary CONTROL allocation was returned
+and the surviving charges match the original resource ledger. Each owning
+reader needs both process lifetimes, admitted recovery and all 280 negative
+results before its selected outcome can enter the report.
+
+On December 10 both original ZIPs and both verifier ZIPs from run 43653110389,
+attempt 1, matched their GitHub artifact digests. Independent replay on those
+originals recovered the same six probes per history across three nodes and two
+process lifetimes. All twelve refusal mutations per original produced the
+recorded reasons. The earlier hosted reader ran the complete 280 checks per
+history. The [historical replay record](phase3-evidence/source-count-refusal-witnesses-b23242fa.json)
+binds these observations to source `b23242fa`. Final-source acceptance still
+requires both original-first replays in the full cohort.
 
 | Source unit | Required boundary |
 | --- | --- |
@@ -78,7 +94,7 @@ and does not replace original physical replay.
 The cohort retains `coverage-plan.json` and incremental
 `witness-observations.json`. Only after all original replays, owning aggregates
 and final inventory/source checks succeed does it write `coverage.json`, with
-separate rejection and not-applicable counts for all twenty-two witnesses. Its
+separate rejection and not-applicable counts for all twenty-four witnesses. Its
 status remains `PARTIAL`; observing every candidate does not close a requirement
 or qualify the frozen S/N matrix. A replay failure preserves earlier diagnostics
 without retrying the original. See the
@@ -118,7 +134,7 @@ unselected negatives, stage collisions, conditional applicability, scope
 promotion, deterministic read-only inspection and preservation of failed output.
 See the [development receipt](phase3-evidence/coverage-witnesses.json).
 
-The complete integration test now explicitly requires all twenty-two witnesses.
+The earlier complete integration test explicitly required all twenty-two witnesses.
 It also rejects a byte-pressure witness whose original lacks the positive
 control, substitutes another refusal, loses same-original recovery or reports
 an unrelated negative reason. These are synthetic integration checks; current

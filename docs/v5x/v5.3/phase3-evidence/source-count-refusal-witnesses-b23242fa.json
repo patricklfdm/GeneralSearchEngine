@@ -1,0 +1,131 @@
+{
+  "source": "b23242fae2f55acee96bbdffdf3993bb82a14c2a",
+  "workflow": ".github/workflows/v53-carried-transition-histories.yml",
+  "run": "43653110389",
+  "attempt": "1",
+  "reviewDate": "2026-12-10",
+  "scope": "historical-original-source-count-refusal-replay",
+  "candidateWitnessPlanSha256": "79ad64b7d67d915f6e8d8517d75231f00efa3b4748bd8c3ac9ba5cbedf8b5143",
+  "sourceCatalogueSha256": "8f1dd60e7310a3dd2c739bae3c500ebd95ae74188ede02531922463aff7631fa",
+  "combinedPeakResourcesQualified": false,
+  "finalSourceCohortQualified": false,
+  "phase3Complete": false,
+  "members": [
+    {
+      "case": "final-application-kill-source-refusal",
+      "artifacts": {
+        "raw": {
+          "id": 14139323812,
+          "zipBytes": 38017699,
+          "sha256": "cf2d3a1fcc1180e81de1f3ef4c01cb64b72eca5688eb185b2a1371201f361299"
+        },
+        "verified": {
+          "id": 14143676905,
+          "zipBytes": 119977,
+          "sha256": "324298c60a9a46834915f6a7e0b085587a2341009482111df6371738e964cd9c"
+        }
+      },
+      "hostedNegativeChecks": 280,
+      "independentlyReplayedRefusalChecks": 12,
+      "originalInventorySha256": "adf028ba035477c3a2dc2f7f88c08ed441a4a4ba18c8cc6efb42e62221e57999",
+      "localRefusalReplaySha256": "db574eaeba6f77c8aa35b3e4814240260ae620da5cc683c4721df673b84301c9",
+      "nodesByLifetime": {
+        "1": [
+          "node-1",
+          "node-2",
+          "node-3"
+        ],
+        "2": [
+          "node-1",
+          "node-2",
+          "node-3"
+        ]
+      },
+      "nonemptyPhysicalOwnerCounts": {
+        "APPLICATION": 7,
+        "GENERATION": 2,
+        "SOURCE": 6
+      },
+      "temporaryControlReturned": true,
+      "originalChargesPreserved": true,
+      "admittedRecoveryCompleted": true,
+      "witness": {
+        "id": "final-kill-source-count-recovery",
+        "requirement": "3E-resources",
+        "cohort": "carried-transition-histories",
+        "unit": "final-application-kill-source-refusal",
+        "histories": [
+          "final-application-kill-source-refusal"
+        ],
+        "selector": {
+          "suite": "source-refusal",
+          "case": "altered-usage",
+          "variant": "default"
+        },
+        "condition": "always",
+        "outcome": "REJECTED",
+        "reason": "resource transitions derived usage",
+        "rawArchiveSha256": "35b9ddffb2a4ee8c437054710e2aaf305497b07e83865096c88be934609f8576",
+        "owningReplaySha256": "5b0a4b0b0d5c1cfd1a71e16738c60efc818668f99ee716973b9fe83ff8d21e2d"
+      }
+    },
+    {
+      "case": "intent-application-halt-source-refusal",
+      "artifacts": {
+        "raw": {
+          "id": 14139432705,
+          "zipBytes": 38970173,
+          "sha256": "8b09c898c0e66576c9190f80aadd6a6d67c77a2e2aaf420b39fea09a4ae64c99"
+        },
+        "verified": {
+          "id": 14143168290,
+          "zipBytes": 120630,
+          "sha256": "b00500175bb265175b8b09bfeaa90eb797617ecd3e85a9921fe9317d952c68da"
+        }
+      },
+      "hostedNegativeChecks": 280,
+      "independentlyReplayedRefusalChecks": 12,
+      "originalInventorySha256": "5989ae47476dd4574cc5c3b0611daf25c83865b24fbcc5bde65bf5195b3cd71b",
+      "localRefusalReplaySha256": "3605832f83c0558951f2543f95a0f258d7ab7af5e7f1bae732d805612d32b772",
+      "nodesByLifetime": {
+        "1": [
+          "node-1",
+          "node-2",
+          "node-3"
+        ],
+        "2": [
+          "node-1",
+          "node-2",
+          "node-3"
+        ]
+      },
+      "nonemptyPhysicalOwnerCounts": {
+        "APPLICATION": 7,
+        "GENERATION": 2,
+        "SOURCE": 6
+      },
+      "temporaryControlReturned": true,
+      "originalChargesPreserved": true,
+      "admittedRecoveryCompleted": true,
+      "witness": {
+        "id": "intent-halt-source-count-refusal",
+        "requirement": "3E-resources",
+        "cohort": "carried-transition-histories",
+        "unit": "intent-application-halt-source-refusal",
+        "histories": [
+          "intent-application-halt-source-refusal"
+        ],
+        "selector": {
+          "suite": "source-refusal",
+          "case": "wrong-rejection",
+          "variant": "default"
+        },
+        "condition": "always",
+        "outcome": "REJECTED",
+        "reason": "native refusal exact scope",
+        "rawArchiveSha256": "4abd092286cccc2a4c8307656084bf06125d6fd6bbcd58a0fb94f4e8473c7b16",
+        "owningReplaySha256": "f2982397f94c44fb125f647ca48e8a525288d2d186e8a1cfe949a9e78766ada2"
+      }
+    }
+  ]
+}

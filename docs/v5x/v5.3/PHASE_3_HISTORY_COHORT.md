@@ -8,7 +8,7 @@ tests are synthetic; final-source execution, resource/coverage closure and
 Phase 3 acceptance remain OPEN.
 
 [Candidate witness observations](PHASE_3_COVERAGE_WITNESSES.md) now bind
-twenty-two exact selectors to actual owning replay results and original archives.
+twenty-four exact selectors to actual owning replay results and original archives.
 The complete result remains PARTIAL, with applicability reported separately.
 
 Status: offline original replay entry implemented; Phase 3 remains OPEN.

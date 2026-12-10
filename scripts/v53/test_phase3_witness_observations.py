@@ -72,9 +72,9 @@ class WitnessObservationsTest(unittest.TestCase):
         groups = dict.fromkeys((v['cohort'], v['executionGroup']) for v in self.plan['witnesses'])
         return [v for name, group in groups for v in self.observe(name, group)]
 
-    def test_all_twenty_two_witnesses_use_actual_owning_output_shapes(self):
+    def test_all_witnesses_use_actual_owning_output_shapes(self):
         result = w.finish(self.plan, self.all_observations())
-        self.assertEqual(22, result['rejected'] + result['notApplicable'])
+        self.assertEqual(24, result['rejected'] + result['notApplicable'])
         self.assertEqual(3, result['notApplicable'])
         self.assertEqual('PARTIAL', result['status'])
         self.assertTrue(all(result[k] is False for k in ('phase3Complete','runtimeQualified','frozenScenarioCoverageQualified')))
@@ -103,6 +103,37 @@ class WitnessObservationsTest(unittest.TestCase):
         rows = self.all_observations()
         with self.assertRaisesRegex(ValueError, 'complete observed set'):
             w.finish(self.plan, [v for v in rows if v['id'] != row['id']])
+
+    def test_source_refusal_witnesses_bind_each_recovered_original(self):
+        name = 'carried-transition-histories'
+        cases = {
+            'intent-application-halt-source-refusal': ('wrong-rejection', 'native refusal exact scope'),
+            'final-application-kill-source-refusal': ('altered-usage', 'resource transitions derived usage'),
+        }
+        for case, (mutation, reason) in cases.items():
+            with self.subTest(case=case):
+                value, originals = self.fixture(name, case)
+                rows = self.observe(name, case, value, originals)
+                self.assertEqual(1, len(rows))
+                row = rows[0]
+                self.assertEqual(('3E-resources', [case], 'REJECTED', reason),
+                                 (row['requirement'], row['histories'], row['outcome'], row['reason']))
+                self.assertEqual(dict(suite='source-refusal', case=mutation, variant='default'), row['selector'])
+                self.assertEqual(value['rawArchiveSha256'], row['rawArchiveSha256'])
+                self.assertEqual(w.digest(w.encoded(value)), row['owningReplaySha256'])
+
+                for change in (lambda r: r.update(admittedRecoveryCompleted=False),
+                               lambda r: r.update(probes=[p for p in r['probes'] if p['life'] == 1]),
+                               lambda r: r['probes'][-1].update(originalChargesPreserved=False)):
+                    invalid = deepcopy(value)
+                    change(invalid['member']['qualification']['refusals'])
+                    with self.assertRaisesRegex(ValueError, 'refusal capture'):
+                        self.observe(name, case, invalid, originals)
+                changed = deepcopy(value)
+                negatives = changed['member']['qualification']['negatives']
+                next(n for n in negatives if n['suite'] == 'source-refusal' and n['case'] == mutation)['reason'] = 'other rejection'
+                with self.assertRaisesRegex(ValueError, 'refusal capture exact negative vector'):
+                    self.observe(name, case, changed, originals)
 
     def test_absent_adoption_is_retained_and_never_counted_as_rejection(self):
         result = self.observe('profiles', '3-ADD')

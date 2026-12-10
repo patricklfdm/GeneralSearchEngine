@@ -430,9 +430,41 @@
           "reason": "joint process original resource observations",
           "condition": "always",
           "scope": "Actual process resource observations across the same lease, crash, recovery and continuation; not a combined peak claim."
+        },
+        {
+          "id": "intent-halt-source-count-refusal",
+          "cohort": "carried-transition-histories",
+          "unit": "intent-application-halt-source-refusal",
+          "histories": [
+            "intent-application-halt-source-refusal"
+          ],
+          "selector": {
+            "suite": "source-refusal",
+            "case": "wrong-rejection",
+            "variant": "default"
+          },
+          "reason": "native refusal exact scope",
+          "condition": "always",
+          "scope": "The native receiver rejects an extra SOURCE at the ownership count limit in the carried INTENT halt and recovery history. Substituting a byte-capacity rejection invalidates that evidence."
+        },
+        {
+          "id": "final-kill-source-count-recovery",
+          "cohort": "carried-transition-histories",
+          "unit": "final-application-kill-source-refusal",
+          "histories": [
+            "final-application-kill-source-refusal"
+          ],
+          "selector": {
+            "suite": "source-refusal",
+            "case": "altered-usage",
+            "variant": "default"
+          },
+          "reason": "resource transitions derived usage",
+          "condition": "always",
+          "scope": "In the carried FINAL SIGKILL and recovery history, the receiver returns temporary CONTROL and preserves the original charges. The replay derives usage from both process lifetimes."
         }
       ],
-      "openWork": "The full simultaneous runtime maximum, admitted FINAL/recovery, stable DATA after exhaustion and remaining missing/torn resource mutations are still open."
+      "openWork": "Final-source replay of both SOURCE-count refusals, simultaneous byte maxima, stable DATA after exhaustion and the remaining missing/torn resource mutations are still required."
     },
     {
       "id": "3E-coverage",
