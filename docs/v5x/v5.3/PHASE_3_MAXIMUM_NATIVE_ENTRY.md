@@ -429,3 +429,29 @@ floor reservation, the most frequent physical inspection caller was
 `MembershipFloorFiles.checkAfterCurrent`. The corrected receivers still
 exceeded three 300-second intervals before allowing for TCP delivery.
 [Comparison, profile and original archive](phase3-evidence/installed-prefix-receiver-replay-48611461841.json)
+
+### Paired physical image checks
+
+Commit `87ce971d` compares two copies with the same expected application
+digest in 64 KiB blocks. It reads both descriptors to EOF, hashes the common
+bytes, and checks both original inode bindings. An unpaired image receives
+an independent digest check. Each inventory walk starts fresh. The selected
+and inactive generations can share this walk when the journal checks both.
+
+| Restored initial BARRIER | Before paired checks | After paired checks | Margin to 900 s |
+| --- | ---: | ---: | ---: |
+| node-2 | 959.563 s | 782.530 s | 117.470 s |
+| node-3 | 961.273 s | 780.860 s | 119.140 s |
+
+Both receivers returned the original ACK, used the same reverse calls and
+reopened the original durable vote. The timer covers receiver maintenance
+through the checked ACK on two local cores with in-process transfers.
+The 900-second reference is the sum of three 300-second RPC intervals.
+Actual TCP retries and end-to-end capture still require native qualification.
+
+In a separate diagnostic, each old voter resumed from the archived joint cut
+at index 9 in run `44854501978`. Sequential maintenance and voting on the
+local machine returned the recorded ACKs for FINAL at index 10. This
+diagnostic used the JDK's default SHA settings. Its times are recorded
+separately from the concurrent BARRIER results.
+[Source bindings, timings, regressions and archive digest](phase3-evidence/paired-image-receiver-replay-48611461841.json)

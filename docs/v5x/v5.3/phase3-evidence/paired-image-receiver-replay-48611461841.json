@@ -1,0 +1,183 @@
+{
+  "scope": "WSL diagnostics. Initial BARRIER used two concurrent receivers on original restored files and requests with in-process reverse services. FINAL used sequential receivers from a separate failed run with the archived ACCEPT readdressed to each original recipient.",
+  "paidRun": "48611461841",
+  "paidConclusion": "failure",
+  "correctedSource": "87ce971d957ff05e9a6930173b74ff1a0b7db755",
+  "sourceFiles": {
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipBasisSources.java": "1994c643aa4e3e2844efad31e37cd8da6e67f414f24c374a7f8bf3079a2bc1e8",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipCurrentGeneration.java": "78b7fd8f137ecd3f054943a7b57ff044caafd2754046fd58c540df495df24728",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipFloorFiles.java": "1b85f1e3eaf825da4e4ca506577d7d287790614915e57c04c288255a4f00d945",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGenerationFiles.java": "50176ae8e94185869892469ff26e76ef9123d0178368a3886677d1a550a9fd2c",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGrantJournal.java": "8ed185a188d3e5512808824b52b6c71766829450512d0f386d62a120f8010f3b",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipImageChecks.java": "0ed01e564862955bde80d9356d736456a951c8d5a02ae3cce9c152d9646dee7c"
+  },
+  "negativeControls": {
+    "uncorruptedMethods": 3,
+    "rejectedMutations": [
+      "missing-comparison",
+      "missing-digest",
+      "missing-singleton",
+      "missing-second-inode"
+    ],
+    "originalSha256": "0ed01e564862955bde80d9356d736456a951c8d5a02ae3cce9c152d9646dee7c"
+  },
+  "junitCases": {
+    "V53BasisSourcesTest": 9,
+    "V53CaptureInventoryTest": 9,
+    "V53FloorTest": 9,
+    "V53PartialJointFloorTest": 16,
+    "V53PinnedFloorTest": 9,
+    "V53NativeVotingTest": 5,
+    "V53GenerationCopyFaultTest": 4,
+    "V53GenerationCopyTest": 4,
+    "V53MaintenanceRoundTest": 2,
+    "V53NativeCampaignFenceTest": 4,
+    "V53ImageChecksTest": 3,
+    "V53MembershipTransportTest": 13,
+    "V53TransportAttemptTest": 4,
+    "V53TransportConnectionTest": 3,
+    "V53NativeDispatchTimingTest": 3
+  },
+  "barrier": [
+    {
+      "node": "node-2",
+      "request": "fa4ca7f457ceb00172197e1025c0c515ae13e0d73502920dd94ab9f9b775df24",
+      "ack": "3763e57ea782855eda08cf53c3e3bded4c3d23982413249b20dd3055f284351d",
+      "vote": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+      "reverseCalls": [
+        {
+          "count": 6,
+          "operation": "accept node-1 CHUNK"
+        },
+        {
+          "count": 3,
+          "operation": "accept node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-1 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-1 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-3 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-3 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-3 TRANSFER_COMMIT"
+        }
+      ],
+      "frozenReceiverMs": 1197566,
+      "priorReceiverMs": 959563,
+      "pairedReceiverMs": 782530,
+      "pairedMaintenanceMs": 676493,
+      "pairedAcceptMs": 104946,
+      "headroomTo900sMs": 117470
+    },
+    {
+      "node": "node-3",
+      "request": "c03d72de3946e22ddb33aece303aff7e61848c49695a5b9db341e5d76de4007f",
+      "ack": "068e5485f290ba122e6ade5e5e905906b027f777349bd180e301abb4260d0796",
+      "vote": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+      "reverseCalls": [
+        {
+          "count": 6,
+          "operation": "accept node-1 CHUNK"
+        },
+        {
+          "count": 3,
+          "operation": "accept node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-1 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-1 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-2 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-2 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-2 TRANSFER_COMMIT"
+        }
+      ],
+      "frozenReceiverMs": 1195996,
+      "priorReceiverMs": 961273,
+      "pairedReceiverMs": 780860,
+      "pairedMaintenanceMs": 676372,
+      "pairedAcceptMs": 103382,
+      "headroomTo900sMs": 119140
+    }
+  ],
+  "final": {
+    "sourceRun": "44854501978",
+    "originalInventorySha256": "c296745de20669a7e98ae01cd5d5e1614287770a6e42b5e9df7c0f007b3c08f5",
+    "voters": {
+      "node-2": {
+        "ack": "a734686daee3f3b668bb458d6b0cfedc26a3aed4b55dc9f355a4a0d73bfc63d3",
+        "node": "node-2",
+        "originalAcceptance": "21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3",
+        "request": "bb9ab3f534d31a94dc0bdefd3096c884c30fc86d27c59e8e42f8ac44aafae3aa",
+        "timingNanos": {
+          "maintenance": 123642253103,
+          "accept": 18593949898
+        }
+      },
+      "node-3": {
+        "ack": "c7bcbea204370441a30d89b6183624396ecec2293e9257fddc815eeff166e404",
+        "node": "node-3",
+        "originalAcceptance": "21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3",
+        "request": "4651f21a8d6000add76a807faf6e545d15d3c4b7b2dc260eee696f1fa60d114c",
+        "timingNanos": {
+          "maintenance": 126356617320,
+          "accept": 18804085126
+        }
+      }
+    },
+    "sequential": true,
+    "sha256Intrinsics": "local JDK default"
+  },
+  "qualification": false,
+  "archive": {
+    "name": "paired-original-images.zip",
+    "bytes": 56194051,
+    "sha256": "30e2fb4fe1aee0a953af274983f1da5605084984a361a0463683d421357641e2"
+  },
+  "backupDirectory": "v53-maximum-native-48611461841-1",
+  "offHostRecheckedSha256": "30e2fb4fe1aee0a953af274983f1da5605084984a361a0463683d421357641e2",
+  "barrierEnvironment": {
+    "jdk": "Temurin 21.0.12+8",
+    "cpuAffinity": [
+      8,
+      10
+    ],
+    "activeProcessorCount": 2,
+    "sha256Intrinsics": false,
+    "rpcSeconds": 300,
+    "nativeRoundSeconds": 72000
+  },
+  "testFixture": "The initial inode test tried to acquire a lock on a nonempty file. The corrected fixture acquires the lock on an empty original and writes the test image through the owner. The first log and the corrected reports are archived."
+}
