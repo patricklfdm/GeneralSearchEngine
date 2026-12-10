@@ -10,15 +10,26 @@ compute/disk comparison; transfer charges and runtime can change the total.
 
 Use one on-demand `e2-standard-8` VM (8 vCPU / 32 GiB), Ubuntu 24.04 x86-64,
 32 GiB boot disk and 1,024 GiB `pd-balanced` workspace. Proposed region is
-`us-central1`, consistent with the estimate. The existing experimental project's
-`us-west4` subnet cannot be attached in this region. Before authorization, select
+`us-central1`, consistent with the estimate. A `us-west4` subnet
+cannot be attached in this region. Before authorization, select
 an existing approved regional subnet or review a new dedicated subnet; do not
 silently alter the V5.2 network. Zone/quota, image identity, network access and
-the final price remain deployment prerequisites. The
-[November 16 prelaunch review](PHASE_3_PRELAUNCH_REVIEW.md) now resolves the
-catalogue and identifies two corrections: SSD quota is only 500 GiB (1056 GiB
-needed), and default networking has unrestricted inbound SSH/RDP. Request 2048
-GiB SSD quota and use the dedicated network below; neither change was applied.
+the final price remain deployment prerequisites. Collect project, quota,
+image and network inventory in `gse-research-517101`
+(project number `702475729168`) before creating the runner. The
+[November 16 prelaunch review](PHASE_3_PRELAUNCH_REVIEW.md) measured the retired
+project. This topology needs 1056 GiB of available regional SSD quota and a
+dedicated network with IAP-only SSH.
+
+On December 10 the regional catalogue reported 2,048 GiB of unused SSD quota
+and 24 available E2 vCPUs. The project-wide CPU quota had 12 vCPUs available.
+Queries for the planned VM, disks, network, subnet and firewall returned zero
+matches. GitHub listed only the V5.2 runner. Recheck these observations before
+creating the V5.3 host.
+
+The dated launch scripts and receipts under `target/v53-*` belong to their
+original campaign and contain its project and physical resource IDs. Start a
+fresh inventory for this project before using the deployment templates below.
 
 No application service account, WIF credential or production secret belongs on
 this runner. It executes local multi-process qualification and uploads evidence
@@ -35,11 +46,11 @@ already present, inspect its ID/ownership rather than reusing or deleting it.
 Existing networks and firewall rules are not edited.
 
 ```bash
-export V53_PROJECT=gse-benchmark
+export V53_PROJECT=gse-research-517101
 export V53_SUBNET=gse-v53-large-us-central1
-export V53_IMAGE=ubuntu-2404-noble-amd64-v20261105
+export V53_IMAGE=ubuntu-2404-noble-amd64-v20261205
 
-# Recheck image numeric ID 1892012953239034119 and READY/X86_64 before creation.
+# Recheck image numeric ID 6594558923233974588 and READY/X86_64 before creation.
 gcloud compute images describe "$V53_IMAGE" --project=ubuntu-os-cloud \
   --format='json(name,id,status,architecture,deprecated)'
 
@@ -54,6 +65,11 @@ gcloud compute firewall-rules create gse-v53-large-iap \
   --direction=INGRESS --action=ALLOW --rules=tcp:22 \
   --source-ranges=35.235.240.0/20 --target-tags=gse-v53-large-evidence
 ```
+
+The December 10 catalogue marked the November 5 image deprecated and identified
+the December 5 image above as its replacement. The replacement was READY on
+x86-64. The offline preflight checks its exact name, numeric ID, publisher URL,
+status and deprecation field. A new catalogue observation is required before launch.
 
 Keep the exact image name/ID in the deployment receipt. If its observation
 changes, refresh and review the plan; do not silently select a moving family.

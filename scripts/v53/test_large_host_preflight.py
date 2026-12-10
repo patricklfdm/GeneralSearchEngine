@@ -10,12 +10,12 @@ from . import large_host_preflight as p
 def fixture():
     def quotas(**values):
         return [dict(metric=k, limit=v, usage=0) for k, v in values.items()]
-    name = 'ubuntu-2404-noble-amd64-v20261105'
+    name = p.IMAGE_NAME
     return dict(project=dict(name=p.PROJECT, quotas=quotas(CPUS_ALL_REGIONS=32, NETWORKS=5, FIREWALLS=100)),
                 region=dict(name=p.REGION, status='UP', quotas=quotas(E2_CPUS=24, SSD_TOTAL_GB=2048,
                             DISKS_TOTAL_GB=4096, IN_USE_ADDRESSES=8, INSTANCES=24)),
                 machine=dict(name=p.MACHINE, zone=p.ZONE, guestCpus=8, memoryMb=32768),
-                image=dict(name=name, id='123', architecture='X86_64', status='READY',
+                image=dict(name=name, id=p.IMAGE_ID, architecture='X86_64', status='READY',
                     selfLink='https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/'+name))
 
 
@@ -52,10 +52,16 @@ class LargeHostPreflightTest(unittest.TestCase):
         for section, key, value in [('project','name','elsewhere'), ('region','status','DOWN'),
                 ('machine','zone','us-west4-a'), ('machine','memoryMb',8192),
                 ('image','architecture','ARM64'), ('image','status','PENDING'),
-                ('image','id',''), ('image','selfLink','https://example.invalid/image'),
+                ('image','id','1892012953239034119'), ('image','id',''), ('image','selfLink','https://example.invalid/image'),
                 ('image','deprecated',dict(state='DEPRECATED'))]:
             data = fixture(); data[section][key] = value
             with self.subTest(section=section, key=key): self.assertEqual('BLOCKED', p.inspect(data)['status'])
+
+    def test_other_ready_image_from_same_family_cannot_replace_reviewed_image(self):
+        data = fixture()
+        old_name = 'ubuntu-2404-noble-amd64-v20261105'
+        data['image'].update(name=old_name, selfLink=data['image']['selfLink'].replace(p.IMAGE_NAME, old_name))
+        self.assertEqual('BLOCKED', p.inspect(data)['status'])
 
     def test_offline_files_are_hashed_without_mutating_inventory(self):
         with tempfile.TemporaryDirectory() as temp:

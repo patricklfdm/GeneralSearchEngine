@@ -10,10 +10,12 @@ import json
 import math
 from pathlib import Path
 
-PROJECT = 'gse-benchmark'
+PROJECT = 'gse-research-517101'
 REGION = 'us-central1'
 ZONE = 'us-central1-a'
 MACHINE = 'e2-standard-8'
+IMAGE_NAME = 'ubuntu-2404-noble-amd64-v20261205'
+IMAGE_ID = '6594558923233974588'
 BOOT_GIB = 32
 WORK_GIB = 1024
 FILES = ('project', 'region', 'machine', 'image')
@@ -42,9 +44,9 @@ def inspect(values):
           machine.get('guestCpus') == 8 and machine.get('memoryMb') == 32768, machine)
     expected_image = 'https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/'
     name = image.get('name', '')
-    check('image', name.startswith('ubuntu-2404-noble-amd64-v') and
+    check('image', name == IMAGE_NAME and
           image.get('selfLink') == expected_image + name and
-          str(image.get('id', '')).isdigit() and image.get('architecture') == 'X86_64' and
+          image.get('id') == IMAGE_ID and image.get('architecture') == 'X86_64' and
           image.get('status') == 'READY' and not image.get('deprecated'), image)
     for metric, required in (('E2_CPUS', 8), ('SSD_TOTAL_GB', BOOT_GIB + WORK_GIB),
                              ('IN_USE_ADDRESSES', 1), ('INSTANCES', 1)):
