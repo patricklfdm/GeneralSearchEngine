@@ -1,0 +1,76 @@
+{
+  "scope": "Local in-process concurrent receivers on restored max-image voters with calibrated SHA throughput",
+  "cloudRun": "48611461841",
+  "cloudSource": "ea9ba4061c020fa40b2439e214298104d2cc66cd",
+  "case": "initial BARRIER, index 1",
+  "resourceOwner": "77 restored files, separate directories, same pinned starting state",
+  "productionSourceFiles": {
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGenerationMaintenance.java": "43ba015a5c8400e3f237ec1eac74ff8e8f415547af72b4b09a5bcf55770e6fd1",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGrantJournal.java": "10002435ad7866e8bce83bc394be714d14ebcabebad67c5904ea7873cbb341a6",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipSourcePull.java": "58b8feb4e4fff6f028cf6f5da7eb2c2e9f2bf39d7043745441baa78dab111388",
+    "general-search-engine-replication/src/test/java/io/github/patricklfdm/generalsearch/replication/V53NativeVotingTest.java": "e7b24e2ed33a203e5e072b530403fb17edb3eb57ce89032ccf4a6ec9209d5add"
+  },
+  "voters": [
+    {
+      "node": "node-2",
+      "request": "fa4ca7f457ceb00172197e1025c0c515ae13e0d73502920dd94ab9f9b775df24",
+      "ack": "3763e57ea782855eda08cf53c3e3bded4c3d23982413249b20dd3055f284351d",
+      "vote": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+      "original": {
+        "maintenanceMillis": 1089848,
+        "acceptMillis": 106578,
+        "receiverMillis": 1197566
+      },
+      "candidate": {
+        "maintenanceMillis": 861885,
+        "acceptMillis": 96570,
+        "receiverMillis": 959563
+      },
+      "secondsBeyondThreeRpcIntervals": 59.563
+    },
+    {
+      "node": "node-3",
+      "request": "c03d72de3946e22ddb33aece303aff7e61848c49695a5b9db341e5d76de4007f",
+      "ack": "068e5485f290ba122e6ade5e5e905906b027f777349bd180e301abb4260d0796",
+      "vote": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+      "original": {
+        "maintenanceMillis": 1090227,
+        "acceptMillis": 104658,
+        "receiverMillis": 1195996
+      },
+      "candidate": {
+        "maintenanceMillis": 865024,
+        "acceptMillis": 95143,
+        "receiverMillis": 961273
+      },
+      "secondsBeyondThreeRpcIntervals": 61.273
+    }
+  ],
+  "sourceFilesSha256": "49c341f710d926ba53d5eab3ba83a1e4d1fc7799dd60639bdd82d6d4c60b45c4",
+  "wire": "one original request per voter, in-process reverse services; ACK timings exclude TCP delivery",
+  "coldVotesVerified": true,
+  "qualification": false,
+  "regressions": {
+    "V53GenerationCopyFaultTest": 4,
+    "V53GenerationCopyTest": 4,
+    "V53MaintenanceRoundTest": 2,
+    "V53NativeCampaignFenceTest": 4,
+    "V53NativeVotingTest": 5
+  },
+  "archive": {
+    "name": "complete-local-receivers.zip",
+    "sha256": "c072c8524548fc5678b1aa6ae5e1516aee7d720d3ff6022fdfa63aef22111ba5",
+    "bytes": 1171203
+  },
+  "phase3Complete": false,
+  "candidateCommit": "a83f4825b1847fa8f14d438e78242532e6ab340f",
+  "confirmedSameReverseOperations": true,
+  "candidateFloorProfile": {
+    "durationSeconds": 180,
+    "membershipExecutionSamples": 32572,
+    "sha2CompressLeafSamples": 32421,
+    "topPhysicalInspectCaller": "MembershipFloorFiles.checkAfterCurrent",
+    "topCallerSamples": 11179,
+    "recordingSha256": "67651adce61f52f68dfd90fe5fb627644748c3cf8d66abf4eee8499550edd6fd"
+  }
+}

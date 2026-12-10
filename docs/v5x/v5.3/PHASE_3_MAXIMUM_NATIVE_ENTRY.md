@@ -412,3 +412,20 @@ outgoing offer on each trial, using both guards on the first and fourth trials
 and the installed permit on the two middle trials. The complete
 receiver still needs to acquire its floor, persist the vote and return the ACK
 within the sender's retry window. [First-offer comparison and guard regression](phase3-evidence/installed-prefix-comparison-48611461841.json)
+
+Both local receivers subsequently returned the exact same ACK on the original
+and corrected classes, issued the same reverse operations, drained their leases
+and reopened the same durable vote. The time starts when both restored
+receivers enter maintenance and ends when each ACK has been checked.
+
+| Voter | Frozen source | Installed-prefix change | Time over 900 s after change |
+| --- | ---: | ---: | ---: |
+| node-2 | 1,197.566 s | 959.563 s | 59.563 s |
+| node-3 | 1,195.996 s | 961.273 s | 61.273 s |
+
+These local runs used in-process reverse transfers. Nineteen targeted tests
+passed at the corrected source. In a separate three-minute sample starting at
+floor reservation, the most frequent physical inspection caller was
+`MembershipFloorFiles.checkAfterCurrent`. The corrected receivers still
+exceeded three 300-second intervals before allowing for TCP delivery.
+[Comparison, profile and original archive](phase3-evidence/installed-prefix-receiver-replay-48611461841.json)
