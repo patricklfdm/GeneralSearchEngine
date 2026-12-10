@@ -1,0 +1,250 @@
+{
+  "scope": "Local five-node before-network TCP replay of the initial BARRIER",
+  "paidRun": "48611461841",
+  "source": "218bda39759c86f78a04938e28d88c1bf3d3eb9c",
+  "sourceFiles": {
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipCurrentGeneration.java": "5e9680aaab9d9e4ac304bcec0fd2c2d1aa9fa139ab43938bb11e423db33d7911",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGrantJournal.java": "45f0dc7a001f9028c6acea31d7add3b21a03b4c9e9b8be094eda0519f19ea3db",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipBasisSources.java": "fa4f58a8072982cf23b54f6d4ff8fa0656881610654e67ce9d545befcedf3d07",
+    "general-search-engine-replication/src/test/java/io/github/patricklfdm/generalsearch/replication/V53NativeVotingTest.java": "f4c3b14fb2c0f7b9d94a6266aaf7f638a6070331113c2fb16a8fc9a324b368db"
+  },
+  "restoredFiles": 90,
+  "inputInventorySha256": "aa7ab2b470bb42ac15be4dcbeebf5950435083e4652ed598a903b41a3ccbdb03",
+  "rpcSeconds": 300,
+  "roundBudgetHours": 20,
+  "calibration": "WSL loopback, two CPUs, SHA-256 intrinsics disabled",
+  "before": "FAIL",
+  "beforeMilestonesMs": {
+    "node-2": {
+      "FLOOR_RESERVED": 430272,
+      "FLOOR_COPIES_FORCED": 512865,
+      "FLOOR_BEFORE_RETURN": 525205,
+      "RETIREMENT_BEFORE_RETURN": 647027,
+      "FLOOR_RELEASE_CLEARED": 760256,
+      "ACCEPT_PARENT_FORCED": 909206
+    },
+    "node-3": {
+      "FLOOR_RESERVED": 429722,
+      "FLOOR_COPIES_FORCED": 512324,
+      "FLOOR_BEFORE_RETURN": 524673,
+      "RETIREMENT_BEFORE_RETURN": 646593,
+      "FLOOR_RELEASE_CLEARED": 759640,
+      "ACCEPT_PARENT_FORCED": 904573,
+      "ACCEPT_ACK_BEFORE_RETURN": 911708
+    }
+  },
+  "afterMilestonesMs": {
+    "node-2": {
+      "FLOOR_RESERVED": 389209,
+      "FLOOR_COPIES_FORCED": 467350,
+      "FLOOR_BEFORE_RETURN": 479683,
+      "RETIREMENT_BEFORE_RETURN": 594209,
+      "FLOOR_RELEASE_CLEARED": 685123,
+      "ACCEPT_PARENT_FORCED": 767622,
+      "ACCEPT_ACK_BEFORE_RETURN": 771311
+    },
+    "node-3": {
+      "FLOOR_RESERVED": 388974,
+      "FLOOR_COPIES_FORCED": 466969,
+      "FLOOR_BEFORE_RETURN": 479255,
+      "RETIREMENT_BEFORE_RETURN": 593987,
+      "FLOOR_RELEASE_CLEARED": 685152,
+      "ACCEPT_PARENT_FORCED": 768827,
+      "ACCEPT_ACK_BEFORE_RETURN": 772510
+    }
+  },
+  "beforeProfile": {
+    "leaf": 28504,
+    "sha nearest service guard": 28402
+  },
+  "afterProfile": {
+    "leaf": 29342,
+    "sha nearest service guard": 29231
+  },
+  "profileSeconds": 180,
+  "trial": {
+    "scope": "independent verification of the observed two TCP ACKs and a separate cold reopen",
+    "fullNativeQualification": false,
+    "status": "PASS",
+    "originalDiagnosticProcess": "FAIL",
+    "originalDiagnosticError": "invalid JSON object key while writing receipt",
+    "originalRunLeaseCountVerified": false,
+    "coldOwnerLeases": [
+      0,
+      0,
+      0
+    ],
+    "coldReceiptSha256": "9e0d685053df4cef9a40441b43be856738f594537ae7fb2fb929120ade7990b0",
+    "sourceRun": "48611461841",
+    "participants": [
+      "node-1",
+      "node-2",
+      "node-3"
+    ],
+    "selection": "87a7e56626dee324eef3aa3651ff083b05c55ccc5427f77e1261eb9b4766a6e9",
+    "logSha256": "95f1c098847121582ac5ee67c4b2ce6fb3855ee257d16441fbd1df36667948a4",
+    "voters": {
+      "node-2": {
+        "durableAccept": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+        "pendingFileSha256": null,
+        "request": "fa4ca7f457ceb00172197e1025c0c515ae13e0d73502920dd94ab9f9b775df24",
+        "expectedAck": "3763e57ea782855eda08cf53c3e3bded4c3d23982413249b20dd3055f284351d",
+        "attempts": [
+          {
+            "attempt": 1,
+            "caller": "0b37a598-3a33-42c3-8609-285fc6de988f",
+            "voter": "4d5b325d-e9f2-47b8-b00f-d97ba1cdf16a",
+            "clientPort": 38080,
+            "serverPort": 46187,
+            "sendMs": 1306016,
+            "arriveMs": 1306605,
+            "beforeReplyMs": 2079609,
+            "readReplyMs": null,
+            "endMs": 1606017,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "DEADLINE"
+          },
+          {
+            "attempt": 2,
+            "caller": "6b075ccc-872c-4c0b-8732-3bc4d6f891dd",
+            "voter": "2fec7fe8-c07a-4def-82a8-283e6a37bcd9",
+            "clientPort": 55850,
+            "serverPort": 46187,
+            "sendMs": 1607117,
+            "arriveMs": 1607721,
+            "beforeReplyMs": 2079909,
+            "readReplyMs": null,
+            "endMs": 1907118,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "DEADLINE"
+          },
+          {
+            "attempt": 3,
+            "caller": "478155f8-7aba-4377-b623-c5927037af7d",
+            "voter": "2ecff7b2-ff9d-4c61-9f1a-a50adcaefa9b",
+            "clientPort": 35310,
+            "serverPort": 46187,
+            "sendMs": 1907783,
+            "arriveMs": 1908321,
+            "beforeReplyMs": 2079165,
+            "readReplyMs": 2079165,
+            "endMs": 2079165,
+            "reply": "3763e57ea782855eda08cf53c3e3bded4c3d23982413249b20dd3055f284351d",
+            "callerFailure": null,
+            "voterFailure": null
+          }
+        ],
+        "delivered": true,
+        "firstWriteToEndMs": 773149
+      },
+      "node-3": {
+        "durableAccept": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+        "pendingFileSha256": null,
+        "request": "c03d72de3946e22ddb33aece303aff7e61848c49695a5b9db341e5d76de4007f",
+        "expectedAck": "068e5485f290ba122e6ade5e5e905906b027f777349bd180e301abb4260d0796",
+        "attempts": [
+          {
+            "attempt": 1,
+            "caller": "784c7b37-52c0-49ad-9588-9472117b8054",
+            "voter": "217f8c84-5024-4600-9387-9f5d21ddcc6c",
+            "clientPort": 56980,
+            "serverPort": 37683,
+            "sendMs": 1306317,
+            "arriveMs": 1306920,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 1606317,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "PROTOCOL"
+          },
+          {
+            "attempt": 2,
+            "caller": "eb524525-e71f-4107-9e62-802f7cc70971",
+            "voter": "b9a9edba-7241-43ab-b009-59bb76753215",
+            "clientPort": 37400,
+            "serverPort": 37683,
+            "sendMs": 1607426,
+            "arriveMs": 1608007,
+            "beforeReplyMs": 2081045,
+            "readReplyMs": null,
+            "endMs": 1907426,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "DEADLINE"
+          },
+          {
+            "attempt": 3,
+            "caller": "98ef3012-12a5-4100-a4e9-06854500ca49",
+            "voter": "12696ee8-e751-4c88-8833-1a91d871ec01",
+            "clientPort": 47506,
+            "serverPort": 37683,
+            "sendMs": 1911786,
+            "arriveMs": 1912356,
+            "beforeReplyMs": 2080747,
+            "readReplyMs": 2080748,
+            "endMs": 2080748,
+            "reply": "068e5485f290ba122e6ade5e5e905906b027f777349bd180e301abb4260d0796",
+            "callerFailure": null,
+            "voterFailure": null
+          }
+        ],
+        "delivered": true,
+        "firstWriteToEndMs": 774431
+      }
+    }
+  },
+  "tests": {
+    "V53BasisSourcesTest": 9,
+    "V53CaptureInventoryTest": 9,
+    "V53FloorTest": 9,
+    "V53PartialJointFloorTest": 16,
+    "V53PinnedFloorTest": 9,
+    "V53NativeVotingTest": 6,
+    "V53GenerationCopyFaultTest": 4,
+    "V53GenerationCopyTest": 4,
+    "V53MaintenanceRoundTest": 2,
+    "V53NativeCampaignFenceTest": 4,
+    "V53ImageChecksTest": 3,
+    "V53MembershipTransportTest": 13,
+    "V53TransportAttemptTest": 4,
+    "V53TransportConnectionTest": 3,
+    "V53NativeDispatchTimingTest": 3
+  },
+  "rejectedOmittedSourceInventory": true,
+  "originalFinal": {
+    "node-2": {
+      "request": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+      "ack": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+      "elapsedMs": 16576,
+      "attempts": 1
+    },
+    "node-3": {
+      "request": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+      "ack": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a",
+      "elapsedMs": 16225,
+      "attempts": 1
+    }
+  },
+  "seed": {
+    "allocatorTests": 10,
+    "entryTests": 7,
+    "classes": {
+      "general-search-engine-replication/target/classes": 653,
+      "general-search-engine-replication/target/test-classes": 1081,
+      "target/classes": 399
+    },
+    "build": "538c179ee4d94c993360c221d650d187dbaf0d1130f3be778d25672b0765adc3",
+    "dependencies": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "archive": {
+    "file": "tcp-barrier-shared-sources-48611461841.zip",
+    "bytes": 35796555,
+    "sha256": "2d1ffc1223e95e559019e34a44025b6c44ef40c72d3f8daf3663c042498855c4",
+    "members": 112
+  },
+  "phase3Complete": false,
+  "maximumNativeQualified": false
+}

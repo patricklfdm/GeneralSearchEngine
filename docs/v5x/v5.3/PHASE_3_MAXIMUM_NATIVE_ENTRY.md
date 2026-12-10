@@ -508,3 +508,36 @@ WSL process used two cores and disabled the SHA-256 intrinsic for the existing
 guest-throughput comparison. The read-only replay matched each caller's three
 socket endpoint pairs, failures and stored original vote after extracting the
 archive. [Socket observations, runtime binding and archive digest](phase3-evidence/before-network-tcp-48611461841.json)
+
+### Shared source and generation verification
+
+At `218bda39`, a journal check holding the writer monitor can compare a
+retained source image with the current or inactive generation during the
+same physical inventory walk. Each file is still read and bound to its
+original inode. Each new journal check walks the files again. A regression
+altered each tree separately and inserted an extra source entry. Omitting
+the source walk caused that regression to fail. All 98 focused tests passed.
+
+Restoring the same 90 input files on the same two local cores produced the
+same ballot, cut, selected voters and two original BARRIER requests. Each
+fresh PREPARE allocated a new basis ID. The reader checked each selection
+against its own three durable grants and source packets.
+
+| Voter | First send to leader receiving ACK | Attempt received | Time left on that socket |
+| --- | ---: | ---: | ---: |
+| node-2 | 773.149 s | 3 | 128.618 s |
+| node-3 | 774.431 s | 3 | 131.038 s |
+
+The diagnostic process exited with an error writing its summary: its JSON
+encoder rejected voter names as object keys. The archived raw log preserves
+both authenticated ACKs and the process error. A separate JVM reopened copies
+of all three stores, recovered their identical vote and closed each owner
+with zero leases. The original process's final lease count is unavailable.
+The corrected local summary writer passed empty, single-voter and two-voter
+encoding checks.
+
+On this build the cut-9 FINAL replay also returned both original ACKs on the
+first connection after maintenance, in 16.576 s and 16.225 s. Independent
+replay after archive extraction checked both histories. Formal maximum-image
+qualification still requires a successful native run and its replay.
+[Measurements, test counts, frozen build and archive digest](phase3-evidence/shared-source-tcp-48611461841.json)
