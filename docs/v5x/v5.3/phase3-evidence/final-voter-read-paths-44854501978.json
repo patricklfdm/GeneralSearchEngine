@@ -1,0 +1,54 @@
+{
+  "originalRun": "44854501978",
+  "runtimeCommit": "de097721",
+  "scope": "local JFR file reads on restored voter directories",
+  "fullNativeQualification": false,
+  "measurements": [
+    {
+      "node": "node-2",
+      "stage": "maintenance",
+      "recordingSha256": "2663dfe75155c6564b7c30fc583b7fde6173bb90d1ea1d2a110863bb7f9dfeed",
+      "pathTableSha256": "235a235b35f44eaf0ff42e45b409b17e538a1f414f14ff69d21904e8ada66471",
+      "fileReadBytes": {
+        "floor-copies": 79523965920,
+        "generations": 61337472448,
+        "otherFiles": 481385495,
+        "sources": 85630869632
+      }
+    },
+    {
+      "node": "node-2",
+      "stage": "accept",
+      "recordingSha256": "13502c0de0fa194af9d4074bf2faabb823fa2b14de3aa03dd75ff295fa81bb97",
+      "pathTableSha256": "a18514a8998a8bb80dc2902756ffb8915232c5f44406e37bdfbbfc65513de031",
+      "fileReadBytes": {
+        "generations": 11744045600,
+        "otherFiles": 50612240,
+        "sources": 12012480928
+      }
+    },
+    {
+      "node": "node-3",
+      "stage": "maintenance",
+      "recordingSha256": "fce1a5cb79061b60ad5b9b8d7731e9587317750af4f62f586fa77b5375aeda26",
+      "pathTableSha256": "a17435859abf37471f16f5c3737c2947027fcc9c5cdd3671de1a0a8e00ba17e0",
+      "fileReadBytes": {
+        "floor-copies": 79523965920,
+        "generations": 61337472448,
+        "otherFiles": 481385495,
+        "sources": 85630869632
+      }
+    },
+    {
+      "node": "node-3",
+      "stage": "accept",
+      "recordingSha256": "520b80858dcf519ef44503860a78ceed5514d4eba81fdc75e019fa6836da688f",
+      "pathTableSha256": "e846cbdc923ebd9efb4430fe02be22fd6511a2e1e5d7425bbf80edf234a3dbba",
+      "fileReadBytes": {
+        "generations": 11744045600,
+        "otherFiles": 50612240,
+        "sources": 12012480928
+      }
+    }
+  ]
+}

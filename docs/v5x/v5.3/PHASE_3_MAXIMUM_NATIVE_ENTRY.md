@@ -147,6 +147,16 @@ suffix. The native original also includes floor acquisition, network traffic,
 concurrent voters, proof and publication. Its complete execution and replay
 remain the acceptance criteria.
 
+Grouping those four JFR recordings by file path shows where the repeated reads
+occurred. For each old voter's maintenance, SOURCE images accounted for
+79.75 GiB, floor copies for 74.06 GiB and generation images for 57.12 GiB.
+During ACCEPT, SOURCE images accounted for 11.19 GiB and generation images
+for 10.94 GiB, including the restored leader's reads. Images represented
+99.79% of the bytes read in each recording. The path totals reproduce the
+original read event counts, bytes and durations. These figures describe
+application reads on WSL and include cached data. The recordings contain
+no call stacks. [Path breakdown](phase3-evidence/final-voter-read-paths-44854501978.json)
+
 Placement, retirement and joined-owner checks compare freshly read file bytes
 and identities with the bound inventory. Each verification now hashes each file once.
 Initial custody capture still takes two readings. Checks on both sides of callbacks,
