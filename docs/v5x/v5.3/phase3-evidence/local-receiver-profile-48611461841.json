@@ -1,0 +1,67 @@
+{
+  "scope": "Local WSL diagnostics from verified inputs of the failed maximum-image run",
+  "run": "48611461841",
+  "source": "ea9ba4061c020fa40b2439e214298104d2cc66cd",
+  "oldVoters": {
+    "inputStorageFiles": 77,
+    "storageInventorySha256": "49c341f710d926ba53d5eab3ba83a1e4d1fc7799dd60639bdd82d6d4c60b45c4",
+    "pinnedClassesSha256": "91d34fd71bd3ad332905466d5df49b190f4acefb2e3ec000a7cdbd5f01e5ffe5",
+    "reverseCalls": "in-process",
+    "osCpuAffinity": [
+      8,
+      10
+    ],
+    "maximumHeapBytes": 3221225472,
+    "jvmFlags": [
+      "-XX:ActiveProcessorCount=2",
+      "-XX:+UnlockDiagnosticVMOptions",
+      "-XX:-UseSHA256Intrinsics"
+    ],
+    "jdk": "21.0.12+8",
+    "profileDurationSeconds": 180,
+    "measurement": "JFR jdk.ExecutionSample with a Membership frame",
+    "samples": 31792,
+    "topFrame": {
+      "method": "sun.security.provider.SHA2.implCompress0",
+      "samples": 31670
+    },
+    "physicalInspectCallers": {
+      "MembershipBasisSources.check:228": 11759,
+      "MembershipCurrentGeneration.checkFile:242": 11707,
+      "MembershipGenerationFiles.check:75": 7956,
+      "MembershipPendingAccept.check:156": 2,
+      "MembershipReceiveFile.completeBytes:76": 1
+    },
+    "recordingSha256": "1a4b014f7466f08a6af64cad5fe40ce88ff1669049a1e2069af42599565f6c1c",
+    "diagnosticNativeQualification": false
+  },
+  "emptyControl": {
+    "profile": "5-REPLACE-required-four",
+    "buildSha256": "91d34fd71bd3ad332905466d5df49b190f4acefb2e3ec000a7cdbd5f01e5ffe5",
+    "executionStatus": "PASS",
+    "coverage": [
+      "FINAL",
+      "new stable BARRIER",
+      "cold reopen"
+    ],
+    "junit": {
+      "className": "io.github.patricklfdm.generalsearch.replication.V53JoiningIntentExportTest",
+      "errors": 0,
+      "failures": 0,
+      "method": "requiredFourVotersCompleteReplacementFinalAndStableBarrier",
+      "retries": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "elapsedMavenSeconds": 1387.389,
+    "producerStatus": "PARTIAL",
+    "receiptSha256": "bfe0fe00c92101acff53c55076e7cb2649a7c98d83a06eeeae13955a50f2f468"
+  },
+  "archive": {
+    "name": "local-receiver-profile.zip",
+    "sha256": "22cf47cd1d89530495d6d97e63a667a3e8297f55af2ffdc892c76c53973a3e06",
+    "bytes": 463287
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}

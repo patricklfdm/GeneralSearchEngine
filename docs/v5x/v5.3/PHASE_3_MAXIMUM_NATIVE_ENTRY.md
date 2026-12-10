@@ -381,3 +381,14 @@ in the interval. A separate descriptor sample found the same image name open
 in 39 of 40 observations across the two receivers. Measuring the cost of
 individual checks requires a receiver profile. The backup inventory and both
 request digests are retained with the [run evidence](phase3-evidence/maximum-native-barrier-48611461841.json).
+
+The local two-receiver diagnostic used copies of 77 files from that run,
+the original requests and classes from its frozen seed. A three-minute JFR
+sample on two local cores recorded 31,792 execution samples with a membership
+frame. In 31,670 of them the leaf was the JDK SHA-256 compression routine.
+The image reads appeared under checks of retained sources, the selected
+generation and the inactive generation. The local diagnostic disabled the JVM
+SHA-256 intrinsic for comparison with measured guest hash throughput. The
+cloud JVM had the intrinsic enabled. A separate ordinary EMPTY control using
+the same compiled classes completed FINAL, the stable BARRIER and cold reopen
+in one Maven execution. [Diagnostic profile and control receipt](phase3-evidence/local-receiver-profile-48611461841.json)
