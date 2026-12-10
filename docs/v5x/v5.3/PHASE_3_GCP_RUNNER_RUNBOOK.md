@@ -152,6 +152,35 @@ No firewall change is implicit here. See the official
 [create flags](https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/create)
 and [disk procedure](https://docs.cloud.google.com/compute/docs/disks/add-persistent-disk).
 
+## Offline recovery of the Group 2 launch inputs
+
+The D-drive recovery ZIP for `218bda39759c86f78a04938e28d88c1bf3d3eb9c`
+contains a standalone Git bundle, the local preparation seed, Temurin
+21.0.12+8 and the wrapper-pinned Maven 3.9.11 distribution. Restore it
+on x86-64 Linux with Git and Python 3.11 (including tarfile data filters).
+Use a Linux filesystem with execute permission for the restored tools.
+
+```bash
+(
+  set -e
+  archive=/mnt/d/GSE-research-archives/group2-offline-218bda39.zip
+  expected=cb4e2e74b38690447fe7a01683f9c7ab86cb062915577772db3d76a18b8d2efe
+  printf '%s  %s\n' "$expected" "$archive" | sha256sum --check
+  work=$(mktemp -d)
+  unzip -p "$archive" recover.py > "$work/recover.py"
+  unshare --user --map-root-user --net python3.11 -I -B "$work/recover.py" \
+    "$archive" "$work/restored" "$expected"
+  cat "$work/restored/restore.json"
+)
+```
+
+An offline restore from this 273,012,323-byte backup saw only the loopback
+interface. It checked all 5,700 tracked files against the preparation seed,
+reproduced all 2,133 build files byte-for-byte and passed the seven worker-entry
+tests. The receipt is stored beside the ZIP as `group2-offline-218bda39-restore.json`.
+This establishes input recovery. Formal qualification requires the original
+native run, its run-bound artifacts and independent replay.
+
 ## Configure the actual workspace
 
 Inspect the attached disk by device ID and cloud disk ID before formatting.
