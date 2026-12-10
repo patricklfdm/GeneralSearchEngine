@@ -16,6 +16,10 @@ acceptance-plan hash. Unknown cases, suite/stage aliases, reason drift, omitted
 members and silent conditional-to-unconditional promotion fail inspection.
 It executes no producer, Maven command, network request or evidence replay.
 
+The catalogue includes five physical rejection cases for the alternating-slot
+learner history. They check the refusal owner, request digest and retry count,
+the acknowledgment contents, and the presence of the recorded exchange.
+
 ## Whole-history boundaries
 
 The current schedule has **566 histories, 260 execution groups and 500 raw

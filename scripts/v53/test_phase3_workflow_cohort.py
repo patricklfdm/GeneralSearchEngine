@@ -328,7 +328,10 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
         for name in self.modules:(seed_inputs/name).mkdir()
         w.h.save(output/'seeds/receipt.json',dict(seeds={n:bundle for n in self.modules}))
         inventory={'original':dict(archiveSha256='c'*64)}
-        result=dict(rawInventorySha256=w.h.digest(w.plan.encoded(inventory)),seedReceiptSha256=w.seeds.shared.tc.file_hash(output/'seeds/receipt.json'))
+        coverage=output/'coverage.json'
+        w.h.save(coverage,dict(status='PARTIAL',phase3Complete=False))
+        result=dict(rawInventorySha256=w.h.digest(w.plan.encoded(inventory)),seedReceiptSha256=w.seeds.shared.tc.file_hash(output/'seeds/receipt.json'),
+                    candidateWitnesses=dict(path='coverage.json',sha256=w.seeds.shared.tc.file_hash(coverage)))
         w.h.save(output/'receipt.json',result)
         with patch.object(w.histories,'raw_inventory',return_value=inventory) as raw, \
                 patch.object(w.seeds,'bundle_identity',return_value=bundle) as identity:
@@ -337,6 +340,10 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'originals changed'):admitted.unchanged_originals(self.index_path,seed_inputs,self.root/'raw',output,result)
             raw.return_value=inventory;identity.return_value=dict(bundle,archiveSha256='d'*64)
             with self.assertRaisesRegex(ValueError,'seed changed'):admitted.unchanged_originals(self.index_path,seed_inputs,self.root/'raw',output,result)
+            identity.return_value=bundle
+            w.h.save(coverage,dict(status='PASS',phase3Complete=True))
+            with self.assertRaisesRegex(ValueError,'witness report changed'):
+                admitted.unchanged_originals(self.index_path,seed_inputs,self.root/'raw',output,result)
 
 
 if __name__=='__main__':unittest.main()

@@ -28,9 +28,12 @@ def unchanged_originals(index,seed_inputs,inputs,output,result):
         need(seeds.bundle_identity(seed_inputs/name)=={k:member[k] for k in ('manifestSha256','archiveSha256')},
              'attested cohort seed changed after replay')
     need(seeds.read(output/'receipt.json')==result,'attested cohort history receipt changed')
+    witnesses = result['candidateWitnesses']
+    need(witnesses['path'] == 'coverage.json' and h.digest(seeds.read_bytes(output/'coverage.json')) == witnesses['sha256'],
+         'attested cohort witness report changed after replay')
 
 
-def run(index,seed_inputs,inputs,output,get=workflows.github,*,resource_index,resource_inputs,resource_execution_index,resource_bundles,
+def run(index,seed_inputs,inputs,output,get=maximum.artifacts.github,*,resource_index,resource_inputs,resource_execution_index,resource_bundles,
         maximum_index,maximum_zips,maximum_bundles):
     index,seed_inputs,inputs,output,resource_index,resource_inputs,resource_execution_index,resource_bundles,maximum_index,maximum_zips,maximum_bundles=map(seeds.unlinked,
         (index,seed_inputs,inputs,output,resource_index,resource_inputs,resource_execution_index,resource_bundles,maximum_index,maximum_zips,maximum_bundles))

@@ -6,6 +6,7 @@ These tests exercise admission and failure propagation, not hosted qualification
 from contextlib import ExitStack,redirect_stdout
 import copy
 import io
+from subprocess import CompletedProcess
 import unittest
 from unittest.mock import patch
 from . import phase3_attested_cohort as c
@@ -89,6 +90,26 @@ class Phase3AttestedMaximumTest(unittest.TestCase):
         for key in ('combinedPeakResourcesQualified','frozenScenarioCoverageQualified','runtimeQualified','failedOriginalsReplayed','phase3Complete'):
             self.assertFalse(result[key])
         self.assertEqual(c.seeds.shared.tc.file_hash(self.output/'maximum/receipt.json'),result['receipts']['maximum'])
+
+    def test_default_client_reads_exact_attempt_jobs_and_artifact_pages(self):
+        def github_cli(command, **kwargs):
+            self.assertEqual(command[:6], ['gh', 'api', '--hostname', 'github.com', '--method', 'GET'])
+            prefix = 'repos/' + c.workflows.REPOSITORY + '/'
+            self.assertTrue(command[-1].startswith(prefix))
+            return CompletedProcess(command, 0, stdout=self.fixture.fixture.get(command[-1][len(prefix):]))
+
+        self.output = self.root/'default-client'
+        self.fixture.output = self.output/'maximum'
+        with patch.object(c.workflows, 'subprocess') as runs, patch.object(c.maximum.artifacts, 'subprocess') as artifacts, \
+                redirect_stdout(io.StringIO()):
+            runs.run.side_effect = artifacts.run.side_effect = github_cli
+            result = c.run(self.index, self.root/'seeds', self.root/'raw', self.output, **self.arguments())
+        self.assertTrue(result['maximumArtifactsBound'])
+        self.assertFalse(result['phase3Complete'])
+        for ctx in self.fixture.value['cohorts'].values():
+            base = 'actions/runs/' + ctx['run']
+            self.assertIn(base + '/attempts/' + ctx['attempt'] + '/jobs?per_page=100&page=1', self.fixture.fixture.calls)
+            self.assertGreaterEqual(self.fixture.fixture.calls.count(base + '/artifacts?per_page=100&page=1'), 2)
 
     def test_omitted_maximum_inputs_do_not_start_old_cohort(self):
         for key in ('maximum_index','maximum_zips','maximum_bundles'):

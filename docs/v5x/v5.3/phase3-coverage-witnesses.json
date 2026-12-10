@@ -3,7 +3,7 @@
   "status": "PLANNED",
   "phase3Complete": false,
   "acceptancePlanSha256": "cdb67a09eb2acc2b2f7d7348204d4a2e4cebc7996aaeacdec6145864f5f846f1",
-  "sourceCatalogueSha256": "a656a0f55e6246679324f71a041695191ac156e8fa2417106529a4026c2a7ada",
+  "sourceCatalogueSha256": "8f1dd60e7310a3dd2c739bae3c500ebd95ae74188ede02531922463aff7631fa",
   "requirements": [
     {
       "id": "3A-activation",

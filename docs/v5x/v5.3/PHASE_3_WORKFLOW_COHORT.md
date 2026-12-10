@@ -105,6 +105,11 @@ rechecks raw inventories, resource producers and seed bytes after the final API
 observation as well. Missing resource or maximum inputs reject; v1–v3 receipts
 remain historical and cannot satisfy v4.
 
+The v4 entry uses the read-only GitHub client for run attempts, job pages and
+artifact listings. After the last observation it reads `histories/coverage.json`
+again and compares the file's SHA-256 with the value recorded by the history
+reader. The `candidateWitnesses.path` field is relative to `histories/`.
+
 ```bash
 python3 -B -u -m scripts.v53.phase3_attested_cohort \
   --index target/v53-phase3-cohort/seed-set.json \
