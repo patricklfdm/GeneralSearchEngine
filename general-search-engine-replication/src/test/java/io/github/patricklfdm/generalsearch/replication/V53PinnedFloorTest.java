@@ -181,6 +181,28 @@ class V53PinnedFloorTest {
             assertEquals(original,V53ReplayFilesTest.files(seed.path().resolve("generations")));assertEquals(0,used.usage().leases());
         }
     }
+    @Test void handoffRechecksBothThePinnedImageAndTheCopiedImageBeforePublishing()throws Exception {
+        for(boolean local:List.of(true,false)) {
+            var seed=provision(local?"changed-local":"changed-peer");
+            var used=V53SourceExchangeTest.resources();
+            Path floor=seed.path().resolve("floor-copies");
+            var handed=new ArrayList<String>();
+            try(var owner=open(seed.path(),used,event->{
+                if(!event.equals("FLOOR_COPY_HANDED_OFF"))return;
+                Path source=local?seed.path().resolve("generations/a"):floor.resolve(handed.getFirst());
+                try(var images=Files.newDirectoryStream(source,"*.image")) {
+                    Path file=images.iterator().next();byte[] bytes=Files.readAllBytes(file);
+                    bytes[0]^=1;Files.write(file,bytes);
+                }
+            })) {
+                assertThrows(IllegalArgumentException.class,()->owner.establishMaintenanceFloor(copies(seed,owner),
+                        copy->handed.add(copy.generation.digest())));
+                assertEquals(1,handed.size());
+                assertFalse(Files.exists(floor.resolve("floor.gsr")));
+            }
+            assertEquals(0,used.usage().leases());
+        }
+    }
     @Test void anExactPartialLocalMarkerCanOnlyResumeItsOriginalCurrent()throws Exception {
         for(int length:List.of(0,37)) {
             var seed=provision("partial-"+length);var used=V53SourceExchangeTest.resources();

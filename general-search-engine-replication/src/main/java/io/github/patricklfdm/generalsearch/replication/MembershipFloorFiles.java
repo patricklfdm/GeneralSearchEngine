@@ -95,8 +95,11 @@ final class MembershipFloorFiles implements AutoCloseable {
     private FileIdentity captureFile(String name) throws IOException {
         byte[] bytes=AdmissionPaths.read(path.resolve(name),Math.toIntExact(limit(name)));var identity=inspect(path.resolve(name),bytes.length,hash(bytes));files.put(name,identity);return identity;
     }
-    void check() throws IOException {
-        if(pinned!=null)pinned.check();
+    void check() throws IOException {checkAfterCurrent(null);}
+    // The journal calls this after checking the current generation under its
+    // writer monitor. A different pinned generation still needs its own check.
+    void checkAfterCurrent(MembershipCurrentGeneration checkedCurrent) throws IOException {
+        if(pinned!=null && pinned!=checkedCurrent)pinned.check();
         require(exists==Files.exists(path,LinkOption.NOFOLLOW_LINKS),"floor directory changed");if(!exists)return;
         var expected=new TreeSet<>(directories.keySet());for(String name:List.of(PROPOSAL,FLOOR,RELEASE,LOCAL))if(files.containsKey(name))expected.add(name);
         require(pathKey.equals(key(path)) && children(path,9).equals(expected),"floor inventory changed");
@@ -115,6 +118,9 @@ final class MembershipFloorFiles implements AutoCloseable {
             require(!directories.containsKey(pinned.manifest.digest()),"floor local original cannot mix with copied directory");
             if(complete())require(Arrays.equals(AdmissionPaths.read(path.resolve(LOCAL),4096),pinned.selector.bytes()),"complete floor local selector missing bytes");
         }
+    }
+    private MembershipGenerationFiles.Guard withFloor(MembershipGenerationFiles.Guard owner) {
+        return ()->{check();owner.check();};
     }
     boolean pinsCurrent(){return pinned!=null || files.containsKey(LOCAL);}
     private boolean localCopy(String digest){return pinned!=null && pinned.manifest.digest().equals(digest);}
@@ -269,18 +275,22 @@ final class MembershipFloorFiles implements AutoCloseable {
             require(plan.containsKey(file.getKey()) && prefix(AdmissionPaths.read(path.resolve(file.getKey()),Math.toIntExact(limit(file.getKey()))),plan.get(file.getKey())),
                     "partial floor original copy changed");
         reserveCopy(plan,id);cut.at("FLOOR_RESUME_RESERVED");check();owner.check();
-        completeFile(PROPOSAL,proposal.bytes(),owner,cut,"FLOOR_PROPOSAL");
+        var checked=withFloor(owner);
+        completeFile(PROPOSAL,proposal.bytes(),checked,cut,"FLOOR_PROPOSAL");
         if(!directories.containsKey(id))createCopyDirectory(id);
         cut.at("FLOOR_COPY_CREATED");check();owner.check();
-        completeFile(id+"/generation.gsr",plan.get(id+"/generation.gsr"),owner,cut,"FLOOR_MANIFEST");
+        completeFile(id+"/generation.gsr",plan.get(id+"/generation.gsr"),checked,cut,"FLOOR_MANIFEST");
         for(var file:plan.entrySet())if(!file.getKey().endsWith("/generation.gsr"))
-            completeFile(file.getKey(),file.getValue(),owner,cut,file.getKey().endsWith(".image")?"FLOOR_IMAGE":"FLOOR_MEMBER");
+            completeFile(file.getKey(),file.getValue(),checked,cut,file.getKey().endsWith(".image")?"FLOOR_IMAGE":"FLOOR_MEMBER");
         AdmissionPaths.forceDirectory(path.resolve(id));cut.at("FLOOR_COPY_DIRECTORY_FORCED");check();owner.check();
         AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);
         cut.at("FLOOR_RESUME_COPY_FORCED");check();owner.check();
     }
     Optional<Decoded> read() throws IOException {return retained().map(Retained::floor);}
-    Optional<Retained> retained() throws IOException {check();return releasing()?Optional.empty():retainedOriginal();}
+    Optional<Retained> retained() throws IOException {
+        if(releasing()){check();return Optional.empty();}
+        return retainedOriginal();
+    }
     private Optional<Retained> retainedOriginal() throws IOException {
         check();if(!complete())return Optional.empty();
         OriginalRead read=null;
@@ -365,11 +375,15 @@ final class MembershipFloorFiles implements AutoCloseable {
      * forced. The FLOOR authority is still written last, after every copy. */
     Decoded establish(MembershipFloor.Copy current,List<MembershipFloor.Copy> offered,
             MembershipGenerationFiles.Guard owner,MembershipBallotAllocator.Cut cut,Handoff handoff)throws IOException {
+        return establishChecked(current,offered,withFloor(owner),cut,handoff);
+    }
+    private Decoded establishChecked(MembershipFloor.Copy current,List<MembershipFloor.Copy> offered,
+            MembershipGenerationFiles.Guard checked,MembershipBallotAllocator.Cut cut,Handoff handoff)throws IOException {
         require(!releasing(),"pending floor release must finish before new floor");var floor=MembershipFloor.create(root,current,offered);require(current.owner.equals(local),"floor publication owner");
         var plan=new TreeMap<String,byte[]>();plan.put(PROPOSAL,floor.bytes());plan.put(FLOOR,floor.bytes());
         if(pinned!=null){checkPinnedCopy(current);plan.put(LOCAL,pinned.selector.bytes());}
         for(var copy:offered)if(!localCopy(copy.generation.digest()))for(var file:copy.copyFiles().entrySet())plan.put(copy.generation.digest()+"/"+file.getKey(),file.getValue());
-        check();owner.check();require(plan.keySet().containsAll(files.keySet()),"unrelated retained floor files");
+        checked.check();require(plan.keySet().containsAll(files.keySet()),"unrelated retained floor files");
         for(var file:files.entrySet())require(prefix(AdmissionPaths.read(path.resolve(file.getKey()),Math.toIntExact(limit(file.getKey()))),plan.get(file.getKey())),"floor requires exact original proposal");
         var ids=new TreeSet<String>();for(var copy:offered)if(!localCopy(copy.generation.digest()))ids.add(copy.generation.digest());require(ids.containsAll(directories.keySet()),"unrelated retained floor directory");
         var ordered=new ArrayList<>(ids);
@@ -382,40 +396,40 @@ final class MembershipFloorFiles implements AutoCloseable {
             ordered.sort(Comparator.comparing((String id)->id.equals(current.generation.digest())).thenComparing(id->id));
             reserveCopy(plan,ordered.getFirst());reserved=floor.digest();
         }
-        cut.at("FLOOR_RESERVED");check();owner.check();
-        if(!exists){Files.createDirectory(path);pathKey=key(path);exists=true;check();}cut.at("FLOOR_DIRECTORY_CREATED");check();owner.check();
+        cut.at("FLOOR_RESERVED");checked.check();
+        if(!exists){Files.createDirectory(path);pathKey=key(path);exists=true;check();}cut.at("FLOOR_DIRECTORY_CREATED");checked.check();
         if(pinned!=null) {
-            pinned.sealFloorOriginal();cut.at("FLOOR_LOCAL_ORIGINAL_FORCED");check();owner.check();
-            completeFile(LOCAL,plan.get(LOCAL),owner,cut,"FLOOR_LOCAL_SELECTOR");
-            AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);cut.at("FLOOR_LOCAL_PARENT_FORCED");check();owner.check();
+            pinned.sealFloorOriginal();cut.at("FLOOR_LOCAL_ORIGINAL_FORCED");checked.check();
+            completeFile(LOCAL,plan.get(LOCAL),checked,cut,"FLOOR_LOCAL_SELECTOR");
+            AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);cut.at("FLOOR_LOCAL_PARENT_FORCED");checked.check();
         }
-        completeFile(PROPOSAL,plan.get(PROPOSAL),owner,cut,"FLOOR_PROPOSAL");
+        completeFile(PROPOSAL,plan.get(PROPOSAL),checked,cut,"FLOOR_PROPOSAL");
         for(String id:ordered) {
             if(handoff!=null)reserveCopy(plan,id);
-            if(!directories.containsKey(id))createCopyDirectory(id);cut.at("FLOOR_COPY_CREATED");check();owner.check();
-            completeFile(id+"/generation.gsr",plan.get(id+"/generation.gsr"),owner,cut,"FLOOR_MANIFEST");
+            if(!directories.containsKey(id))createCopyDirectory(id);cut.at("FLOOR_COPY_CREATED");checked.check();
+            completeFile(id+"/generation.gsr",plan.get(id+"/generation.gsr"),checked,cut,"FLOOR_MANIFEST");
             for(var file:plan.entrySet())if(file.getKey().startsWith(id+"/") && !file.getKey().endsWith("/generation.gsr"))
-                completeFile(file.getKey(),file.getValue(),owner,cut,file.getKey().endsWith(".image")?"FLOOR_IMAGE":"FLOOR_MEMBER");
-            AdmissionPaths.forceDirectory(path.resolve(id));cut.at("FLOOR_COPY_DIRECTORY_FORCED");check();owner.check();
+                completeFile(file.getKey(),file.getValue(),checked,cut,file.getKey().endsWith(".image")?"FLOOR_IMAGE":"FLOOR_MEMBER");
+            AdmissionPaths.forceDirectory(path.resolve(id));cut.at("FLOOR_COPY_DIRECTORY_FORCED");checked.check();
             if(handoff!=null) {
-                AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);check();owner.check();
+                AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);checked.check();
                 handoff.forced(offered.stream().filter(copy->copy.generation.digest().equals(id)).findFirst().orElseThrow());
-                cut.at("FLOOR_COPY_HANDED_OFF");check();owner.check();
+                cut.at("FLOOR_COPY_HANDED_OFF");checked.check();
             }
         }
-        AdmissionPaths.forceDirectory(path);cut.at("FLOOR_COPIES_FORCED");check();owner.check();
-        completeFile(FLOOR,plan.get(FLOOR),owner,cut,"FLOOR_AUTHORITY");
-        AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);cut.at("FLOOR_PARENT_FORCED");check();owner.check();
-        var retained=read().orElseThrow();require(Arrays.equals(retained.bytes(),floor.bytes()),"floor publication bytes changed");cut.at("FLOOR_BEFORE_RETURN");check();owner.check();return floor;
+        AdmissionPaths.forceDirectory(path);cut.at("FLOOR_COPIES_FORCED");checked.check();
+        completeFile(FLOOR,plan.get(FLOOR),checked,cut,"FLOOR_AUTHORITY");
+        AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);cut.at("FLOOR_PARENT_FORCED");checked.check();
+        var retained=read().orElseThrow();require(Arrays.equals(retained.bytes(),floor.bytes()),"floor publication bytes changed");cut.at("FLOOR_BEFORE_RETURN");checked.check();return floor;
     }
     /** The complete selected local original remains owned/charged in generations.
      * Its selector may not change until this floor has been fully released. */
     Decoded establishPinned(MembershipCurrentGeneration selected,MembershipFloor.Copy current,List<MembershipFloor.Copy> offered,
-            MembershipGenerationFiles.Guard owner,MembershipBallotAllocator.Cut cut,Handoff handoff)throws IOException {
+            MembershipGrantJournal journal,MembershipBallotAllocator.Cut cut,Handoff handoff)throws IOException {
         require(pinned==null || pinned==selected,"floor pinned owner changed");
         require(!exists || files.containsKey(LOCAL) || files.isEmpty() && directories.isEmpty(),"existing copied floor cannot change representation");
         selected.check();pinned=selected;checkPinnedCopy(current);
-        return establish(current,offered,owner,cut,handoff);
+        return establishChecked(current,offered,()->journal.checkPinnedFloor(this,selected),cut,handoff);
     }
     /** Re-seal the complete already owned floor before a retirement borrows its exact images. */
     void resealForRetirement(MembershipGenerationFiles.Guard owner,MembershipBallotAllocator.Cut cut)throws IOException {
@@ -494,7 +508,7 @@ final class MembershipFloorFiles implements AutoCloseable {
         }
         validateRelease(record,current);owner.check();
         // Also reseal an existing complete authority before resuming any deletion.
-        completeFile(RELEASE,record.bytes(),owner,cut,"FLOOR_RELEASE_AUTHORITY");
+        completeFile(RELEASE,record.bytes(),withFloor(owner),cut,"FLOOR_RELEASE_AUTHORITY");
         AdmissionPaths.forceDirectory(path);AdmissionPaths.forceDirectory(parent);cut.at("FLOOR_RELEASE_PARENT_FORCED");validateRelease(record,current);owner.check();
         if(files.containsKey(FLOOR))deleteReleased(FLOOR,record,current,owner,cut,"FLOOR_RELEASE_RELINQUISHED");
         for(String name:new TreeSet<>(files.keySet()))if(name.contains("/"))deleteReleased(name,record,current,owner,cut,"FLOOR_RELEASE_FILE_DELETED");
@@ -518,8 +532,8 @@ final class MembershipFloorFiles implements AutoCloseable {
         Files.delete(path);exists=false;pathKey=null;check();AdmissionPaths.forceDirectory(parent);cut.at("FLOOR_RELEASE_CLEARED");check();owner.check();close();
     }
 
-    private void completeFile(String name,byte[] bytes,MembershipGenerationFiles.Guard owner,MembershipBallotAllocator.Cut cut,String event) throws IOException {
-        check();owner.check();Path file=path.resolve(name);
+    private void completeFile(String name,byte[] bytes,MembershipGenerationFiles.Guard checked,MembershipBallotAllocator.Cut cut,String event) throws IOException {
+        checked.check();Path file=path.resolve(name);
         require(bytes.length<=limit(name),"floor member size");
         var prior=files.get(name);
         if(prior!=null)require(prefix(AdmissionPaths.read(file,bytes.length),bytes),"floor member changed from exact prefix");
@@ -529,7 +543,7 @@ final class MembershipFloorFiles implements AutoCloseable {
             require(prior==null || prior.key().equals(inode),"floor member inode changed");
             if(prior==null && name.equals(RELEASE)) {
                 files.put(name,new FileIdentity(inode,0,hash(new byte[0])));
-                cut.at("FLOOR_RELEASE_AUTHORITY_CREATED");check();owner.check();
+                cut.at("FLOOR_RELEASE_AUTHORITY_CREATED");checked.check();
             }
             int offset=prior==null?0:Math.toIntExact(prior.bytes());
             require(channel.size()==offset,"floor member prefix length changed");
@@ -541,7 +555,7 @@ final class MembershipFloorFiles implements AutoCloseable {
             var written=inspect(file,bytes.length,hash(bytes));
             require(inode.equals(written.key()),"floor member inode changed");
             files.put(name,written);
-            cut.at(event+"_WRITTEN");check();owner.check();channel.force(true);cut.at(event+"_FORCED");check();owner.check();
+            cut.at(event+"_WRITTEN");checked.check();channel.force(true);cut.at(event+"_FORCED");checked.check();
         }
         AdmissionPaths.exact(file,bytes);
     }

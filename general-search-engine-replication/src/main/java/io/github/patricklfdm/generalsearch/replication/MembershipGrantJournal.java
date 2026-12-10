@@ -2629,9 +2629,19 @@ final class MembershipGrantJournal implements AutoCloseable {
             if(futures)verifyFutureRetention(checked);
         }finally{validatedBaseReader=previous;}
     }
-    private void checkWithoutRetirement() throws IOException {checkWithoutFloor();if(floors!=null)floors.check();}
+    private void checkWithoutRetirement() throws IOException {
+        checkWithoutFloor();
+        if(floors!=null)floors.checkAfterCurrent(Thread.holdsLock(this)?current:null);
+    }
+    void checkPinnedFloor(MembershipFloorFiles floor,MembershipCurrentGeneration selected)throws IOException {
+        require(Thread.holdsLock(this) && floors==floor && current==selected,"pinned floor writer/generation changed");
+        checkWithoutRetirement();
+    }
     private void checkOwner() throws IOException {
-        checkWithoutRetirement();if(retirement!=null)retirement.check();
+        checkWithoutRetirement();checkRetirementAndJoining();
+    }
+    private void checkRetirementAndJoining() throws IOException {
+        if(retirement!=null)retirement.check();
         require(joiningRetention==null || joiningRetentionInProgress || joiningRetention.ready(),"joining retention initialization must complete before native use");
     }
     /** A torn seed may only reacquire its exact original initialization bytes.
@@ -2848,7 +2858,7 @@ final class MembershipGrantJournal implements AutoCloseable {
         if(!pin)return establishFloor(own,offered,handoff);
         try {
             if(replayFiles!=null && pendingAccept.active()!=null){replayFiles.releaseCompletion();appliedEnd.releaseEmptyCompletion();}
-            return floors.establishPinned(current,own,offered,this::checkWithoutFloor,cut,handoff);
+            return floors.establishPinned(current,own,offered,this,cut,handoff);
         }catch(IOException|RuntimeException|Error error){failed=true;throw error;}
     }
     synchronized MembershipFloor.Copy contextFloorCopy()throws IOException {
@@ -2982,7 +2992,10 @@ final class MembershipGrantJournal implements AutoCloseable {
             if(!floors.exists())return;
             var successor=pendingAccept==null || pendingAccept.pending()?null:pendingAccept.active();
             if(successor!=null && Arrays.equals(successor.selector().bytes(),current.selector.bytes()))verifyVote(successor);else successor=null;
-            floors.release(current,successor,this::checkOwner,cut);
+            // release checks the remaining floor inventory at every owner guard,
+            // including after each force/deletion callback. Validate all other
+            // journal storage here under the same writer monitor.
+            floors.release(current,successor,()->{checkWithoutFloor();checkRetirementAndJoining();},cut);
             if(appliedEnd!=null && pendingAccept.active()!=null)reserveApplicationCompletion();
             cut.at("FLOOR_RELEASE_BEFORE_RETURN");checkOwner();
         }catch(IOException | RuntimeException | Error error){failed=true;throw error;}

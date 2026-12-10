@@ -47,11 +47,16 @@ final class MembershipFloor {
                         || name.matches("[0-9a-f]{64}\\.image"),"floor source member path");
                 require(previous==null || previous.compareTo(name)<0,"floor source inventory order");previous=name;expected.add(name);
                 byte[] bytes=files.get(name);require(bytes!=null && bytes.length>0 && bytes.length<=MembershipGenerationFiles.limit(name) && bytes.length==number(file.get("size")) && hash(bytes).equals(file.get("sha256")),"floor source member bytes");
-                if(name.endsWith(".image"))require(bytes.length>0 && bytes.length<=MembershipResources.Unit.APPLICATION.bytes && name.equals(hash(bytes)+".image"),"floor source image binding");
+                if(name.endsWith(".image")) {
+                    // The member hash above authenticates the actual bytes. Bind that same
+                    // digest and extent to both the file name and the capsule inventory.
+                    String digest=(String)file.get("sha256");
+                    require(bytes.length<=MembershipResources.Unit.APPLICATION.bytes && name.equals(digest+".image")
+                            && Objects.equals(capsule.packet.images().get(digest),(long)bytes.length),"floor source image binding");
+                }
                 else {metadata=Math.addExact(metadata,bytes.length);require(metadata<=MembershipResources.Unit.GENERATION.bytes,"floor source metadata capacity");}
             }
             require(expected.equals(files.keySet()) && expected.size()<=32 && Arrays.equals(files.get("source.gscp"),capsule.packet.bytes()),"floor complete source inventory");
-            var images=new TreeMap<String,byte[]>();for(String hash:capsule.packet.images().keySet())images.put(hash,files.get(hash+".image"));capsule.packet.verifyImages(images);
             var names=new TreeSet<String>(Set.of("generation.gsr","source.gscp","promise.gsr"));
             capsule.packet.images().keySet().forEach(h->names.add(h+".image"));
             boolean adopted=files.containsKey(MembershipGenerationPlan.ADOPTION);

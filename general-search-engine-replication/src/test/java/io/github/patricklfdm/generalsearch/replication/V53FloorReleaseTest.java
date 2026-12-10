@@ -114,8 +114,8 @@ class V53FloorReleaseTest {
         }
     }
     @Test void sameBytesAtNewInodeAreRejectedBeforeRelinquishingFloor()throws Exception {
-        for(String name:List.of("floor-copies/release.gsr","selector.gsr")) {
-            Path path=temp.resolve(name.startsWith("floor")?"authority-change/authority":"selector-change/authority");provision(path);
+        for(String name:List.of("floor-copies/release.gsr","selector.gsr","grants.gsr")) {
+            Path path=temp.resolve(Path.of(name).getFileName()).resolve("authority");provision(path);
             try(var store=open(path,resources(),e->{if(e.equals("FLOOR_RELEASE_AUTHORITY_FORCED")) {
                 Path file=path.resolve(name),copy=path.getParent().resolve("replacement");Files.write(copy,Files.readAllBytes(file));Files.move(copy,file,StandardCopyOption.REPLACE_EXISTING);
             }})){assertThrows(IllegalArgumentException.class,store::releaseFloor);}

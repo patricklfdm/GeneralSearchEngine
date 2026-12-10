@@ -246,6 +246,7 @@ class V53NativeDispatchTest {
                 owners.add(MembershipGrantJournal.openRetainingFuturePeers(target.replicaDirectory(),target.materialization().directory(),f.result.root(),target.identity(),budget,
                         MembershipGrantJournal.MAXIMUM,event->{
                             int eventIndex;synchronized(events){eventIndex=events.size();events.add(Map.of("node",target.identity().nodeId().value(),"event",event));}
+                            timing.storageProgress(target.identity().nodeId().value(),event);
                             var remove=removeRetirementCapture;if(remove!=null)remove.at(target.identity().nodeId().value(),target.replicaDirectory(),event,eventIndex);
                             var capture=grantCapture;if(capture!=null)capture.at(target.identity().nodeId().value(),"network-owner",target.replicaDirectory(),event);
                             var retirement=retirementCapture;if(retirement!=null)retirement.at(target.identity().nodeId().value(),"network-owner",target.replicaDirectory(),event);
@@ -277,6 +278,7 @@ class V53NativeDispatchTest {
                         ()->observeRequests,(event,request,response)->{
                             if(restartLifecycleCapture!=null)restartLifecycleCapture.incoming(owner.activationIdentity().nodeId().value(),event,request);
                             diagnostic(owner.activationIdentity().nodeId().value(),event,request,null);
+                            timing.incomingProgress(owner.activationIdentity().nodeId().value(),event,request);
                             if(event.equals("BEFORE_REQUEST_WRITE"))beforeSend.get().accept(request);
                             if(observeRequests)V53JoiningTrace.requestObservation(events,owner.activationIdentity().nodeId().value(),event,request);
                             if(event.equals("BEFORE_REQUEST_WRITE") && request.kind().equals("PUBLISH"))events.add(Map.of("node",owner.activationIdentity().nodeId().value(),"event","PUBLICATION_SEND_BOUNDARY","request",request.digest()));

@@ -262,10 +262,17 @@ final class MembershipActivationEndpoint implements MembershipTransport.Handler,
         }
         void maintain()throws IOException {maintain(()->{});}
         void maintain(MembershipSourcePull.Guard pulse)throws IOException {
-            MembershipSourcePull.Guard guarded=()->{pulse.check();check();};
-            guarded.check();
+            pulse.check();check();
             if(owner.nativeGenerationMaintenanceRequired())
-                runMaintenance(new MembershipGenerationMaintenance(owner,resources,bounds,this::exchange,guarded,scratch,clock,started,limit));
+                runMaintenance(new MembershipGenerationMaintenance(owner,resources,bounds,this::exchange,()->{
+                    pulse.check();checkMaintenanceFence();
+                },scratch,clock,started,limit));
+        }
+        // The maintenance worker checks its own installed vote or published permit
+        // (including the entire physical journal) immediately after this scope guard.
+        private void checkMaintenanceFence()throws IOException {
+            if(revoked!=null)throw revoked;
+            live();scratchOwner.check();owner.checkActivationWait(capsule.context.authority(),ballot);live();
         }
         void maintainBeforeGrant(MembershipGrantJournal.DeferredGrant grant)throws IOException {
             if(grant!=null)grant.check();
@@ -274,10 +281,8 @@ final class MembershipActivationEndpoint implements MembershipTransport.Handler,
             // The published maintenance permit checks the full physical journal
             // and deferred grant on every pulse. Also guard this endpoint's
             // own scratch, lifetime, view and ballot before each such check.
-            runMaintenance(MembershipGenerationMaintenance.beforeGrant(owner,resources,bounds,this::exchange,()->{
-                if(revoked!=null)throw revoked;
-                live();scratchOwner.check();owner.checkActivationWait(capsule.context.authority(),ballot);live();
-            },scratch,clock,started,limit,grant));
+            runMaintenance(MembershipGenerationMaintenance.beforeGrant(owner,resources,bounds,this::exchange,
+                    this::checkMaintenanceFence,scratch,clock,started,limit,grant));
         }
         private void runMaintenance(MembershipGenerationMaintenance work)throws IOException {
             synchronized(this){if(ended || closed){work.close();throw new IOException("native maintenance scope ended");}

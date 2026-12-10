@@ -84,6 +84,44 @@ reply preparation and floor milestones with elapsed seconds. An interrupted
 evidence writer waits for its one submitted I/O to finish and preserves its
 interrupt flag. The original and its downloaded replay determine qualification.
 
+Run 44854501978 installed joint cut 9 on all four selected voters. Node 1
+received node 6's ACCEPT_ACK for FINAL at index 10 about 870 seconds after
+the first send. Nodes 2 and 3 each pinned their selected local generation,
+forced three remote copies and reached `FLOOR_BEFORE_RETURN`. Neither had
+returned its ACK when the third 300-second request expired. The last recorded
+storage milestone identifies the part of maintenance reached. The original
+does not contain per-file read, write or force durations.
+[Failed maximum original](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44854501978/job/136693708297)
+
+Installed-slot maintenance uses the installed vote's physical journal check
+alongside the endpoint fence and the caller's progress check. While the journal
+holds its writer monitor, a floor that pins the exact current generation shares its freshly completed
+physical check. Every subsequent callback starts a new check. Floor release
+checks its remaining files and the rest of the journal at each boundary.
+Copy validation binds one hash of each image to the manifest, file name and
+packet extent. Maximum-run progress includes the old voters' storage
+milestones and incoming ACCEPT request/response boundaries.
+
+Local Java Flight Recorder measurements used the production storage paths
+and a fixed synthetic joint history. The 8 MiB case installed two selected
+generations and exercised the three remote handoffs and local pin seen on the
+old voters. The 67,108,832-byte case exercised four copied images. Each
+before/after pair wrote the same number of bytes and issued the same number
+of file forces. JFR read counts include page-cache hits.
+
+| Image and operation | Baseline read GiB | Patched read GiB | File forces |
+| --- | ---: | ---: | ---: |
+| 8 MiB, establish pinned floor | 3.76 | 3.21 | 34 |
+| 8 MiB, retire inactive generation and old source, release pinned floor | 12.15 | 10.14 | 95 |
+| 67,108,832 bytes, establish copied floor | 15.51 | 15.26 | 24 |
+| 67,108,832 bytes, release copied floor | 20.51 | 15.01 | 25 |
+
+The local required-four replacement under ordinary RPC bounds installed cut 9,
+published FINAL at index 10 and the stable barrier at index 11, and cold-reopened
+the stable voter. The maximum native qualification still requires the complete
+verified-backup history and its independent replay under the 300-second RPC
+and 20-hour round budgets.
+
 Placement, retirement and joined-owner checks compare freshly read file bytes
 and identities with the bound inventory. Each verification now hashes each file once.
 Initial custody capture still takes two readings. Checks on both sides of callbacks,
