@@ -232,9 +232,9 @@ final class MembershipCurrentGeneration implements AutoCloseable {
         require(frame.value().get("root").equals(root.manifestDigest()) && frame.value().get("node").equals(identity.nodeId().value()),"current root/node binding");
     }
     void check() throws IOException {
-        checkAlongside(null);
+        checkAlongside(null, null);
     }
-    void checkAlongside(MembershipGenerationFiles inactive) throws IOException {
+    void checkAlongside(MembershipGenerationFiles inactive, MembershipBasisSources sources) throws IOException {
         require(!closed,"current generation closed");if(historyOwner!=null)historyOwner.check();
         require(directoryKey.equals(key(directory)) && pathKey.equals(key(path)) && (installations?Set.of("a","b").containsAll(children(directory,2)):children(directory,2).equals(Set.of(generation))),"current directory changed");
         var expected=new TreeSet<>(files.keySet());expected.add(MANIFEST);require(children(path,32).equals(expected),"current file inventory");
@@ -242,6 +242,7 @@ final class MembershipCurrentGeneration implements AutoCloseable {
         MembershipImageChecks.verify(checks -> {
             for (var file : files.entrySet()) checks.check(path.resolve(file.getKey()), file.getValue(), "current inode changed");
             if (inactive != null) inactive.checkFiles(checks);
+            if (sources != null) sources.checkFiles(checks);
         });
     }
     private static void checkFile(Path path,FileIdentity expected) throws IOException {
@@ -330,9 +331,9 @@ final class MembershipCurrentGeneration implements AutoCloseable {
     void verifyParents(Collection<MembershipCapsule.Anchor> parents) throws IOException {
         check();capsule.verifyAncestry(ancestry(),parents);check();
     }
-    byte[] ancestry()throws IOException {return ancestry(null);}
-    byte[] ancestry(MembershipGenerationFiles inactive)throws IOException {
-        checkAlongside(inactive);
+    byte[] ancestry()throws IOException {return ancestry(null, null);}
+    byte[] ancestry(MembershipGenerationFiles inactive, MembershipBasisSources sources)throws IOException {
+        checkAlongside(inactive, sources);
         return files.containsKey("ancestry.gsr")?AdmissionPaths.read(path.resolve("ancestry.gsr"),96*1024):new byte[0];
     }
     Optional<byte[]> selectedSources()throws IOException {

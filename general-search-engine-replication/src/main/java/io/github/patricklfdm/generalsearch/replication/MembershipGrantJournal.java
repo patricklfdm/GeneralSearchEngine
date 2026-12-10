@@ -64,8 +64,8 @@ final class MembershipGrantJournal implements AutoCloseable {
     private final Set<MembershipVoteExport> voteExports=new HashSet<>();
     private final Set<MembershipPrefixExport> prefixExports=new HashSet<>();
     private volatile boolean failed,closed;
-    // Only the private, serialized, read-only checkWithoutFloor traversal may
-    // reuse its just-validated base originals. Never spans callbacks or work.
+    // The serialized checkWithoutFloor traversal owns base validation during
+    // a nested history read. Its image walk must finish before ancestry is used.
     private Thread validatedBaseReader;
 
     private MembershipGrantJournal(Path directory,MembershipRoot root,MembershipIdentity identity,
@@ -2575,8 +2575,11 @@ final class MembershipGrantJournal implements AutoCloseable {
     }
     private void live() {require(!closed && !failed,"grant journal closed or failed");}
     private void checkBaseOwner() throws IOException {
+        checkBaseOwner(true);
+    }
+    private void checkBaseOwner(boolean includeSources) throws IOException {
         live();allocator.checkOwner();require(fileKey.equals(key()),"grant journal inode changed");AdmissionPaths.exact(path,storedJournal());
-        if(sources!=null)sources.check();
+        if(includeSources && sources!=null)sources.check();
         if(rotation!=null)rotation.check();
         if(sourceRetirement!=null)sourceRetirement.check();
         if(capture!=null)capture.check();
@@ -2594,14 +2597,14 @@ final class MembershipGrantJournal implements AutoCloseable {
         checkBaseOwner();
     }
     private void checkWithoutFloor() throws IOException {
-        checkBaseOwner();
+        // Under the writer monitor the source and generation references stay fixed.
+        // Walk both sets of original files together before returning any ancestry.
+        // Unlocked callers and standalone base-owner checks verify sources separately.
+        var sharedSources=Thread.holdsLock(this) && current!=null?sources:null;
+        checkBaseOwner(sharedSources==null);
         Thread previous=validatedBaseReader;
-        // HistoryRead is recursively used by current.ancestry()/check(). Its
-        // journal, sources and ledgers were checked immediately above. The
-        // current/inactive inventories and every byte/inode are still checked
-        // below. A constructor or caller outside the writer monitor gets no
-        // reuse; every new top-level call rechecks the base, including after an
-        // exception. Floor/retirement/force callbacks execute outside this scope.
+        // HistoryRead recurses during the read-only generation walk. A fresh
+        // top-level check always repeats all inventories, including after an exception.
         if(Thread.holdsLock(this))validatedBaseReader=Thread.currentThread();
         try {
             boolean peers=current!=null && peerRetention!=null && peerRetention.initialized();
@@ -2611,10 +2614,10 @@ final class MembershipGrantJournal implements AutoCloseable {
             // this exact immutable generation's ancestry once for this invocation;
             // ancestry() still rechecks every original file before returning bytes.
             // Nothing is cached across owner checks, callbacks or protocol work.
-            byte[] ancestry=peers || learners || futures?current.ancestry(inactive):null;
+            byte[] ancestry=peers || learners || futures?current.ancestry(inactive,sharedSources):null;
             if (current == null) {
                 if (inactive != null) inactive.check();
-            } else if (ancestry == null) current.checkAlongside(inactive);
+            } else if (ancestry == null) current.checkAlongside(inactive,sharedSources);
             // Decode/authenticate the freshly read supplemental statements once
             // for these three read-only ledger checks. Each ledger still checks
             // its own identities, view, completions and exact required parents.

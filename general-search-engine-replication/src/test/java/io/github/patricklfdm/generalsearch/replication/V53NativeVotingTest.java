@@ -103,6 +103,41 @@ class V53NativeVotingTest {
             f.snapshot(applicationEnabled?"after-ingress":"after-voting");V53NativeApplicationTest.save(f);
         }
     }
+    @Test void installedVoterRechecksRetainedSourcesAndCurrentGenerationOnEveryCall() throws Exception {
+        var fixture = new V53BootstrapPublicationTest.Fixture(temp, Files.createDirectory(temp.resolve("evidence")), 3, false);
+        fixture.ownedHistory = true;
+        fixture.campaign(1);
+        var target = fixture.request.targets().getFirst();
+        try (var owner = fixture.open(target, "check-images")) {
+            var vote = owner.voting(fixture.resources);
+            for (String tree : List.of("sources", "generations")) {
+                Path root = target.replicaDirectory().resolve(tree);
+                Path image;
+                try (var files = Files.walk(root)) {
+                    var images = files.filter(p -> p.getFileName().toString().endsWith(".image")).toList();
+                    assertEquals(1, images.size());
+                    image = images.getFirst();
+                }
+                byte[] original = Files.readAllBytes(image);
+                byte[] altered = original.clone();
+                altered[altered.length - 1] ^= 1;
+                Files.write(image, altered);
+                try {
+                    assertThrows(IllegalArgumentException.class, vote::check);
+                } finally {
+                    Files.write(image, original);
+                }
+                vote.check();
+            }
+            Path extra = Files.createFile(target.replicaDirectory().resolve("sources/unknown"));
+            try {
+                assertThrows(IllegalArgumentException.class, vote::check);
+            } finally {
+                Files.delete(extra);
+            }
+            vote.check();
+        }
+    }
     @Test void installedPrefixChecksLocalBytesAfterTheScopeCallbackAndAfterTheReply()throws Exception {
         try (var n = new Network(3, false)) {
             var reader = n.owners.get(1);

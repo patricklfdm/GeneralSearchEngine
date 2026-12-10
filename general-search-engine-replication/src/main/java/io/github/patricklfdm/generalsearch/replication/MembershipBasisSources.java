@@ -220,10 +220,10 @@ final class MembershipBasisSources implements AutoCloseable {
         require(original.equals(info.key()),"capture source inode changed");var files=new TreeMap<>(retained.get(id));files.put(name,info);retained.put(id,Map.copyOf(files));
     }
     void check() throws IOException {
-        require(directoryKey.equals(key(directory)) && children(directory,6).equals(retained.keySet()),"retained source directory changed");
         MembershipImageChecks.verify(this::checkFiles);
     }
-    private void checkFiles(MembershipImageChecks checks) throws IOException {
+    void checkFiles(MembershipImageChecks checks) throws IOException {
+        require(directoryKey.equals(key(directory)) && children(directory,6).equals(retained.keySet()),"retained source directory changed");
         for(var source:retained.entrySet()) {
             Path path=directory.resolve(source.getKey());require(subdirectories.get(source.getKey()).equals(key(path)),"retained source inode changed");
             require(children(path,8).equals(source.getValue().keySet()),"retained source file inventory");
