@@ -206,3 +206,36 @@ API again for absence. Keep cleanup observations and cost/egress notes with the
 run record. If evidence transfer is incomplete, preserve the disk and record its
 ongoing cost rather than deleting the only copy. Never use broad project cleanup
 or alter the existing V5.2 runner/network during this process.
+
+### Recovering the sole work disk after a provider deadline
+
+For [second-group run 48536120085, attempt 1](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085),
+the provider deadline is 2026-12-12 19:24:38 UTC. The recorded VM termination
+action is `DELETE`. Its boot disk has auto-delete enabled and its 1 TiB work
+disk has auto-delete disabled. Those settings apply even if WSL is offline.
+The work disk continues to incur storage charges until its verified retirement.
+
+1. On return, read `launch.json`, `lifetime.json` and `work-disk-observed.json`
+   from `D:\GSE-research-archives\v53-maximum-native-48536120085-1`. Query
+   `gse-research-517101`, zone `us-central1-a`, for the VM and work disk. Match
+   the disk's numeric ID `5800258082511992091` and check its attachments. An
+   unexpected attachment or ID requires investigation before any recovery action.
+2. If the original VM is still available, use the normal backup monitor. If the
+   VM is gone and the D-drive guest copy is incomplete, retain the detached
+   disk. Recovery requires a Linux host in the same zone. Attach the disk
+   read-only, keep auto-delete disabled, and mount its ext4 filesystem read-only
+   with journal replay disabled (`ro,noload`). If it cannot be read that way,
+   preserve the original while assessing recovery on a separate copy.
+3. Copy the exact attempt directory under
+   `runner/_work/GeneralSearchEngine/GeneralSearchEngine/target/v53-maximum-native-hosted/48536120085-1`
+   and the `retained` directory from the disk. Include partial execution files.
+   Write any recovery archive to separate storage with sufficient capacity.
+   Verify its complete path inventory, file lengths and contents against the
+   source, and verify the archive digest again on D. Keep the GitHub artifact
+   ID and ZIP digest records alongside it. The seed ZIP alone covers only the
+   prepared inputs.
+4. Record the run, attempt, source, disk ID and verified backup digest. Detach
+   the disk from the recovery host, recheck its ID and absence of attachments, then
+   delete that exact disk and verify its absence. Retire any temporary recovery
+   resources and record the time. An absent VM or an incomplete backup leaves
+   work-disk retirement pending.
