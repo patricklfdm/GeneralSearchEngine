@@ -1,0 +1,56 @@
+{
+  "scope": "Local same-process BARRIER acknowledgements, cold recovery and lease release",
+  "paidInputRun": "48611461841",
+  "runtimeSource": "218bda39759c86f78a04938e28d88c1bf3d3eb9c",
+  "environment": "WSL loopback, CPUs 8 and 10, SHA-256 intrinsics enabled",
+  "rpcSeconds": 300,
+  "roundBudgetHours": 20,
+  "inputInventorySha256": "aa7ab2b470bb42ac15be4dcbeebf5950435083e4652ed598a903b41a3ccbdb03",
+  "restoredFiles": 90,
+  "matchedBuildFiles": {
+    "target/classes": 399,
+    "general-search-engine-replication/target/classes": 653,
+    "general-search-engine-replication/target/test-classes": 1081
+  },
+  "processExit": 0,
+  "elapsedMs": 409200,
+  "receivers": {
+    "node-2": {
+      "attempts": 1,
+      "firstSendToAckMs": 156461,
+      "requestSha256": "fa4ca7f457ceb00172197e1025c0c515ae13e0d73502920dd94ab9f9b775df24",
+      "responseSha256": "3763e57ea782855eda08cf53c3e3bded4c3d23982413249b20dd3055f284351d"
+    },
+    "node-3": {
+      "attempts": 1,
+      "firstSendToAckMs": 155879,
+      "requestSha256": "c03d72de3946e22ddb33aece303aff7e61848c49695a5b9db341e5d76de4007f",
+      "responseSha256": "068e5485f290ba122e6ade5e5e905906b027f777349bd180e301abb4260d0796"
+    }
+  },
+  "coldVoters": [
+    "node-1",
+    "node-2",
+    "node-3"
+  ],
+  "voteSha256": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+  "originalOwnersAfterClose": {
+    "node-1": 0,
+    "node-2": 0,
+    "node-3": 0,
+    "node-4": 0,
+    "node-5": 0
+  },
+  "rejectedTerminalMutations": 5,
+  "eventLogSha256": "cea4b6354aee63d293e3053d4334ccae28ba54a65f132e2c15194dcbfd10cc67",
+  "resultSha256": "a3a9b05b8897f2b401312752f23d1bbdab186bd56e224d09e1c4cc1631284e0d",
+  "archive": {
+    "directory": "v53-maximum-native-48611461841-1",
+    "file": "tcp-barrier-original-close-48611461841.zip",
+    "bytes": 63117,
+    "sha256": "3ebb66c0a76812b1450ffaff4281b479a249a67b433d45167d13bbfe7167ff4c",
+    "members": 24,
+    "portableReplay": "PASS"
+  },
+  "fullNativeQualification": false
+}

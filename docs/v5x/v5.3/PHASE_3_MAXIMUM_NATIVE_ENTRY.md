@@ -541,3 +541,15 @@ first connection after maintenance, in 16.576 s and 16.225 s. Independent
 replay after archive extraction checked both histories. Formal maximum-image
 qualification still requires a successful native run and its replay.
 [Measurements, test counts, frozen build and archive digest](phase3-evidence/shared-source-tcp-48611461841.json)
+
+A subsequent local run on `218bda39` restored the same 90 files and verified
+the corrected receipt writer through process exit. With hardware SHA-256
+enabled on the two WSL cores, node-2 and node-3 returned the original BARRIER
+ACK on their first connections in 156.461 s and 155.879 s, respectively.
+The same JVM then reopened all three voting stores, read the same durable
+vote from each and reported zero leases for each of the five owners. It wrote
+the receipt and exited successfully after 409.2 s. Replay from the D-drive
+archive checked the socket events, durable records and terminal observations.
+The earlier third-attempt timings above used software SHA-256. The full
+maximum-image round still needs its native measurement and replay.
+[Original process receipt and archive checksum](phase3-evidence/original-close-tcp-48611461841.json)
