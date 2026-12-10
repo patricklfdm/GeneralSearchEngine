@@ -452,8 +452,39 @@ The 900-second reference is the sum of three 300-second RPC intervals.
 Actual TCP retries and end-to-end capture still require native qualification.
 
 In a separate diagnostic, each old voter resumed from the archived joint cut
-at index 9 in run `44854501978`. Sequential maintenance and voting on the
-local machine returned the recorded ACKs for FINAL at index 10. This
-diagnostic used the JDK's default SHA settings. Its times are recorded
-separately from the concurrent BARRIER results.
+at index 9 in run `44854501978`. Sequential maintenance and voting used a
+request readdressed from node-6 and returned the same ACK bytes before and
+after cold reopen. The diagnostic used the JDK's default SHA settings.
 [Source bindings, timings, regressions and archive digest](phase3-evidence/paired-image-receiver-replay-48611461841.json)
+
+### FINAL delivery with the two original caller frames
+
+The guest's sender log contains three byte-identical sends to each of the two
+old voters at index 10. Each voter received its own trace on all three attempts.
+Neither returned an ACK to the cloud leader. An independent local restore used
+148 original files and both original request frames. After the two voters
+finished their outstanding floor maintenance concurrently, node-1 delivered
+the requests concurrently on loopback TCP.
+
+| Voter | Local TCP attempts | First send to received ACK |
+| --- | ---: | ---: |
+| node-2 | 1 | 21.741 s |
+| node-3 | 1 | 22.713 s |
+
+The local leader validated both replies. After close and reopen, each voter
+reproduced its exact ACK. An independent reader verified the FINAL entry,
+durable vote, voter receipt, trace and both socket endpoints. Substituting
+the node-6 trace, the other voter's receipt or a different entry failed for
+both recipients. These timings begin after maintenance. The original cloud
+RPC also included the wait for maintenance.
+
+The earlier sequential JFR recordings locate much of the work before the vote.
+For each voter's maintenance, Java recorded 226,973,693,495 bytes read under
+the restored group directory, 106,327 bytes written, and 199 file forces.
+Read events totalled 27.142 s and 26.498 s for nodes 2 and 3 respectively.
+Force events totalled 0.665 s and 4.669 s. These figures include cached reads.
+
+The corrected-source local preparation passed all ten allocator cases and
+seven worker-entry tests. An independent offline build matched all 2,133
+compiled files in the transported seed. The paid maximum-image history and its
+independent replay remain open. [Original frames, TCP observations, file I/O and seed bindings](phase3-evidence/exact-final-tcp-44854501978.json)

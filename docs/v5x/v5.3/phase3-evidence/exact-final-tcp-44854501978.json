@@ -1,0 +1,225 @@
+{
+  "scope": "Local WSL TCP delivery of two original FINAL frames after concurrent owner maintenance at restored cut 9",
+  "sourceRun": "44854501978",
+  "source": "42a1f5066c0744e604e40e68d072713a3a1c2c76",
+  "elapsedMs": 207519,
+  "restoredFiles": 148,
+  "restoredInventorySha256": "c296745de20669a7e98ae01cd5d5e1614287770a6e42b5e9df7c0f007b3c08f5",
+  "originalEventsSha256": "a7fed671121bf0ff490152bcd4ab63377cabd4e85ab0cc65930e36af9e1fcf41",
+  "originalRecipients": {
+    "node-3": {
+      "digest": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+      "trace": "d07e5751-a67b-43bd-98e7-47d8e6fd795c",
+      "sends": [
+        32945,
+        33392,
+        33744
+      ],
+      "voterReads": 3,
+      "ackWrites": 0
+    },
+    "node-2": {
+      "digest": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+      "trace": "e01f20ac-fdfd-43c0-a5cb-3cec521db92c",
+      "sends": [
+        32947,
+        33399,
+        33751
+      ],
+      "voterReads": 3,
+      "ackWrites": 0
+    },
+    "node-6": {
+      "digest": "fc25f4caee9da25ad220c2cbeded348c7e08f9e13a1015603f1f0f0150768484",
+      "trace": "a45374a1-d51b-4cf5-8baa-7d8cffc62090",
+      "sends": [
+        32948,
+        33400,
+        33755
+      ],
+      "voterReads": 3,
+      "ackWrites": 3
+    }
+  },
+  "voters": {
+    "node-2": {
+      "requestSha256": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+      "ackSha256": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+      "trace": "e01f20ac-fdfd-43c0-a5cb-3cec521db92c",
+      "vote": "21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3",
+      "entry": "85acd3c2b64db3bf2e652b52e6ecd74730e655862c6134857341f11f368a0cd9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "caller": "d6e318ab-8ecb-4b94-b0ff-682613ee960a",
+          "voter": "837bba0f-f8de-4927-a67f-06464ca17eaa",
+          "clientPort": 37422,
+          "serverPort": 44511,
+          "sendMs": 176501,
+          "arriveMs": 176743,
+          "beforeReplyMs": 198241,
+          "readReplyMs": 198242,
+          "endMs": 198242,
+          "reply": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+          "callerFailure": null,
+          "voterFailure": null
+        }
+      ],
+      "receipt": "2e4b5aeb394f6506b4379ac78b000d84038e2feec67b651157caf642b8007582"
+    },
+    "node-3": {
+      "requestSha256": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+      "ackSha256": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a",
+      "trace": "d07e5751-a67b-43bd-98e7-47d8e6fd795c",
+      "vote": "21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3",
+      "entry": "85acd3c2b64db3bf2e652b52e6ecd74730e655862c6134857341f11f368a0cd9",
+      "attempts": [
+        {
+          "attempt": 1,
+          "caller": "6db916e8-054c-4ea8-b231-1ba9c9f06317",
+          "voter": "af6812df-6242-4b80-8935-d0d8860fbd68",
+          "clientPort": 39456,
+          "serverPort": 40421,
+          "sendMs": 176425,
+          "arriveMs": 176584,
+          "beforeReplyMs": 199137,
+          "readReplyMs": 199138,
+          "endMs": 199138,
+          "reply": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a",
+          "callerFailure": null,
+          "voterFailure": null
+        }
+      ],
+      "receipt": "9276dca3d77dfc2e9c70085d379589a245466bf3b44040b2e556a51f3e72d7a4"
+    }
+  },
+  "mutatedAcksRejected": 6,
+  "earlierSequentialInProcessJfr": [
+    {
+      "node": "node-2",
+      "phase": "maintenance",
+      "wallNanos": 123642253103,
+      "io": {
+        "FileForce": [
+          199,
+          0,
+          665379450
+        ],
+        "FileRead": [
+          3430021,
+          226973693495,
+          27142447894
+        ],
+        "FileWrite": [
+          21,
+          106327,
+          1439569
+        ]
+      }
+    },
+    {
+      "node": "node-2",
+      "phase": "accept",
+      "wallNanos": 18593949898,
+      "io": {
+        "FileForce": [
+          3,
+          0,
+          6796085
+        ],
+        "FileRead": [
+          367298,
+          23807138768,
+          5869596761
+        ],
+        "FileWrite": [
+          2,
+          2751,
+          122428
+        ]
+      }
+    },
+    {
+      "node": "node-3",
+      "phase": "maintenance",
+      "wallNanos": 126356617320,
+      "io": {
+        "FileForce": [
+          199,
+          0,
+          4669226358
+        ],
+        "FileRead": [
+          3430021,
+          226973693495,
+          26497861906
+        ],
+        "FileWrite": [
+          21,
+          106327,
+          974967
+        ]
+      }
+    },
+    {
+      "node": "node-3",
+      "phase": "accept",
+      "wallNanos": 18804085126,
+      "io": {
+        "FileForce": [
+          3,
+          0,
+          10931695
+        ],
+        "FileRead": [
+          367298,
+          23807138768,
+          6001379789
+        ],
+        "FileWrite": [
+          2,
+          2751,
+          129142
+        ]
+      }
+    }
+  ],
+  "jfrUnits": "For the earlier diagnostic with readdressed requests, each array gives event count, bytes and cumulative Java file event duration in nanoseconds under the group directory. FileForce bytes are inapplicable.",
+  "preparation": {
+    "localOnly": true,
+    "source": "42a1f5066c0744e604e40e68d072713a3a1c2c76",
+    "frozenFiles": 5698,
+    "tests": 10,
+    "entryTests": [
+      "junitPrivateStorageUsesTheWorkspaceVolume",
+      "maximumRoundRequiresTwentyHoursAndNeverRenewsAChildBudget",
+      "storageMilestoneCountersKeepLogicalAndDeviceBytesSeparate",
+      "maximumWaitIsExplicitAndOnlyTheRequestWaitDiffers",
+      "maximumEntryDoesNotAcceptAnInjectedSourceFault",
+      "maximumEntryRequiresEveryExistingCompleteObservation",
+      "workerReadsTheEffectiveShaOptionsWithoutTreatingUnavailableAsFalse"
+    ],
+    "buildFiles": {
+      "general-search-engine-replication/target/classes": 653,
+      "general-search-engine-replication/target/test-classes": 1081,
+      "target/classes": 399
+    },
+    "pins": {
+      "sourceSha256": "cd052817fe7c0826dadb40f2ea86186a8f9e8d2b8e48e015910c2a17b5fb83c2",
+      "buildSha256": "38758a843ee5b50cdc3b92eacc40c18cecdaf9d07a1477cffc02270ae15366dd",
+      "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+      "readerSha256": "2fdcf2a09a9dabb274059e55c1de780f8d34f2b24a101b3bcf034fba64b8da48",
+      "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+    },
+    "archiveSha256": "630d6d619486bdce8f2840ad2be7dbb7b4f44bcb059d7c57fb57790a5616a253"
+  },
+  "archive": {
+    "name": "tcp-final-originals-44854501978.zip",
+    "bytes": 34900877,
+    "sha256": "af33efaf7b2b65f1e3cdec6cf4dfda664c5aabb711d1c4f387068dca0b76a619",
+    "files": 40
+  },
+  "runtime": "Local loopback on two cores with the default JDK SHA settings. Both voter maintenance calls finish before either original ACCEPT is sent. The leader uses its original transfer service. Both live ACK frames are compared with cold reopen and the independent file and wire reader.",
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}
