@@ -134,9 +134,8 @@ def replay(events, wires, traces, boundaries, identities, root, expected, transa
         return dict(status='NOT_OBSERVED', legacyReservations=legacy, slotResourcesQualified=False,
                     wholeRuntimeResourcesQualified=False, phase3Complete=False)
     # Includes exact unsent invocation copies and connected failure terminals.
-    transport = source.frames.replay(events,wires,traces,boundaries,identities,root,require_all_frames=False)
-    network = source.network.replay(events,wires,identities,root)
-    frames,_ = source.frames.lifetimes(traces)
+    transport,network,frames = source.frames.replay_with_frames(
+        events,wires,traces,boundaries,identities,root,require_all_frames=False)
     need(len(boundaries) == len(events), 'slot resources complete boundaries')
     def point(at, node):
         row = boundaries[at]

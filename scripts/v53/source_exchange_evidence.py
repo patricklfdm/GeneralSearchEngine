@@ -17,13 +17,7 @@ c=x.c
 
 
 def wire(value):
-    raw=base64.b64decode(value,validate=True)
-    e.need(len(raw)>=48,'source exchange frame header')
-    identifier=int.from_bytes(raw[8:10],'big')
-    kinds={v['id']:k for k,v in e.f.catalog()['wire'].items()}
-    e.need(identifier in kinds,'source exchange frame kind')
-    kind=kinds[identifier]
-    return kind,e.f.decode(raw,'wire',kind)
+    return e.f.decode_wire(base64.b64decode(value, validate=True))
 
 
 def case(root,size,*,additional=()):

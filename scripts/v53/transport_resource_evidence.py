@@ -71,6 +71,12 @@ def lifetimes(traces):
 
 
 def replay(events,wires,traces,boundaries,identities,root,*,require_all_frames=True):
+    receipt,_,_=replay_with_frames(events,wires,traces,boundaries,identities,root,require_all_frames=require_all_frames)
+    return receipt
+
+
+def replay_with_frames(events,wires,traces,boundaries,identities,root,*,require_all_frames=True):
+    """Return the receipt and the checked connection and frame lifetimes that produced it."""
     need(type(require_all_frames) is bool,'transport resources completeness option')
     network=connections.replay(events,wires,identities,root)
     leases,other=lifetimes(traces);used=set();known=set();checks=0
@@ -160,11 +166,12 @@ def replay(events,wires,traces,boundaries,identities,root,*,require_all_frames=T
     need(not any((node,identifier) in known for node,role,identifier in extra),'transport resources foreign role on observed connection')
     unbound=[leases[key] for key in sorted(extra)]
     need(not require_all_frames or not unbound,'transport resources unobserved frame lifetimes')
-    return dict(status='PASS',attempts=network['attempts'],failedAttempts=len(network['failed']),
+    receipt=dict(status='PASS',attempts=network['attempts'],failedAttempts=len(network['failed']),
                 unsentAttempts=unsent,observedUnsentFramesQualified=bool(unsent),
                 boundFrameLifetimes=len(used),checkedFrameBoundaries=checks,unobservedFrameLifetimes=unbound,
                 otherControlReservations=other,observedTransportFramesQualified=True,
                 allTransportFramesQualified=not unbound,controlLifetimesQualified=False,wholeRuntimeResourcesQualified=False,phase3Complete=False)
+    return receipt,network,leases
 
 
 def validate(directory):

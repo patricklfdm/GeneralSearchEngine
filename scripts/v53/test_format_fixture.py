@@ -1,10 +1,14 @@
 from copy import deepcopy
 import hashlib
 import json
+import os
+from pathlib import Path
 import struct
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 from . import format_fixture as f
 
@@ -18,6 +22,38 @@ class FormatTest(unittest.TestCase):
             with self.subTest(family=row['family'],name=row['name']):
                 data=bytes.fromhex(row['hex']);self.assertEqual(data,f.encode(row['family'],row['name'],row['value']))
                 self.assertEqual(row['value'],f.decode(data,row['family'],row['name']))
+                if row['family'] == 'wire':
+                    self.assertEqual((row['name'], row['value']), f.decode_wire(data))
+
+    def test_wire_lookup_reuses_only_the_current_catalog_contents(self):
+        row = next(r for r in self.fixture()['fixtures'] if r['family'] == 'wire' and r['name'] == 'ACCEPT')
+        frame = bytes.fromhex(row['hex'])
+        schema = f.catalog()
+        with tempfile.TemporaryDirectory() as temp, patch.object(f, 'CATALOG', Path(temp) / 'schema.json'):
+            original = json.dumps(schema, sort_keys=True)
+            f.CATALOG.write_text(original)
+            stat = f.CATALOG.stat()
+            f._wire_catalog.cache_clear()
+            with patch.object(json, 'loads', wraps=json.loads) as loads:
+                _, first = f.decode_wire(frame)
+                first.clear()
+                self.assertEqual(('ACCEPT', row['value']), f.decode_wire(frame))
+                self.assertEqual(1, sum(call.args[0] == original for call in loads.call_args_list))
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                f.decode_wire(frame[:-1] + bytes([frame[-1] ^ 1]))
+            # A same-size edit with a preserved timestamp removes the observed ID.
+            schema['wire']['ACCEPT']['id'] = 0
+            changed = json.dumps(schema, sort_keys=True)
+            self.assertEqual(len(original), len(changed))
+            f.CATALOG.write_text(changed)
+            os.utime(f.CATALOG, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            with self.assertRaisesRegex(ValueError, 'source exchange frame kind'):
+                f.decode_wire(frame)
+            f.CATALOG.write_text(original)
+            self.assertEqual(('ACCEPT', row['value']), f.decode_wire(frame))
+            f.CATALOG.unlink()
+            with self.assertRaises(FileNotFoundError):
+                f.decode_wire(frame)
 
     def test_each_frame_rejects_version_type_flags_length_checksum_truncation_and_root_drift(self):
         for row in self.fixture()['fixtures']:

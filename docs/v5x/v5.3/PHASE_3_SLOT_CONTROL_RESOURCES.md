@@ -45,6 +45,13 @@ some cached/retention requests without entering a slot; counting all network
 requests as slot waiters would be incorrect. The proof covers observed slot
 allocations and requires custody of original voting children and publications.
 
+Each slot replay uses the connections and frame leases from its own transport
+check. A new invocation reads its inputs again, including each mutated history.
+The wire reader resolves the frame ID and validates the payload against the
+same catalog contents. It rereads the catalog file on every frame and keeps one
+parsed schema. Frame bytes, decoded payloads and validation outcomes are
+checked afresh.
+
 ## Capture and replay
 
 Enable the established resource/connection capture properties plus local calls:
@@ -91,3 +98,13 @@ joining/required-four coverage, simultaneous physical maxima and the final-sourc
 hosted cohort remain separate obligations. `wholeRuntimeResourcesQualified`,
 `physicalPeakQualified`, `finalSourceCohortQualified` and `phase3Complete` remain
 false. No hosted or paid-cloud run is included.
+
+## Replay of the retained small backup
+
+The [independently verified small backup](phase3-evidence/small-backup-original-40479505.json)
+contains 4,836 transport attempts and 172 bound slot reservations. On that
+original, one local slot check took 38.84 s with the frozen reader, 24.82 s
+after sharing the checked connections and leases, and 13.18 s after also
+reusing the parsed wire catalog. Each returned exactly the accepted slot
+receipt. These times cover the slot check alone and exclude input preparation,
+physical replay and inventory verification.

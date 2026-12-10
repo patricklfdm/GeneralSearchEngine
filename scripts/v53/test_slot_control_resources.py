@@ -54,6 +54,21 @@ def fixture():
 
 
 class SlotControlResourcesTest(unittest.TestCase):
+    def test_each_slot_replay_validates_its_connections_and_frame_leases_once(self):
+        data=fixture()
+        with patch.object(r.source.network,'replay',wraps=r.source.network.replay) as connections, \
+             patch.object(r.source.frames,'lifetimes',wraps=r.source.frames.lifetimes) as leases:
+            result=r.replay(*data)
+            self.assertTrue(result['slotResourcesQualified'])
+            self.assertEqual(1, connections.call_count)
+            self.assertEqual(1, leases.call_count)
+            self.assertIs(leases.call_args.args[0], data[2])
+            # A second invocation has to read the supplied evidence again.
+            data[1][0]['response']=data[1][0]['request']
+            with self.assertRaisesRegex(ValueError,'connection original response binding'):
+                r.replay(*data)
+            self.assertEqual(2,connections.call_count)
+
     def test_real_format_transport_and_separate_local_calls(self):
         data=fixture();before=copy.deepcopy(data);result=r.replay(*data)
         self.assertEqual((1,1,1,2,2,4),(result['deliveryReservations'],result['deliveryAttempts'],result['networkWaiters'],

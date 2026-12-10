@@ -1,5 +1,6 @@
 """Phase 0 independent framing fixture, not a production codec."""
 import base64
+from functools import lru_cache
 import hashlib
 import ipaddress
 import json
@@ -76,7 +77,28 @@ def encode(family,name,value):
 
 
 def decode(data,family,name,root=None):
-    c=catalog();need(family in ('records','wire') and name in c[family],'family/kind');spec=c[family][name]
+    return _decode(data, family, name, root, catalog())
+
+
+@lru_cache(maxsize=1)
+def _wire_catalog(text):
+    # Cache only the schema. Read its contents again for each observed frame.
+    schema = json.loads(text)
+    kinds = {spec['id']: name for name, spec in schema['wire'].items()}
+    return schema, kinds
+
+
+def decode_wire(data):
+    need(len(data) >= 48, 'source exchange frame header')
+    schema, kinds = _wire_catalog(CATALOG.read_text())
+    identifier = int.from_bytes(data[8:10], 'big')
+    need(identifier in kinds, 'source exchange frame kind')
+    name = kinds[identifier]
+    return name, _decode(data, 'wire', name, None, schema)
+
+
+def _decode(data, family, name, root, c):
+    need(family in ('records','wire') and name in c[family],'family/kind');spec=c[family][name]
     need(type(data) is bytes and 48<len(data)<=spec['maximum'],'frame size')
     magic,major,minor,kind,flags,length=struct.unpack('>4sHHHHI',data[:16])
     need(magic==(b'GSER' if family=='records' else b'GSRP') and (major,minor)==(1,3),'protocol mismatch')
