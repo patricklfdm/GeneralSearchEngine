@@ -122,6 +122,31 @@ the stable voter. The maximum native qualification still requires the complete
 verified-backup history and its independent replay under the 300-second RPC
 and 20-hour round budgets.
 
+On December 10 a local diagnostic restored the failed run's after-close
+directories for nodes 1, 2 and 3 from the off-host archive. Every restored
+chunk matched its SHA-256. A private mount namespace preserved the original
+bootstrap paths. At cut 9 the two old voters each held the complete governing
+floor and lacked the FINAL vote. Each ran installed-generation maintenance
+and pulled the original acceptance, entry, payload and voter observation from
+the restored leader over an in-process link. The diagnostic addressed the
+recorded node-6 request to each old voter. Both returned ACCEPT_ACK and
+acknowledged the same durable vote after another cold open. The acceptance
+digest was `21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3`.
+
+| Old voter and operation | Elapsed seconds | File reads (GiB) | File writes (bytes) | Forces | Time in force (seconds) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Node 2 maintenance | 159.0 | 211.39 | 106,327 | 199 | 0.70 |
+| Node 3 maintenance | 162.0 | 211.39 | 106,327 | 199 | 1.33 |
+| Node 2 ACCEPT | 21.1 | 22.17 | 2,751 | 3 | 0.012 |
+| Node 3 ACCEPT | 22.2 | 22.17 | 2,751 | 3 | 0.014 |
+
+JFR counted calls under the restored voter directories, including cached reads
+and the leader's reverse transfers. The voters ran sequentially on WSL with
+the runtime at `de097721`. The elapsed times apply to the retained-floor
+suffix. The native original also includes floor acquisition, network traffic,
+concurrent voters, proof and publication. Its complete execution and replay
+remain the acceptance criteria.
+
 Placement, retirement and joined-owner checks compare freshly read file bytes
 and identities with the bound inventory. Each verification now hashes each file once.
 Initial custody capture still takes two readings. Checks on both sides of callbacks,
