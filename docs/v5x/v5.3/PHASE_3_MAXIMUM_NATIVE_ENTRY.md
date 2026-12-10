@@ -392,3 +392,17 @@ SHA-256 intrinsic for comparison with measured guest hash throughput. The
 cloud JVM had the intrinsic enabled. A separate ordinary EMPTY control using
 the same compiled classes completed FINAL, the stable BARRIER and cold reopen
 in one Maven execution. [Diagnostic profile and control receipt](phase3-evidence/local-receiver-profile-48611461841.json)
+
+Installed-voter maintenance now borrows the selector, ballot, identity and
+resource pool from its original voting permit when it pulls a prefix. The
+permit rereads the physical local files after checking the enclosing scope
+on each send and reply. Pre-grant maintenance and general read-only discovery
+continue through their existing read-only checks.
+
+On the restored node-2, opening a pull and reaching its first source offer
+took 5.27–5.33 CPU seconds with both guards and 2.61–2.71 with the installed
+permit. Thread reads fell from 1.21 GB to 0.61 GB. The probe stopped at the
+outgoing offer on each trial, using both guards on the first and fourth trials
+and the installed permit on the two middle trials. The complete
+receiver still needs to acquire its floor, persist the vote and return the ACK
+within the sender's retry window. [First-offer comparison and guard regression](phase3-evidence/installed-prefix-comparison-48611461841.json)

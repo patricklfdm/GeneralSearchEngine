@@ -48,6 +48,18 @@ final class MembershipSourcePull implements AutoCloseable {
     private byte[] ancestryBytes;
     private boolean completeAncestry;
 
+    /** The installed selector pins the local view and ballot. The remote hint
+     * selects the peer and cut. Recheck the physical voter after each scope callback. */
+    static MembershipSourcePull installedPrefix(MembershipGrantJournal.Voting voting, MembershipDiscovery.Hint hint,
+            ReplicationBounds bounds, Link link, Guard scope, LongSupplier clock, long started, long budget) throws IOException {
+        Guard guard = () -> {
+            scope.check();
+            voting.check();
+        };
+        guard.check();
+        return new MembershipSourcePull(voting.before, voting.identity(), hint.peer(), voting.ballot, UUID.randomUUID(),
+                voting.resources(), bounds, link, guard, clock, started, budget, hint.cut());
+    }
     MembershipSourcePull(MembershipCapsule verified,MembershipIdentity local,MembershipIdentity source,Map<String,Object> ballot,UUID session,
             MembershipResources resources,ReplicationBounds bounds,Link link,Guard guard,LongSupplier clock,long started,long budget) {
         this(verified,local,source,ballot,session,resources,bounds,link,guard,clock,started,budget,null);

@@ -1813,6 +1813,8 @@ final class MembershipGrantJournal implements AutoCloseable {
             before=current.capsule;ballot=Map.copyOf(object(promise.value().get("ballot")));
             selected=selection.digest();selector=current.selector.digest();check();
         }
+        MembershipIdentity identity() { return identity; }
+        MembershipResources resources() { return resources; }
         void check()throws IOException {
             synchronized(MembershipGrantJournal.this){checkOwner();
                 fence(ballot);

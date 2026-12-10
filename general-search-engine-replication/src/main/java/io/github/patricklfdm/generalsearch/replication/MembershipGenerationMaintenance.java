@@ -59,11 +59,20 @@ final class MembershipGenerationMaintenance implements AutoCloseable {
         published=beforeGrant?owner.campaignMaintenance(resources):null;
         context=beforeGrant?published.context:original.before.context;ballot=beforeGrant?published.ballot:original.ballot;check();
     }
-    private void check()throws IOException {
+    private void checkWindow() {
+        long elapsed = clock.getAsLong() - started;
+        require(!closed && elapsed >= 0 && elapsed < budget, "native maintenance closed/original deadline");
+    }
+    private void checkParent()throws IOException {
         if(closed)guard.check(); // Preserve a positive parent revocation, never infer one.
-        long elapsed=clock.getAsLong()-started;require(!closed && elapsed>=0 && elapsed<budget,"native maintenance closed/original deadline");
-        guard.check();if(published==null)original.check();else published.check(grant);elapsed=clock.getAsLong()-started;
-        require(!closed && elapsed>=0 && elapsed<budget,"native maintenance closed/original deadline");
+        checkWindow();
+        guard.check();
+    }
+    private void check()throws IOException {
+        checkParent();
+        if (published == null) original.check();
+        else published.check(grant);
+        checkWindow();
     }
     private boolean quorum(Collection<String> voters) {
         for(String side:List.of("old","new")) {var members=MembershipContext.nodes(context.view,side);
@@ -75,7 +84,12 @@ final class MembershipGenerationMaintenance implements AutoCloseable {
         try(work){return work.query(peer);}finally{synchronized(this){if(discovery==work)discovery=null;}}
     }
     private MembershipSourcePull prefix(MembershipDiscovery.Hint hint)throws IOException {
-        var work=MembershipSourcePull.prefix(owner,hint,resources,bounds,link,this::check,clock,started,budget);
+        var work = original == null
+                ? MembershipSourcePull.prefix(owner, hint, resources, bounds, link, this::check, clock, started, budget)
+                : MembershipSourcePull.installedPrefix(original, hint, bounds, link, () -> {
+                    checkParent();
+                    checkWindow();
+                }, clock, started, budget);
         synchronized(this){if(!closed){pulls.add(work);return work;}}
         work.close();throw new IOException("native maintenance closed");
     }

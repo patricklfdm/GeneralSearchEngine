@@ -1,0 +1,58 @@
+{
+  "scope": "WSL first outbound prefix offer on a restored installed voter",
+  "originalRun": "48611461841",
+  "originalSource": "ea9ba4061c020fa40b2439e214298104d2cc66cd",
+  "originalStorageInventorySha256": "49c341f710d926ba53d5eab3ba83a1e4d1fc7799dd60639bdd82d6d4c60b45c4",
+  "restoredMember": "node-2",
+  "destination": "node-1",
+  "wireScope": "Validated first offer, then injected a local stop before network delivery",
+  "classesFromChangedSourceFiles": {
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGenerationMaintenance.java": "43ba015a5c8400e3f237ec1eac74ff8e8f415547af72b4b09a5bcf55770e6fd1",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGrantJournal.java": "10002435ad7866e8bce83bc394be714d14ebcabebad67c5904ea7873cbb341a6",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipSourcePull.java": "58b8feb4e4fff6f028cf6f5da7eb2c2e9f2bf39d7043745441baa78dab111388",
+    "general-search-engine-replication/src/test/java/io/github/patricklfdm/generalsearch/replication/V53NativeVotingTest.java": "e7b24e2ed33a203e5e072b530403fb17edb3eb57ce89032ccf4a6ec9209d5add"
+  },
+  "measurement": {
+    "qualification": false,
+    "samples": [
+      {
+        "mode": "two-guards",
+        "rcharBytes": 1210773963,
+        "threadCpuNanos": 5332502534
+      },
+      {
+        "mode": "installed",
+        "rcharBytes": 605287971,
+        "threadCpuNanos": 2711510104
+      },
+      {
+        "mode": "installed",
+        "rcharBytes": 605287971,
+        "threadCpuNanos": 2608896311
+      },
+      {
+        "mode": "two-guards",
+        "rcharBytes": 1210575321,
+        "threadCpuNanos": 5271724560
+      }
+    ],
+    "status": "PASS"
+  },
+  "guardRegression": {
+    "correct": "PASS",
+    "withoutPhysicalVotingCheck": "targeted JUnit assertion failed when a modified local selector was accepted",
+    "covered": [
+      "same-inode byte change in scope before first send",
+      "same-inode byte change after receipt before staging",
+      "expiry at the first reply",
+      "higher ballot before opening a pull"
+    ]
+  },
+  "archive": {
+    "name": "installed-prefix-comparison.zip",
+    "sha256": "2eb84a5d32a86b8455376e2410f7ce130ab7469cd559c2841736dd2dc1e9d8ce",
+    "bytes": 5768
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}

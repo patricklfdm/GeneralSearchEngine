@@ -103,6 +103,72 @@ class V53NativeVotingTest {
             f.snapshot(applicationEnabled?"after-ingress":"after-voting");V53NativeApplicationTest.save(f);
         }
     }
+    @Test void installedPrefixChecksLocalBytesAfterTheScopeCallbackAndAfterTheReply()throws Exception {
+        try (var n = new Network(3, false)) {
+            var reader = n.owners.get(1);
+            var peer = n.owners.getFirst();
+            var voting = reader.voting(n.budgets.get(1));
+            var hint = new MembershipDiscovery.Hint(peer.activationIdentity(), peer.activationContext().cut, false);
+            var selector = n.f.request.targets().get(1).replicaDirectory().resolve("selector.gsr");
+            byte[] original = Files.readAllBytes(selector);
+            byte[] changed = original.clone();
+            changed[changed.length - 1] ^= 1;
+            for (boolean afterReply : List.of(false, true)) {
+                var armed = new AtomicBoolean();
+                var sends = new AtomicInteger();
+                var scratch = temp.resolve("prefix-" + afterReply);
+                try (var service = MembershipTransferService.prefix(peer, n.budgets.getFirst(),
+                        ReplicationBounds.defaults(), () -> {}, () -> 0L, 0, BUDGET);
+                     var pull = MembershipSourcePull.installedPrefix(voting, hint, ReplicationBounds.defaults(), (target, request, kind, deadline) -> {
+                         sends.incrementAndGet();
+                         try {
+                             var response = service.handle(reader.activationIdentity(), request);
+                             if (afterReply) armed.set(true);
+                             return CompletableFuture.completedFuture(response);
+                         } catch (IOException error) {
+                             return CompletableFuture.failedFuture(error);
+                         }
+                     }, () -> { if (armed.getAndSet(false)) Files.write(selector, changed); }, () -> 0L, 0, BUDGET)) {
+                    armed.set(!afterReply);
+                    assertThrows(IllegalArgumentException.class, () -> pull.fetchPrefix(scratch));
+                    assertArrayEquals(changed, Files.readAllBytes(selector));
+                    assertEquals(afterReply ? 1 : 0, sends.get());
+                    assertFalse(Files.exists(scratch));
+                } finally {
+                    Files.write(selector, original);
+                }
+            }
+
+            var now = new AtomicLong();
+            var sent = new AtomicInteger();
+            try (var service = MembershipTransferService.prefix(peer, n.budgets.getFirst(),
+                    ReplicationBounds.defaults(), () -> {}, now::get, 0, BUDGET);
+                 var pull = MembershipSourcePull.installedPrefix(voting, hint, ReplicationBounds.defaults(),
+                         (target, request, kind, deadline) -> {
+                             try {
+                                 var response = service.handle(reader.activationIdentity(), request);
+                                 sent.incrementAndGet();
+                                 now.set(BUDGET);
+                                 return CompletableFuture.completedFuture(response);
+                             } catch (IOException error) {
+                                 return CompletableFuture.failedFuture(error);
+                             }
+                         }, () -> {}, now::get, 0, BUDGET)) {
+                Path scratch = temp.resolve("expired-prefix");
+                var error = assertThrows(IllegalArgumentException.class, () -> pull.fetchPrefix(scratch));
+                assertTrue(error.getMessage().contains("deadline"));
+                assertEquals(1, sent.get());
+                assertFalse(Files.exists(scratch));
+            }
+            var higher = new TreeMap<>(voting.ballot);
+            higher.put("counter", number(higher.get("counter")) + 1);
+            reader.observeCurrent(higher);
+            assertThrows(MembershipGrantJournal.HigherBallot.class, () -> MembershipSourcePull.installedPrefix(voting, hint,
+                    ReplicationBounds.defaults(), (target, request, kind, deadline) -> {
+                        throw new AssertionError("fenced local voter sent a request");
+                    }, () -> {}, () -> 0L, 0, BUDGET));
+        }
+    }
     @Test void realTcpForcesFirstAcceptAndProofAtEveryOriginalVoter()throws Exception {
         for(int size:List.of(3,4,5))for(boolean data:List.of(false,true))try(var n=new Network(size,data)) {
             for(int i=1;i<size;i++)assertTrue(n.owners.get(i).voting(n.budgets.get(i)).record("ACCEPT").isEmpty());
