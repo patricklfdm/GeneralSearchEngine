@@ -1,0 +1,82 @@
+{
+  "schema": "gse-v53-maximum-native-failure-provenance-v1",
+  "repository": "patricklfdm/GeneralSearchEngine",
+  "workflow": ".github/workflows/v53-maximum-native-resources.yml",
+  "observedAt": "2026-12-10T11:35:08.220628+00:00",
+  "receiptPathInArtifact": "receipt.json",
+  "status": "VERIFIED",
+  "scope": "historical failed execution diagnostics",
+  "phase3Complete": false,
+  "failures": [
+    {
+      "run": "44191186582",
+      "attempt": 1,
+      "source": "60ad5a3a776ac58b7d6ae69a33ed5dac9f34babd",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44191186582/job/134421194627",
+      "artifactId": 14377099384,
+      "artifactSha256": "sha256:5471f7e40d74b3491a0d73dd85bb3860d7b0c3305981ba94d7b76ccafd1d7c5b",
+      "artifactBytes": 12621,
+      "receiptSha256": "c6580412450b6b659cbf9a70ba4c5fffbc5ea39dbc2aba21b38043f70f1f7938"
+    },
+    {
+      "run": "44203209993",
+      "attempt": 1,
+      "source": "e8f02b1563870dfd2c3269f7bc5751f5969f97c4",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44203209993/job/134462784884",
+      "artifactId": 14383392493,
+      "artifactSha256": "sha256:9953d00320b1426a82a4ff8fafa59be727473a95ad14852181d7fd1ac8e9bf4d",
+      "artifactBytes": 12621,
+      "receiptSha256": "83612db664f93d269f43fddb5c0cb7dc7054f38b771c79da15e7f35703cf9e5d"
+    },
+    {
+      "run": "44487786088",
+      "attempt": 1,
+      "source": "4670cc1f166077a33dc8a7489e49641e3e2c22c7",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44487786088/job/135435983668",
+      "artifactId": 14515380932,
+      "artifactSha256": "sha256:a082f7eba52989b2de8e3569f6ed5be74161bcaf67da538cb28416a6c242b472",
+      "artifactBytes": 12696,
+      "receiptSha256": "988b83d432af9ed80ec7899a3f3e8ac83f75884721b498365d2c7ba9a9514540"
+    },
+    {
+      "run": "44531213031",
+      "attempt": 1,
+      "source": "faeb10015a94b93141d3c23250d1a03be45296d9",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44531213031/job/135585351285",
+      "artifactId": 14577066193,
+      "artifactSha256": "sha256:90d509c4ebd0804394a696b3cb85a7e40914b9a88ccd6fa0f807a281e1e3fc83",
+      "artifactBytes": 11782,
+      "receiptSha256": "3eb633486998c49fce1f019cc19029287a2c3e980455a6f2b5f7ae03939b6314"
+    },
+    {
+      "run": "44624736872",
+      "attempt": 1,
+      "source": "e700bb68defebae8c4b70380351d9cde1421b123",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44624736872/job/135916037782",
+      "artifactId": 14618779926,
+      "artifactSha256": "sha256:4110f156b46e79092428f6478d79658b4e07b87899256d588ab4ce1a06e73d32",
+      "artifactBytes": 23944,
+      "receiptSha256": "a5e1909d85943bc8d9c522ff0c0ca95b48006c5fa80461b4030b508df614f998"
+    },
+    {
+      "run": "44725829368",
+      "attempt": 1,
+      "source": "7234810091f5b7ad43619c1b76808e1f3f4e69b5",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44725829368/job/136253375945",
+      "artifactId": 14683804731,
+      "artifactSha256": "sha256:253f1efae954237c9b54a6568d97acb10a0bb50125b2ce0b54ce7657cf27d998",
+      "artifactBytes": 32597,
+      "receiptSha256": "7f87fc0be4bad7e2f161b27cc2bfea3c1181126ad523e2ccc1f9fce4d23c8e35"
+    },
+    {
+      "run": "44854501978",
+      "attempt": 1,
+      "source": "c5683b0437ab1a5ec16d419eaa0e7fdef4ef9f8e",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44854501978/job/136693708297",
+      "artifactId": 14715035547,
+      "artifactSha256": "sha256:1beb1d04848a068ff37757be5b104b21347041a036de71d436390ea9360d3e5c",
+      "artifactBytes": 27554,
+      "receiptSha256": "9ba91e86767bebc2914277dd91ecbf3b53160038ffbb260d79ac45bd5e21cdb3"
+    }
+  ]
+}

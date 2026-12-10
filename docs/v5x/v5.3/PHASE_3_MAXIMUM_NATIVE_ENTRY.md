@@ -201,6 +201,16 @@ Its successful scope is one maximum-image native history's observed ownership;
 combined maximum pressure, whole-reader memory and final-source qualification
 remain explicitly false.
 
+## Historical failure evidence
+
+On 2026-12-10, the workflow run list contained seven completed failed runs.
+Each had one attempt. For each run, the original execution job failed on the
+recorded commit. The downloaded execution diagnostics ZIP matched GitHub's
+SHA-256 digest, and its `receipt.json` matched the retained local failure
+receipt byte for byte. The [failure inventory](phase3-evidence/maximum-native-failure-provenance-20261210.json)
+records the job URL, artifact ID, ZIP digest and receipt digest for each attempt.
+Full protocol replay and final-source admission remain separate gates.
+
 ## Future execution
 
 Run only on a qualifying native Linux host, after the remaining reader-memory
