@@ -112,7 +112,9 @@ final class MembershipFloorFiles implements AutoCloseable {
             require(metadata<=MembershipResources.Unit.SOURCE.bytes,"floor retained metadata capacity");
             require(directory.getValue().equals(key(path.resolve(directory.getKey()))) && children(path.resolve(directory.getKey()),32).equals(names),"floor source directory changed");
         }
-        for(var file:files.entrySet())require(file.getValue().equals(inspect(path.resolve(file.getKey()),file.getValue().bytes(),file.getValue().digest())),"floor file inode changed");
+        MembershipImageChecks.verify(checks -> {
+            for (var file : files.entrySet()) checks.check(path.resolve(file.getKey()), file.getValue(), "floor file inode changed");
+        });
         if(files.containsKey(LOCAL)) {
             require(pinned!=null && prefix(AdmissionPaths.read(path.resolve(LOCAL),4096),pinned.selector.bytes()),"floor local selector changed");
             require(!directories.containsKey(pinned.manifest.digest()),"floor local original cannot mix with copied directory");

@@ -69,10 +69,13 @@ final class MembershipGenerationFiles implements AutoCloseable {
         if(Files.exists(selector,LinkOption.NOFOLLOW_LINKS)) {byte[] bytes=AdmissionPaths.read(selector,4096);pending=inspect(selector,bytes.length,hash(bytes));}
     }
     void check() throws IOException {
+        MembershipImageChecks.verify(this::checkFiles);
+    }
+    void checkFiles(MembershipImageChecks checks) throws IOException {
         require(exists==Files.exists(path,LinkOption.NOFOLLOW_LINKS),"inactive generation changed");
         if(exists) {
             require(pathKey.equals(key(path)) && children(path,32).equals(files.keySet()),"inactive generation inventory changed");
-            for(var row:files.entrySet())require(row.getValue().equals(inspect(path.resolve(row.getKey()),row.getValue().bytes(),row.getValue().digest())),"inactive generation inode changed");
+            for(var row:files.entrySet())checks.check(path.resolve(row.getKey()),row.getValue(),"inactive generation inode changed");
         }
         require((pending!=null)==Files.exists(parent.resolve(PENDING),LinkOption.NOFOLLOW_LINKS),"pending selector changed");
         if(pending!=null)require(pending.equals(inspect(parent.resolve(PENDING),pending.bytes(),pending.digest())),"pending selector inode changed");

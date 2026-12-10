@@ -2611,9 +2611,10 @@ final class MembershipGrantJournal implements AutoCloseable {
             // this exact immutable generation's ancestry once for this invocation;
             // ancestry() still rechecks every original file before returning bytes.
             // Nothing is cached across owner checks, callbacks or protocol work.
-            byte[] ancestry=peers || learners || futures?current.ancestry():null;
-            if(current!=null && ancestry==null)current.check();
-            if(inactive!=null)inactive.check();
+            byte[] ancestry=peers || learners || futures?current.ancestry(inactive):null;
+            if (current == null) {
+                if (inactive != null) inactive.check();
+            } else if (ancestry == null) current.checkAlongside(inactive);
             // Decode/authenticate the freshly read supplemental statements once
             // for these three read-only ledger checks. Each ledger still checks
             // its own identities, view, completions and exact required parents.

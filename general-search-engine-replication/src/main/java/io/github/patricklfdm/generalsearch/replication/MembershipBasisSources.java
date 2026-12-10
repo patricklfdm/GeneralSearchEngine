@@ -221,11 +221,14 @@ final class MembershipBasisSources implements AutoCloseable {
     }
     void check() throws IOException {
         require(directoryKey.equals(key(directory)) && children(directory,6).equals(retained.keySet()),"retained source directory changed");
+        MembershipImageChecks.verify(this::checkFiles);
+    }
+    private void checkFiles(MembershipImageChecks checks) throws IOException {
         for(var source:retained.entrySet()) {
             Path path=directory.resolve(source.getKey());require(subdirectories.get(source.getKey()).equals(key(path)),"retained source inode changed");
             require(children(path,8).equals(source.getValue().keySet()),"retained source file inventory");
             for(var file:source.getValue().entrySet()) {
-                FileIdentity old=file.getValue();require(old.equals(inspect(path.resolve(file.getKey()),old.bytes(),old.digest())),"retained source inode changed");
+                checks.check(path.resolve(file.getKey()),file.getValue(),"retained source inode changed");
             }
         }
     }
