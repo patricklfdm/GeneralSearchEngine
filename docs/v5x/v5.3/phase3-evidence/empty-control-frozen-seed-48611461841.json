@@ -1,0 +1,52 @@
+{
+  "scope": "Ordinary EMPTY required-four control from retained seed",
+  "source": "ea9ba4061c020fa40b2439e214298104d2cc66cd",
+  "paidSeedRun": "48611461841",
+  "seedZipSha256": "40253037f1902df5005f19525c26d4255b7e5931c098d9088aac36ef141b7d95",
+  "profile": "5-REPLACE-required-four",
+  "pins": {
+    "buildSha256": "91d34fd71bd3ad332905466d5df49b190f4acefb2e3ec000a7cdbd5f01e5ffe5",
+    "readerSha256": "2fdcf2a09a9dabb274059e55c1de780f8d34f2b24a101b3bcf034fba64b8da48",
+    "sourceSha256": "da0b94759997ecdea3df5a528aae559a415f9cb79effd9493206687253d598ad",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970"
+  },
+  "executionEnvironment": "local WSL loopback",
+  "executionRetries": 0,
+  "junit": {
+    "className": "io.github.patricklfdm.generalsearch.replication.V53JoiningIntentExportTest",
+    "errors": 0,
+    "failures": 0,
+    "method": "requiredFourVotersCompleteReplacementFinalAndStableBarrier",
+    "retries": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "observedResourcesQualified": true,
+  "combinedResourcesQualified": false,
+  "rawInventorySha256": "afb86c880e79a234e55994757512ffa3e3da5909cb01d9ba8cd754ca200bd4b2",
+  "producerReceiptSha256": "bfe0fe00c92101acff53c55076e7cb2649a7c98d83a06eeeae13955a50f2f468",
+  "verifierReceiptSha256": "70f805dc0f4a9b10a8276a11befcf4c0eaec5de1a5171518cc4c67ed0c7d2295",
+  "originalFirst": true,
+  "originalPreserved": true,
+  "negativeCounts": {
+    "accounting": 15,
+    "activation-control": 20,
+    "export-allocations": 18,
+    "files": 13,
+    "handoff": 19,
+    "joining-close": 12,
+    "network-close": 12,
+    "slot-control": 22,
+    "voting-control": 16
+  },
+  "originalAndVerificationSeconds": 2726.816,
+  "archive": {
+    "name": "local-empty-verified-original.tar.gz",
+    "files": 15382,
+    "bytes": 50556652,
+    "sha256": "59b576096a8e6f35f8c7e9795184b020ffd141630eb8f4885a2098507a8171ce",
+    "rawInventorySha256": "afb86c880e79a234e55994757512ffa3e3da5909cb01d9ba8cd754ca200bd4b2"
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}

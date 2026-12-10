@@ -393,6 +393,12 @@ cloud JVM had the intrinsic enabled. A separate ordinary EMPTY control using
 the same compiled classes completed FINAL, the stable BARRIER and cold reopen
 in one Maven execution. [Diagnostic profile and control receipt](phase3-evidence/local-receiver-profile-48611461841.json)
 
+Independent replay of that EMPTY history verified the original first, rejected
+all 147 evidence mutations across nine families, and verified that the original
+was preserved. Capture and replay took 45 minutes 27 seconds in total.
+The scope is observed resource ownership for the ordinary profile at
+`ea9ba406`. [Verification and off-host archive](phase3-evidence/empty-control-frozen-seed-48611461841.json)
+
 Installed-voter maintenance now borrows the selector, ballot, identity and
 resource pool from its original voting permit when it pulls a prefix. The
 permit rereads the physical local files after checking the enclosing scope
