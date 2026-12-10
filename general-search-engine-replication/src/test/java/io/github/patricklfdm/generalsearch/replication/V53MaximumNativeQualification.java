@@ -23,6 +23,27 @@ class V53MaximumNativeQualification {
     static final String ROUND_PROPERTY="v53.maximumNative.roundLifetimeSeconds";
     static final int ROUND_SECONDS=20*60*60;
     private static final int REQUEST_TIMEOUT_MILLIS=300_000;
+    /** Cumulative platform-thread counters for comparing milestones in this JVM. */
+    static String storageCounters(Path io) {
+        var thread=Thread.currentThread();
+        if(thread.isVirtual())return " threadCounters=unavailable";
+        try {
+            var bean=java.lang.management.ManagementFactory.getThreadMXBean();
+            var counters=new StringBuilder(" javaThreadId=").append(thread.threadId());
+            if(bean.isCurrentThreadCpuTimeSupported() && bean.isThreadCpuTimeEnabled())
+                counters.append(" threadCpuNanos=").append(bean.getCurrentThreadCpuTime());
+            for(String line:Files.readAllLines(io)) {
+                int separator=line.indexOf(':');
+                if(separator<0)continue;
+                String key=line.substring(0,separator);
+                if(Set.of("rchar","wchar","read_bytes","write_bytes").contains(key))
+                    counters.append(' ').append(key).append('=').append(Long.parseLong(line.substring(separator+1).trim()));
+            }
+            return counters.toString();
+        }catch(java.io.IOException|SecurityException|NumberFormatException unavailable) {
+            return " threadCounters=unavailable";
+        }
+    }
     static ReplicationBounds checkConfiguration(){
         V53BackupJoiningQualification.checkConfiguration();
         assertEquals(Integer.toString(REQUEST_TIMEOUT_MILLIS),System.getProperty(REQUEST_TIMEOUT_PROPERTY),REQUEST_TIMEOUT_PROPERTY);

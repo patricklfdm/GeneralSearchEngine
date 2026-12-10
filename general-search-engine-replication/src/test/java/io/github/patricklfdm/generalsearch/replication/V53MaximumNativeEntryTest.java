@@ -9,6 +9,16 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Configuration components only. Never invokes the maximum native history. */
 class V53MaximumNativeEntryTest {
     @TempDir(factory=V53MaximumNativeQualification.WorkspaceTemporaryDirectory.class) Path temp;
+    @Test void storageMilestoneCountersKeepLogicalAndDeviceBytesSeparate()throws Exception {
+        Path io=temp.resolve("io");
+        assertEquals(" threadCounters=unavailable",V53MaximumNativeQualification.storageCounters(io));
+        Files.writeString(io,"rchar: 8127\nwchar: 257\nsyscr: 3\nread_bytes: 0\nwrite_bytes: 4096\n");
+        String counters=V53MaximumNativeQualification.storageCounters(io);
+        assertTrue(counters.startsWith(" javaThreadId="+Thread.currentThread().threadId()+" "));
+        assertTrue(counters.endsWith(" rchar=8127 wchar=257 read_bytes=0 write_bytes=4096"));
+        Files.writeString(io,"rchar: invalid\n");
+        assertEquals(" threadCounters=unavailable",V53MaximumNativeQualification.storageCounters(io));
+    }
     @Test void junitPrivateStorageUsesTheWorkspaceVolume()throws Exception {
         Path root=Path.of("target/v53-maximum-native-work").toRealPath();
         assertEquals(root,temp.toRealPath().getParent());

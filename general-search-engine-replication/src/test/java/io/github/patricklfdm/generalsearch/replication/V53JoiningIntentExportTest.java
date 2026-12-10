@@ -47,7 +47,9 @@ class V53JoiningIntentExportTest {
                 "FLOOR_RESERVED","FLOOR_COPIES_FORCED","FLOOR_BEFORE_RETURN","RETIREMENT_RESERVED",
                 "RETIREMENT_BEFORE_RETURN","FLOOR_RELEASE_CLEARED","ACCEPT_PARENT_FORCED");
         void storageProgress(String node,String event) {
-            if(maximum && STORAGE_PROGRESS.contains(event))progress(node+"-"+event);
+            if(maximum && STORAGE_PROGRESS.contains(event))
+                System.out.println("v53MaximumNativeProgress="+node+"-"+event+elapsed()
+                        +V53MaximumNativeQualification.storageCounters(Path.of("/proc/thread-self/io")));
         }
         void incomingProgress(String node,String event,Decoded request) {
             if(maximum && (request.kind().equals("PREPARE") || request.kind().equals("ACCEPT"))

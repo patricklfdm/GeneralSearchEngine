@@ -265,6 +265,14 @@ The original cloud JVM's SHA settings were unavailable. A local digest probe
 was sensitive to SHA acceleration, so the runner runbook now records the JVM
 flags with the CPU platform for comparisons across machines.
 
+Maximum-native storage milestone lines in the Maven log include cumulative
+Linux I/O counters and, when available, CPU nanoseconds for the emitting
+platform thread. Subtract two samples with the same Java thread ID in the
+same JVM. `rchar` and `wchar` count bytes passed through read and write calls,
+including cached data. `read_bytes` and `write_bytes` report kernel storage
+accounting. Work on other threads is outside that interval. These diagnostics
+add context to floor acquisition, retirement and durable ACCEPT timing.
+
 ## Future execution
 
 Run only on a qualifying native Linux host, after the remaining reader-memory
