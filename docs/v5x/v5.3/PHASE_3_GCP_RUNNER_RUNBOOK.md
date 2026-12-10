@@ -113,6 +113,13 @@ same JDK as the test worker. These observations help compare installations of
 the same machine type. On run 48536120085 the Compute API reported Intel
 Broadwell, but the original attempt did not record the worker's intrinsic flags.
 
+The maximum-native test now prints `v53MaximumNativeWorker` in its Maven log
+before creating the original seed. The line contains the worker PID, JDK
+version, effective `UseSHA` and effective `UseSHA256Intrinsics`. The maximum
+profile unlocks diagnostic options so the forked test JVM can read the latter
+flag. A value of `false` means disabled and `unavailable` means the JVM could
+not report it. Compare this line with the guest probe when interpreting a run.
+
 ```bash
 lscpu
 "$JAVA_HOME/bin/java" -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -version 2>&1 \

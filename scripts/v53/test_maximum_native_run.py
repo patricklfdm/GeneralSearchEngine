@@ -38,7 +38,10 @@ class MaximumNativeRunTest(unittest.TestCase):
         self.assertIn('-Dtest='+m.MAXIMUM_CLASS+'#'+m.MAXIMUM_METHOD,maximum)
         self.assertIn('-Dtest='+m.CLASS+'#'+m.METHOD,ordinary)
         self.assertIn('-Dtest='+m.BACKUP_CLASS+'#'+m.BACKUP_METHOD,small)
-        self.assertIn('-DargLine=-Xmx4g',maximum)
+        self.assertEqual(['-DargLine=-Xmx4g -XX:+UnlockDiagnosticVMOptions'],
+                         [v for v in maximum if v.startswith('-DargLine=')])
+        self.assertEqual(['-DargLine=-Xmx4g'],[v for v in small if v.startswith('-DargLine=')])
+        self.assertFalse(any(v.startswith('-DargLine=') for v in ordinary))
         self.assertFalse(any('retry' in v.lower() or 'skipTests' in v or 'timeout' in v.lower() for v in maximum if v!=timeout))
         self.assertNotIn(m.MAXIMUM_PROFILE,[v[1] for v in cohort.MEMBERS.values()])
 

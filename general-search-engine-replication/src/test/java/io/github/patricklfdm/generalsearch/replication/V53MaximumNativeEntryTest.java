@@ -9,6 +9,20 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Configuration components only. Never invokes the maximum native history. */
 class V53MaximumNativeEntryTest {
     @TempDir(factory=V53MaximumNativeQualification.WorkspaceTemporaryDirectory.class) Path temp;
+    @Test void workerReadsTheEffectiveShaOptionsWithoutTreatingUnavailableAsFalse() {
+        String useSha = V53MaximumNativeQualification.workerOption("UseSHA");
+        assertTrue(Set.of("true", "false").contains(useSha));
+        String sha256 = V53MaximumNativeQualification.workerOption("UseSHA256Intrinsics");
+        var arguments = java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments();
+        if (arguments.contains("-XX:-UseSHA256Intrinsics")) {
+            assertEquals("false", sha256);
+        } else if ("true".equals(V53MaximumNativeQualification.workerOption("UnlockDiagnosticVMOptions"))) {
+            assertTrue(Set.of("true", "false").contains(sha256));
+        } else {
+            assertTrue(Set.of("true", "false", "unavailable").contains(sha256));
+        }
+        assertEquals("unavailable", V53MaximumNativeQualification.workerOption("V53NonexistentFlag"));
+    }
     @Test void storageMilestoneCountersKeepLogicalAndDeviceBytesSeparate()throws Exception {
         Path io=temp.resolve("io");
         assertEquals(" threadCounters=unavailable",V53MaximumNativeQualification.storageCounters(io));

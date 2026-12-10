@@ -82,6 +82,11 @@ def check_markers(value,profile):
 
 def command(profile):
     cls,method,_=selected(profile)
+    jvm_args = {
+        PROFILE: [],
+        BACKUP_PROFILE: ['-DargLine=-Xmx4g'],
+        MAXIMUM_PROFILE: ['-DargLine=-Xmx4g -XX:+UnlockDiagnosticVMOptions'],
+    }
     return ['-o','-B','-ntp','-f','reactor/pom.xml','-pl','../'+h.MODULE,'-am',
             '-Dsurefire.failIfNoSpecifiedTests=false','-Dtest='+cls+'#'+method,
             '-Dv53.joining.requiredFour=true','-Dv53.publication.resources=true',
@@ -89,7 +94,7 @@ def command(profile):
             '-Dv53.resource.storage.transfers=true','-Dv53.resource.owner.close=true',
             '-Dv53.resource.joined.close=true','-Dv53.resource.source.control=true',
             '-Dv53.resource.control.close=true','-Dv53.resource.export.ownership=true','-Dv53.resource.slot.control=true',
-            *([] if profile==PROFILE else ['-DargLine=-Xmx4g']),
+            *jvm_args[profile],
             *([f'-D{MAXIMUM_TIMEOUT_PROPERTY}={MAXIMUM_TIMEOUT_MS}',
                f'-D{MAXIMUM_ROUND_PROPERTY}={MAXIMUM_ROUND_SECONDS}'] if profile==MAXIMUM_PROFILE else []),'test']
 

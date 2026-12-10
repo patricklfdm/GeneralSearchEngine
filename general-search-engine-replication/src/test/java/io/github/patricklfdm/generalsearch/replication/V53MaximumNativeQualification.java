@@ -1,5 +1,7 @@
 package io.github.patricklfdm.generalsearch.replication;
 
+import com.sun.management.HotSpotDiagnosticMXBean;
+import java.lang.management.ManagementFactory;
 import java.nio.file.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
@@ -23,6 +25,17 @@ class V53MaximumNativeQualification {
     static final String ROUND_PROPERTY="v53.maximumNative.roundLifetimeSeconds";
     static final int ROUND_SECONDS=20*60*60;
     private static final int REQUEST_TIMEOUT_MILLIS=300_000;
+
+    static String workerOption(String name) {
+        var bean = ManagementFactory.getPlatformMXBean(HotSpotDiagnosticMXBean.class);
+        if (bean == null) return "unavailable";
+        try {
+            return bean.getVMOption(name).getValue();
+        } catch (IllegalArgumentException unavailable) {
+            return "unavailable";
+        }
+    }
+
     /** Cumulative platform-thread counters for comparing milestones in this JVM. */
     static String storageCounters(Path io) {
         var thread=Thread.currentThread();
@@ -100,6 +113,8 @@ class V53MaximumNativeQualification {
     @Test void maximumImageCompletesRequiredFourReplacement()throws Exception {
         var timing=new V53JoiningIntentExportTest.RunTiming(true,System.nanoTime());
         var bounds=checkConfiguration();
+        System.out.printf("v53MaximumNativeWorker pid=%d java=%s UseSHA=%s UseSHA256Intrinsics=%s%n",
+                ProcessHandle.current().pid(), Runtime.version(), workerOption("UseSHA"), workerOption("UseSHA256Intrinsics"));
         Path evidence=Files.createDirectories(Path.of("target/v53-maximum-native-seed/run-"+UUID.randomUUID()));
         System.out.println("v53MaximumNativeSeedEvidence="+evidence.toAbsolutePath());
         var seed=V53MaximumApplicationTest.captureMaximum(temp,evidence);
