@@ -68,11 +68,10 @@ synthetic binding/rejection tests and retained-prefix transport checks from
 actual native qualification. The retained prefix is incomplete and is not a
 hosted seed/member or a positive complete backup history.
 
-This batch does not push or dispatch the workflow. Complete backup execution and
-the independent real 149-negative replay remain pending. A future successful
-result may claim `required-four-backup-observed-ownership` only;
-`combinedResourcesQualified`, final-source acceptance and `phase3Complete`
-remain false. Existing EMPTY workflows and cohort identifiers are unchanged.
+The [December 10 local original and independent 149-negative replay](PHASE_3_BACKUP_EXECUTION.md)
+qualified `required-four-backup-observed-ownership` on `40479505`.
+The dedicated hosted workflow still needs its own exact-attempt transport
+receipts. Combined resources and final-source acceptance remain open.
 
 Rollback removes this independent workflow, adapter, disk admission and their
 tests/documentation together. Retain any original attempts and their manifests.

@@ -55,9 +55,8 @@ backup receipt cannot replace that cohort member.
 
 ## Commands for a complete run
 
-These commands are provided for the later long acceptance batch; adding this
-entry does not mean it has been executed. Run from the intended frozen checkout
-with its pinned tools and offline Maven dependencies available:
+Run from the intended frozen checkout with its pinned tools and offline Maven
+dependencies. Choose a fresh output directory for each execution.
 
 ```bash
 qualification_dir="target/v53-backup-execution/run-$(date -u +%Y%m%dT%H%M%SZ)"
@@ -74,7 +73,7 @@ combining pieces of different histories is not supported. The existing EMPTY
 hosted adapter is not a backup transport entry. The separate
 [small-backup hosted entry](PHASE_3_BACKUP_HOSTED.md) now binds this profile to
 three exact-attempt jobs and documents its distinct artifact-capacity admission.
-It has not been dispatched or credited as a native execution.
+Hosted transport qualification requires its own dispatch and exact-attempt artifacts.
 
 ## Current evidence and remaining work
 
@@ -84,6 +83,17 @@ the exact native command, single original, source/build bindings, source/layout
 markers, mandatory 149-negative contract, retained failure and rejection of a
 backup as the ordinary EMPTY supplement. They do not supply native evidence.
 
-Full positive backup execution and independent admission remain pending, followed
-by whole-reader maximum-input memory and the real simultaneous-resource history.
-Final-source cohort and frozen-coverage obligations remain open.
+On December 10 the isolated local checkout `40479505` completed the full
+five-voter history from a 1,762-byte verified-backup image. It installed joint
+cut 9, published FINAL at index 10 and a stable BARRIER at index 11, and
+cold-reopened the stable voter. The single JUnit execution took 1,477 seconds
+and used zero retries. The independent verifier checked the intact original,
+rejected all 149 mutations for their specified reasons, and checked the original
+and its pins again. It admitted `required-four-backup-observed-ownership`.
+The original contained 7,032 files and 126,743,778 bytes. Both the producer and
+verification archives were read back and checked on the D drive.
+[Source, pins and archive digests](phase3-evidence/small-backup-original-40479505.json)
+
+This result applies to the small-backup profile on that source. The maximum
+native history, whole-reader memory at maximum input, simultaneous-resource
+history and final-source cohort remain open.

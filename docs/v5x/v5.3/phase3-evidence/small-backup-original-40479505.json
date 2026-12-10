@@ -1,0 +1,67 @@
+{
+  "scope": "required-four-backup-observed-ownership",
+  "source": "404795057e6df9999ab0ab57919c9526aad3ceaf",
+  "profile": "5-REPLACE-required-four-backup-segmented",
+  "sourcePins": {
+    "buildSha256": "3c5aee4a65bddd02bb6c606fd888c844979bdddc9bf82082beff42621aad291d",
+    "readerSha256": "97514a3055fe4f1f80d2805ab70146f8c9cbecb3c1baddb6041f09c6dd147579",
+    "sourceSha256": "f06fd69c5ea15c75ca2accfbec2149a0b4288fdfc84bf74609149b61bdc78b4e",
+    "toolchainSha256": "ab1abda0572b4b0cfc06f8a3edfba2b162328f6a7b5bea6fe7841181094492a7"
+  },
+  "rawPath": "workspace/general-search-engine-replication/target/v53-native-dispatch/run-ac2e81ed-27f3-4194-b1a5-cf0cd7fa9b72",
+  "nativeJUnit": {
+    "className": "io.github.patricklfdm.generalsearch.replication.V53BackupJoiningQualification",
+    "errors": 0,
+    "failures": 0,
+    "method": "verifiedBackupCompletesReplacementFinalAndStableBarrier",
+    "retries": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "mavenSeconds": 1497.221,
+  "rawFiles": 7032,
+  "rawBytes": 126743778,
+  "rawInventorySha256": "98c9e67d0ec4087af0a34ebd03df9f1fa60885cf45bc2f87d43b90f766b70f90",
+  "negativesByFamily": {
+    "accounting": 15,
+    "activation-control": 20,
+    "bootstrap-source": 1,
+    "export-allocations": 18,
+    "files": 13,
+    "handoff": 19,
+    "joining-close": 12,
+    "network-close": 12,
+    "slot-control": 22,
+    "voting-control": 16,
+    "wire-layout": 1
+  },
+  "retries": 0,
+  "producerReceiptSha256": "c925e696f5b3670c26145c3a76b5c4ec429b27d5e60d5c8d9ac25a60807a7f9a",
+  "verificationReceiptSha256": "e83eff1c1d78b7f1facf41a478db79110caad6a549ac13ecdc6256411e8f2d86",
+  "producerArchive": {
+    "name": "producer.tar.gz",
+    "bytes": 52636116,
+    "sha256": "089324a86cab5fe5eb0f77e53c18ba9c3f85d997417e03a288b958b90c61b91a",
+    "verifiedEntries": 17008
+  },
+  "verificationArchive": {
+    "name": "verification.tar.gz",
+    "bytes": 47398,
+    "sha256": "d04b846584b832c22171e6790cddb8a039abbed790ebdab9392f5f656caae207",
+    "verifiedEntries": 2
+  },
+  "fullNativeMaximumQualified": false,
+  "phase3Complete": false,
+  "status": "PASS",
+  "originalFirst": true,
+  "originalPreserved": true,
+  "nativeCloudHosted": false,
+  "sourceComparison": {
+    "nativeSource": "072b6286d72d6f225e23ed27458d5193c4952edc",
+    "localSource": "404795057e6df9999ab0ab57919c9526aad3ceaf",
+    "javaFiles": 1540,
+    "poms": 14,
+    "gitBlobIdsIdentical": true
+  },
+  "archiveManifestSha256": "7faa8a59165eee82496510429a3791cd2dd8fe3f9cab9c25f143a3f8f322dc94"
+}

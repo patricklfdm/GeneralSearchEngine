@@ -228,8 +228,8 @@ wire layout and a separate result/negative contract. Deferred transport/content
 views now avoid retaining all decoded payloads and pass an isolated memory probe.
 Explicit segmented-backup admission now applies the shared 128 GiB whole-original
 inventory, and a bounded scanner removes the codec's large-string regex peak.
-Ordinary JSON limits remain unchanged. Whole-reader maximum-input memory and
-full positive backup execution remain pending. Physical snapshot caches and
+Ordinary JSON limits remain unchanged. Whole-reader maximum-input memory
+remains pending. Physical snapshot caches and
 generation/source windows now use original-file views for explicit segmented
 backup replay; isolated memory and retained-file comparisons are recorded in
 the same component document.
@@ -238,8 +238,9 @@ The [complete backup execution profile](PHASE_3_BACKUP_EXECUTION.md) connects th
 existing native history to immutable collection and independent segmented-backup
 admission. Its [dedicated small-backup hosted transport](PHASE_3_BACKUP_HOSTED.md)
 now binds the complete original and 149 negatives to one workflow attempt.
-Actual positive execution remains pending; the frozen EMPTY supplemental
-workflow is unchanged.
+On December 10 the local small-backup original and its 149 independent negatives
+passed on `40479505`. The exact-attempt hosted transport and frozen EMPTY
+supplement have separate evidence requirements.
 
 [Explicit native staging policy](PHASE_3_NATIVE_STAGING.md) now separates the
 existing 512 MiB fixture from the frozen 16 GiB public default for future large
