@@ -48,9 +48,9 @@ Existing networks and firewall rules are not edited.
 ```bash
 export V53_PROJECT=gse-research-517101
 export V53_SUBNET=gse-v53-large-us-central1
-export V53_IMAGE=ubuntu-2404-noble-amd64-v20261205
+export V53_IMAGE=ubuntu-2404-noble-amd64-v20261210
 
-# Recheck image numeric ID 6594558923233974588 and READY/X86_64 before creation.
+# Recheck image numeric ID 6947620443443865323 and READY/X86_64 before creation.
 gcloud compute images describe "$V53_IMAGE" --project=ubuntu-os-cloud \
   --format='json(name,id,status,architecture,deprecated)'
 
@@ -66,10 +66,12 @@ gcloud compute firewall-rules create gse-v53-large-iap \
   --source-ranges=35.235.240.0/20 --target-tags=gse-v53-large-evidence
 ```
 
-The December 10 catalogue marked the November 5 image deprecated and identified
-the December 5 image above as its replacement. The replacement was READY on
-x86-64. The offline preflight checks its exact name, numeric ID, publisher URL,
-status and deprecation field. A new catalogue observation is required before launch.
+During the December 10 Group 2 preflight, Ubuntu marked the December 5 image
+(ID `6594558923233974588`) deprecated and identified the December 10 image above
+as its replacement. Both carry the Ubuntu 24.04 LTS license. The replacement
+was READY on x86-64. The offline preflight checks its exact name, numeric ID,
+publisher URL, status and deprecation field. Record a fresh observation before
+launch. The deployment pin is separate from the experimental source `218bda39`.
 
 Keep the exact image name/ID in the deployment receipt. If its observation
 changes, refresh and review the plan; do not silently select a moving family.
