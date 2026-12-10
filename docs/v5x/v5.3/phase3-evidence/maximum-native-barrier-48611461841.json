@@ -1,0 +1,149 @@
+{
+  "run": "48611461841",
+  "attempt": 1,
+  "source": "ea9ba4061c020fa40b2439e214298104d2cc66cd",
+  "workflow": ".github/workflows/v53-maximum-native-resources.yml",
+  "executeJob": 149385403923,
+  "verifyJob": 149448990179,
+  "url": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48611461841",
+  "profile": "maximum-application-required-four-backup-segmented",
+  "history": "run-88b260be-30d6-4944-b56c-0b3552072ae1",
+  "entry": "BARRIER",
+  "index": 1,
+  "rpcSeconds": 300,
+  "roundSeconds": 72000,
+  "junitSeconds": 5191.42,
+  "mavenSeconds": 5225.737,
+  "terminal": "membership exchange deadline",
+  "receivers": [
+    {
+      "node": "node-2",
+      "request": "fa4ca7f457ceb00172197e1025c0c515ae13e0d73502920dd94ab9f9b775df24",
+      "sends": 3,
+      "receives": 3,
+      "outboundFailures": {
+        "DEADLINE": 2,
+        "IO": 1
+      },
+      "confirmedReplies": 0,
+      "arrivalsSeconds": [
+        4225,
+        4533,
+        4840
+      ],
+      "sendToReadSeconds": [
+        2.141,
+        2.688,
+        3.529
+      ],
+      "firstReadToFloorReservedSeconds": 817,
+      "floorReserveToCopiesForcedSeconds": 117,
+      "firstReadToFloorReturnSeconds": 949
+    },
+    {
+      "node": "node-3",
+      "request": "c03d72de3946e22ddb33aece303aff7e61848c49695a5b9db341e5d76de4007f",
+      "sends": 3,
+      "receives": 3,
+      "outboundFailures": {
+        "DEADLINE": 3
+      },
+      "confirmedReplies": 0,
+      "arrivalsSeconds": [
+        4227,
+        4535,
+        4838
+      ],
+      "sendToReadSeconds": [
+        1.665,
+        5.404,
+        5.313
+      ],
+      "firstReadToFloorReservedSeconds": 827,
+      "floorReserveToCopiesForcedSeconds": 116,
+      "firstReadToFloorReturnSeconds": 957
+    }
+  ],
+  "verification": "maximum native hosted successful execution job required",
+  "seed": {
+    "artifactId": 16434129662,
+    "artifactName": "v53-maximum-native-resources-seed-48611461841-1-ea9ba4061c020fa40b2439e214298104d2cc66cd",
+    "zipSha256": "40253037f1902df5005f19525c26d4255b7e5931c098d9088aac36ef141b7d95",
+    "zipBytes": 35952872,
+    "manifestSha256": "63750fc73af47fa6d30c13fccfb8fc0aa41ba5f6688a85ee931d4fd0c33a1ddd",
+    "archiveSha256": "f6f00546438811eec5fd084d6cfdd3de299c3d28bfdbe57b193ec9b4d6300be1"
+  },
+  "raw": {
+    "artifactId": 16445652257,
+    "artifactName": "v53-maximum-native-resources-raw-48611461841-1-ea9ba4061c020fa40b2439e214298104d2cc66cd",
+    "zipSha256": "334fc3e34cd8b4705466c4cda026e07df5a2d3f7042be3f885bb9e9c4904285b",
+    "zipBytes": 30891284,
+    "manifestSha256": "ef519ea8db7e982539f77ee5c1bfd582422b7a70da0a10966b4ea7cdbd1a64b1",
+    "archiveSha256": "3692e73608a3078d90ad381a5dd632bd30cc9756944894d880b6f513039f66ad"
+  },
+  "inputs": {
+    "restoredStorageFiles": 77,
+    "inventorySha256": "49c341f710d926ba53d5eab3ba83a1e4d1fc7799dd60639bdd82d6d4c60b45c4",
+    "leaderVote": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb"
+  },
+  "liveObservation": {
+    "cpuWindow": {
+      "start": "2026-12-10T19:19:13.814277+00:00",
+      "end": "2026-12-10T19:19:45.827374+00:00",
+      "seconds": 32.01315420299943,
+      "cpuSeconds": 64.09999999999945,
+      "rchar": 14105695422,
+      "kernelReadBytes": 0,
+      "kernelWriteBytes": 57344,
+      "meanCpuCores": 2.0023019160665427,
+      "guestStealPercent": 0.8481140113081869
+    },
+    "fileWindow": {
+      "start": "2026-12-10T19:21:04.117714+00:00",
+      "end": "2026-12-10T19:22:02.949214+00:00",
+      "samples": 40,
+      "nonemptySamples": 39,
+      "familyPresence": [
+        {
+          "node": "node-2",
+          "family": "generations",
+          "samplesWithOpenPath": 18
+        },
+        {
+          "node": "node-2",
+          "family": "sources",
+          "samplesWithOpenPath": 11
+        },
+        {
+          "node": "node-3",
+          "family": "generations",
+          "samplesWithOpenPath": 26
+        },
+        {
+          "node": "node-3",
+          "family": "sources",
+          "samplesWithOpenPath": 10
+        }
+      ],
+      "distinctImageNames": [
+        "3cacd83e001b77ee4f9e7f22316ec4739f3b58d3fb1202e9464900cc7c4e07f9.image"
+      ],
+      "observerCpuSeconds": 0.327817917
+    },
+    "sampleArchiveSha256": "aefbb5f12b26eb364b47574040ffdf3fae90bc9969202ff5def03b3a625e8b5b"
+  },
+  "retention": {
+    "directory": "v53-maximum-native-48611461841-1",
+    "uniqueArchiveSha256": "4d7bd0211e2f748ef9517d2198a8683dc24c1211792f30f63eee9bd26864a174",
+    "guestArchiveBytes": 124686336,
+    "attemptFiles": 18395,
+    "allFiles": 18399,
+    "logicalBytes": 5106569810,
+    "rawGithubZipCount": 5,
+    "reviewBundle": "failure-review.zip",
+    "reviewBundleSha256": "c49b5bccb1a0b758398643ab65c158e6ebebf6b9cd160f392228e9412ad77f1c",
+    "cleanup": "PASS"
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}

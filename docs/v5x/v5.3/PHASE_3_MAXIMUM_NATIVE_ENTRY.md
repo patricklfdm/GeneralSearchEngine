@@ -359,3 +359,25 @@ same-owner metadata/image/queue pressure with refusal and recovery, hosted
 execution, and final-source cohort evidence remain pending. All five
 Phase 3 closure gaps remain open. Rollback removes this explicit entry and its
 new wrapper; existing profile commands and frozen cohorts remain unchanged.
+
+## Second-group run 48611461841
+
+At source `ea9ba406`, the maximum-image test ran for 5,191.42 seconds. The
+leader persisted its vote for the first `BARRIER`. Both old voters read all
+three requests within 5.404 seconds of their respective sends. Neither
+returned an `ACCEPT_ACK`. The transport reported `membership exchange deadline`
+before the first barrier completed. Independent replay required a successful
+original and stopped at that check. [Run and jobs](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48611461841)
+
+| Time from first request read | node-2 | node-3 |
+| --- | ---: | ---: |
+| Floor reservation | 817 s | 827 s |
+| Floor copies forced | 934 s | 943 s |
+| Floor return marker | 949 s | 957 s |
+
+During one 32-second interval the JVM used 64.1 CPU seconds and read 13.14 GiB
+through read calls. Linux attributed zero storage-read bytes to that process
+in the interval. A separate descriptor sample found the same image name open
+in 39 of 40 observations across the two receivers. Measuring the cost of
+individual checks requires a receiver profile. The backup inventory and both
+request digests are retained with the [run evidence](phase3-evidence/maximum-native-barrier-48611461841.json).
