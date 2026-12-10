@@ -1,0 +1,158 @@
+{
+  "schema": "gse-v53-local-segmented-queue-review-v1",
+  "source": "072b6286d72d6f225e23ed27458d5193c4952edc",
+  "execution": "local-wsl-segmented-queue",
+  "testClass": "io.github.patricklfdm.generalsearch.replication.V53QueueCompletionQualification",
+  "testMethod": "segmentedQueuePressureCompletesSameNativeHistory",
+  "seconds": 1065.412,
+  "javaVersion": "21.0.13.1",
+  "javaVendor": "Ubuntu",
+  "runDirectory": "run-c59facee-022f-4a46-b768-2aea805b1327",
+  "terminalQueuedBytes": 0,
+  "archiveSha256": "303bc116cddc5936d4cdb8732557c946fc3b58a302569026cc63db97ba14d540",
+  "archiveBytes": 14008006,
+  "originalFileCount": 4282,
+  "originalFileBytes": 1802837875,
+  "replaySha256": "c306d9897066d5557fdf4376707e93cb02502f19b7a1a579785bebfdb021ea4a",
+  "replay": {
+    "negatives": [
+      {
+        "case": "scope",
+        "reason": "queue completion scope",
+        "status": "REJECTED"
+      },
+      {
+        "case": "queue-limit",
+        "reason": "queue completion frozen queue",
+        "status": "REJECTED"
+      },
+      {
+        "case": "missing-milestone",
+        "reason": "queue completion complete milestones",
+        "status": "REJECTED"
+      },
+      {
+        "case": "checkpoint-usage",
+        "reason": "queue completion checkpoint binding",
+        "status": "REJECTED"
+      },
+      {
+        "case": "pressure-after-final",
+        "reason": "queue completion joint before FINAL",
+        "status": "REJECTED"
+      },
+      {
+        "case": "publication-boundary",
+        "reason": "queue completion native publication",
+        "status": "REJECTED"
+      },
+      {
+        "case": "foreign-ballot",
+        "reason": "queue completion original joint authority",
+        "status": "REJECTED"
+      },
+      {
+        "case": "changed-original-image",
+        "reason": "queue completion exact request",
+        "status": "REJECTED"
+      },
+      {
+        "case": "unclassified-refusal",
+        "reason": "queue completion classified refusal",
+        "status": "REJECTED"
+      },
+      {
+        "case": "retry-missing",
+        "reason": "queue completion complete attempts",
+        "status": "REJECTED"
+      },
+      {
+        "case": "storage-missing",
+        "reason": "queue storage complete captures",
+        "status": "REJECTED"
+      },
+      {
+        "case": "storage-owner",
+        "reason": "queue storage original owner",
+        "status": "REJECTED"
+      },
+      {
+        "case": "storage-sequence",
+        "reason": "queue storage exact resource interval",
+        "status": "REJECTED"
+      },
+      {
+        "case": "storage-inventory",
+        "reason": "queue storage original inventory",
+        "status": "REJECTED"
+      },
+      {
+        "case": "storage-reservations",
+        "reason": "queue storage original reservations",
+        "status": "REJECTED"
+      },
+      {
+        "case": "declared-empty",
+        "reason": "queue completion original wire profile",
+        "status": "REJECTED"
+      },
+      {
+        "case": "declared-json",
+        "reason": "queue completion original wire profile",
+        "status": "REJECTED"
+      }
+    ],
+    "original": {
+      "bootstrapSource": "VERIFIED_DURABLE_BACKUP",
+      "capacityRefusals": 1,
+      "combinedMaximumQualified": false,
+      "maximumQueuedBytes": 62142358,
+      "nativeFinalCompleted": true,
+      "phase3Complete": false,
+      "pressureStorage": {
+        "combinedMaximumQualified": false,
+        "phase3Complete": false,
+        "points": [
+          {
+            "afterSequence": 3269,
+            "beforeSequence": 3269,
+            "event": "SEVEN_SENDS_HELD",
+            "eventIndex": 4248,
+            "imageCopies": 4,
+            "inventorySha256": "87b28e9dd1b97d356eaf1902ee4df1321f3dca981cbde8e0284504d00183ca4c",
+            "node": "node-1",
+            "physicalApplicationBytes": 16919968,
+            "physicalBytes": 17110861,
+            "queuedBytes": 62141613,
+            "reservedMetadataBytes": 35820352,
+            "reservedStagingBytes": 16976477
+          },
+          {
+            "afterSequence": 3272,
+            "beforeSequence": 3272,
+            "event": "EIGHTH_SEND_REFUSED",
+            "eventIndex": 4252,
+            "imageCopies": 4,
+            "inventorySha256": "87b28e9dd1b97d356eaf1902ee4df1321f3dca981cbde8e0284504d00183ca4c",
+            "node": "node-1",
+            "physicalApplicationBytes": 16919968,
+            "physicalBytes": 17110861,
+            "queuedBytes": 62141613,
+            "reservedMetadataBytes": 35820352,
+            "reservedStagingBytes": 16976477
+          }
+        ],
+        "sameOwnerStorageObserved": true,
+        "schema": "gse-v53-queue-pressure-storage-v1",
+        "status": "PASS"
+      },
+      "queuePressureQualified": true,
+      "scope": "joint-queue-completion-component-only",
+      "sessions": 4,
+      "status": "PASS",
+      "wireLayout": "SEGMENTED_BACKUP"
+    }
+  },
+  "maximumImageQueueQualified": false,
+  "phase3Complete": false
+}

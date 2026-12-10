@@ -92,3 +92,13 @@ negatives; the earlier five-member maximum seed binding is also unchanged.
 These observations validate compatibility and entry guards. They do not count
 as a maximum queue execution. Those historical v1 observations do not qualify
 the current v2 storage-capture requirement or its twenty-negative gate.
+
+On 2026-12-10 the small segmented history ran on WSL from frozen source
+`072b6286` in 1,065.412 seconds. Seven simultaneous sends held 62,141,613
+queue bytes. The eighth send encountered a capacity refusal. The identical
+request then succeeded, FINAL and BARRIER published, and close returned queue
+usage to zero. The two same-owner captures each contained four image copies.
+Independent replay admitted the original and rejected all 17 mutations for this
+profile. The [local execution record](phase3-evidence/segmented-queue-072b6286-local.json)
+contains the storage observations, rejection reasons and verified archive digest.
+The separate maximum profile still requires a native run and 20 mutations.
