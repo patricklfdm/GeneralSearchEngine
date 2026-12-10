@@ -235,6 +235,36 @@ verified off-host before the runner, VM and both disks were retired.
 [Execution job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085/job/149116450547)
 and [trace and archive digests](phase3-evidence/maximum-native-barrier-48536120085.json).
 
+### Restored initial BARRIER
+
+Each local replay restored the leader's original pending vote and the two old
+voters' journals immediately after installation. Starting at cut 0 with no
+governing floor, each receiver acquired its floor, retired the inactive
+generation, released the floor and returned an ACCEPT_ACK for the original
+BARRIER. A cold open read back the same vote digest on each receiver.
+
+| Receiver | Maintenance | ACCEPT |
+| --- | ---: | ---: |
+| node-2 | 173.368 s | 17.940 s |
+| node-3 | 159.453 s | 17.251 s |
+
+These timings cover sequential WSL runs with in-process transfers. The cloud
+qualification requires concurrent voters, TCP and a complete history. The
+first node-2 diagnostic failed to serialize its report. Its log and recording
+are retained alongside the fresh restore that produced the node-2 result.
+[Replay receipts, source identities and archive digest](phase3-evidence/initial-barrier-voter-recovery-48536120085.json)
+
+The default transfer service now performs one live-owner check after its
+handler when there is no reply observer. An installed observer still has checks
+on both sides. A granted transfer checks its scope fence and physically
+validates the original grant under the journal lock. For one exact duplicate
+prefix offer the local calling thread read 45,311,364 bytes before the change
+and 36,249,137 after it. The archive retains the identical-reply check,
+the guard regression and all 56 passing lifetime, dispatch and transfer tests.
+The original cloud JVM's SHA settings were unavailable. A local digest probe
+was sensitive to SHA acceleration, so the runner runbook now records the JVM
+flags with the CPU platform for comparisons across machines.
+
 ## Future execution
 
 Run only on a qualifying native Linux host, after the remaining reader-memory

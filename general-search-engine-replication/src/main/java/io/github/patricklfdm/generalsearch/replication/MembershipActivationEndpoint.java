@@ -240,7 +240,11 @@ final class MembershipActivationEndpoint implements MembershipTransport.Handler,
         void granted()throws IOException {
             check();var original=owner.originalBasis().orElseThrow();owner.checkActivation(original,null,false);
             synchronized(this){if(service!=null)return;}
-            var made=new MembershipTransferService(owner,ballot,resources,bounds,()->{check();owner.checkActivation(original,null,false);},clock,started,limit);
+            var made=new MembershipTransferService(owner,ballot,resources,bounds,()->{
+                checkScopeFence();
+                owner.checkActivation(original,null,false);
+                live();
+            },clock,started,limit);
             boolean accepted=false;
             try {synchronized(this){if(!ended && !closed && service==null){service=made;accepted=true;}}}
             finally {if(!accepted)made.close();}
@@ -265,12 +269,12 @@ final class MembershipActivationEndpoint implements MembershipTransport.Handler,
             pulse.check();check();
             if(owner.nativeGenerationMaintenanceRequired())
                 runMaintenance(new MembershipGenerationMaintenance(owner,resources,bounds,this::exchange,()->{
-                    pulse.check();checkMaintenanceFence();
+                    pulse.check();checkScopeFence();
                 },scratch,clock,started,limit));
         }
-        // The maintenance worker checks its own installed vote or published permit
-        // (including the entire physical journal) immediately after this scope guard.
-        private void checkMaintenanceFence()throws IOException {
+        // The caller follows this scope guard with a physical check of its
+        // original grant, installed vote or published maintenance permit.
+        private void checkScopeFence()throws IOException {
             if(revoked!=null)throw revoked;
             live();scratchOwner.check();owner.checkActivationWait(capsule.context.authority(),ballot);live();
         }
@@ -282,7 +286,7 @@ final class MembershipActivationEndpoint implements MembershipTransport.Handler,
             // and deferred grant on every pulse. Also guard this endpoint's
             // own scratch, lifetime, view and ballot before each such check.
             runMaintenance(MembershipGenerationMaintenance.beforeGrant(owner,resources,bounds,this::exchange,
-                    this::checkMaintenanceFence,scratch,clock,started,limit,grant));
+                    this::checkScopeFence,scratch,clock,started,limit,grant));
         }
         private void runMaintenance(MembershipGenerationMaintenance work)throws IOException {
             synchronized(this){if(ended || closed){work.close();throw new IOException("native maintenance scope ended");}

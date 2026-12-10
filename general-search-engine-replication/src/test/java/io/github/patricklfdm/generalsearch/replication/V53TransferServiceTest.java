@@ -93,6 +93,28 @@ class V53TransferServiceTest {
             var fresh=l.request(2,UUID.randomUUID(),l.f.owner.promised().orElseThrow().digest());assertEquals("SOURCE_OFFER",l.service.handle(l.peer(2),fresh).kind());
         }
     }
+    @Test void defaultTransferSkipsOnlyTheGuardBeforeAnAbsentReplyObserver()throws Exception {
+        try(var l=new Local()) {
+            var request=l.request(2,UUID.randomUUID(),l.f.source.basis.digest());
+            var observed=new ArrayList<String>();
+            MembershipTransport.Events observer=(event,ask,reply)->observed.add(event);
+            var counts=new ArrayList<Integer>();
+            var replies=new ArrayList<String>();
+            for(var events:List.of(MembershipTransport.Events.NONE,observer)) {
+                var checks=new AtomicInteger();
+                try(var service=new MembershipTransferService(l.f.owner,l.ballot,l.f.fixture.resources,bound(2),
+                        checks::incrementAndGet,l.f.clock::get,0,BUDGET,events)) {
+                    checks.set(0);
+                    replies.add(service.handle(l.peer(2),request).digest());
+                    counts.add(checks.get());
+                }
+            }
+            assertEquals(List.of("TRANSFER_ADMITTED","TRANSFER_BEFORE_REPLY"),observed);
+            assertEquals(replies.getFirst(),replies.getLast());
+            assertTrue(counts.getFirst()>0);
+            assertEquals(counts.getFirst()+1,counts.getLast().intValue());
+        }
+    }
     @Test void unknownReferenceCreatesOnlyATombstoneAndChangedRetryCannotResample()throws Exception {
         try(var l=new Local()) {
             var request=l.request(2,UUID.randomUUID(),"0".repeat(64));var usage=l.f.fixture.resources.usage();

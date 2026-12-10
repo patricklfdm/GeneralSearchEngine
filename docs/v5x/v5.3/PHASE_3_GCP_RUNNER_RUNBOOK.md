@@ -107,6 +107,24 @@ reused device. Put the runner installation, `_work` (including `_temp` and
 `_tool`), Maven cache and retained archives on this volume. The boot disk is not
 the evidence workspace.
 
+Before the maximum-native dispatch, save the guest's CPU model and the
+effective JDK SHA-256 settings next to the machine and disk receipts. Use the
+same JDK as the test worker. These observations help compare installations of
+the same machine type. On run 48536120085 the Compute API reported Intel
+Broadwell, but the original attempt did not record the worker's intrinsic flags.
+
+```bash
+lscpu
+"$JAVA_HOME/bin/java" -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal -version 2>&1 \
+  | grep -E 'UseSHA(256Intrinsics)?[[:space:]]|version "'
+```
+
+On WSL, sixteen SHA-256 passes over the recovered 67,108,832-byte image took
+0.57–0.58 CPU seconds with the local JVM default and 4.39–4.41 with its
+SHA-256 intrinsic disabled. This probe measured thread CPU over bytes already
+in memory. It establishes sensitivity to hardware acceleration for that
+operation. End-to-end timing still requires the native history.
+
 Install the runner using GitHub's current repository **Settings → Actions →
 Runners → New self-hosted runner → Linux x64** instructions, checking the supplied
 download hash. Use a short-lived registration token on the VM; do not commit it

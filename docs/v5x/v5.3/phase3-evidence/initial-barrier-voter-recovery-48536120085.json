@@ -1,0 +1,172 @@
+{
+  "scope": "offline recovery of the first BARRIER at index 1 on two separate restored old voters",
+  "cloudOriginal": {
+    "run": "48536120085",
+    "attempt": 1,
+    "source": "072b6286d72d6f225e23ed27458d5193c4952edc",
+    "status": "FAIL",
+    "archiveSha256": "c3a1e41ae67bc9f366ae850559cc724ea6a80971615fb09f3381e07e12bc5f76"
+  },
+  "runtimeBase": "ed98550ab5bf67c1ed83ff4aa871acfd7dc90445",
+  "changedRuntimeGitBlobs": {
+    "MembershipActivationEndpoint.java": "71bd80929072f4f7d2585b955b1c06de814edc0b",
+    "MembershipTransferService.java": "f28fb92234101c6f56732fad9bf9f24a69b4e050"
+  },
+  "restoredFilesPerVoterExperiment": 77,
+  "nodes": {
+    "node-1": "after-close",
+    "node-2": "installed",
+    "node-3": "installed"
+  },
+  "inputInventorySha256": "09c309683d12ad8dbb81908b24900e47aae29ad1da365f13bf49c4ce271cf9ec",
+  "execution": "WSL; one receiver at a time; in-process reverse transfers; original vote, new request trace; acquire, retire and release floor before durable ACCEPT; reopen and read same vote",
+  "results": [
+    {
+      "ack": "6054e481956a42d2c5251dee3fcce600557af1be978506b7af2a6dcc29d3e7e8",
+      "calls": [
+        {
+          "count": 6,
+          "operation": "accept node-1 CHUNK"
+        },
+        {
+          "count": 3,
+          "operation": "accept node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-1 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-1 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-3 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-3 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-3 TRANSFER_COMMIT"
+        }
+      ],
+      "coldRead": true,
+      "diagnosticRequest": "99c8b430d7c45f1c5f6b71bab38099b5db2bd17c28d1ab0a63d1df4b474319a1",
+      "elapsedMillis": {
+        "accept": 17940,
+        "maintenance": 173368
+      },
+      "fullNativeQualification": false,
+      "node": "node-2",
+      "originalAccept": "a54122ebb64e72bac95980037af03e5772983a6f00e0cfc59a6d58e48b2d2f8d",
+      "transport": "in-process diagnostic"
+    },
+    {
+      "ack": "9648029109932b88959607fa061d2a1250bdc51a0c184eea65be8ad88bd08838",
+      "calls": [
+        {
+          "count": 6,
+          "operation": "accept node-1 CHUNK"
+        },
+        {
+          "count": 3,
+          "operation": "accept node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-1 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-1 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-1 TRANSFER_COMMIT"
+        },
+        {
+          "count": 12,
+          "operation": "maintenance node-2 CHUNK"
+        },
+        {
+          "count": 1,
+          "operation": "maintenance node-2 STATUS_PROBE"
+        },
+        {
+          "count": 6,
+          "operation": "maintenance node-2 TRANSFER_COMMIT"
+        }
+      ],
+      "coldRead": true,
+      "diagnosticRequest": "6f16460078f218805e38b2825a47d28e9d73cdda0c525992dac395ab04cda65b",
+      "elapsedMillis": {
+        "accept": 17251,
+        "maintenance": 159453
+      },
+      "fullNativeQualification": false,
+      "node": "node-3",
+      "originalAccept": "a54122ebb64e72bac95980037af03e5772983a6f00e0cfc59a6d58e48b2d2f8d",
+      "transport": "in-process diagnostic"
+    }
+  ],
+  "earlierDiagnostic": "The first node-2 wrapper failed while encoding its diagnostic result. A fresh independent restore produced node-2-fresh/result.json. Both attempts are archived.",
+  "duplicatePrefixOfferRcharBytes": {
+    "before": 45311364,
+    "after": 36249137
+  },
+  "localSha256Probe": [
+    {
+      "imageBytes": 67108832,
+      "reads": 16,
+      "cpuNanos": 571570220,
+      "sha256Intrinsic": true,
+      "imageSha256": "c1aa56c61b1b58691a80ae938fd71d70205f5ab974c01813ee33f6fdfc216aa3",
+      "requested": "default"
+    },
+    {
+      "imageBytes": 67108832,
+      "reads": 16,
+      "cpuNanos": 4413982139,
+      "sha256Intrinsic": false,
+      "imageSha256": "c1aa56c61b1b58691a80ae938fd71d70205f5ab974c01813ee33f6fdfc216aa3",
+      "requested": "disabled"
+    },
+    {
+      "imageBytes": 67108832,
+      "reads": 16,
+      "cpuNanos": 4387603671,
+      "sha256Intrinsic": false,
+      "imageSha256": "c1aa56c61b1b58691a80ae938fd71d70205f5ab974c01813ee33f6fdfc216aa3",
+      "requested": "disabled"
+    },
+    {
+      "imageBytes": 67108832,
+      "reads": 16,
+      "cpuNanos": 582203873,
+      "sha256Intrinsic": true,
+      "imageSha256": "c1aa56c61b1b58691a80ae938fd71d70205f5ab974c01813ee33f6fdfc216aa3",
+      "requested": "default"
+    }
+  ],
+  "tests": {
+    "passed": 56,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "guardRegressionFailedOnBaseline": true
+  },
+  "archive": {
+    "name": "offline-barrier-replay-20261210.tar.gz",
+    "sha256": "34d1a7b87109be1ded33d358cdb69f862a1e3b815268ffd5296cf35fe1847239",
+    "bytes": 379393,
+    "verifiedFiles": 27
+  },
+  "completeNativeHistoryQualified": false
+}

@@ -229,8 +229,15 @@ final class MembershipTransferService implements MembershipTransport.Handler,Aut
             calls.put(reader,active+1);
         }
         try {
-            events.at("TRANSFER_ADMITTED",request,null);live();var response=entry.handle(request);live();
-            events.at("TRANSFER_BEFORE_REPLY",request,response);live();entry.checkRecording();return response;
+            events.at("TRANSFER_ADMITTED",request,null);live();
+            var response=entry.handle(request);
+            if(events!=MembershipTransport.Events.NONE) {
+                live();
+                events.at("TRANSFER_BEFORE_REPLY",request,response);
+            }
+            // The final guard covers the handler and any observer. The default
+            // prefix service has no observer between the two physical checks.
+            live();entry.checkRecording();return response;
         }
         catch(IOException|RuntimeException|Error error){
             try{entry.abort();}catch(RuntimeException|Error cleanup){
