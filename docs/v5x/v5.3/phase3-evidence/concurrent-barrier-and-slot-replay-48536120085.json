@@ -1,0 +1,156 @@
+{
+  "scope": "local diagnostic on retained originals",
+  "localCode": "8b8486c1",
+  "guestRun": "48536120085",
+  "guestAttempt": 1,
+  "guestSource": "072b6286d72d6f225e23ed27458d5193c4952edc",
+  "guestArchiveSha256": "c3a1e41ae67bc9f366ae850559cc724ea6a80971615fb09f3381e07e12bc5f76",
+  "concurrentOldVoters": {
+    "inputFileCount": 77,
+    "inputInventorySha256": "09c309683d12ad8dbb81908b24900e47aae29ad1da365f13bf49c4ce271cf9ec",
+    "transport": "shared in-process reverse transfer services, 3 restored owners on WSL; simultaneous maintenance and voting endpoints",
+    "initialCut": 0,
+    "index": 1,
+    "kind": "BARRIER",
+    "jvm": "OpenJDK 21, 3 active processors, 3 GiB maximum heap",
+    "firstDiagnostic": "Both ACKs matched, both cold votes and resource drain were checked. The diagnostic receipt serializer rejected operation names used as keys. Original logs retained.",
+    "completedDiagnostic": {
+      "coldVotesVerified": true,
+      "nativeQualification": false,
+      "status": "PASS",
+      "voters": [
+        {
+          "acceptMillis": 17481,
+          "ack": "ef4f49d3eb87ce362e0ae8abd34902a7263697324b41f7d949ed1ac3334438eb",
+          "maintenanceMillis": 192785,
+          "node": "node-2",
+          "receiverMillis": 210466,
+          "request": "ad47624cc31ed6f1b1f9220499775eebdfa330e0c83ee12d9f29792beccf9d6f",
+          "reverseCalls": [
+            {
+              "count": 6,
+              "operation": "accept node-1 CHUNK"
+            },
+            {
+              "count": 3,
+              "operation": "accept node-1 TRANSFER_COMMIT"
+            },
+            {
+              "count": 12,
+              "operation": "maintenance node-1 CHUNK"
+            },
+            {
+              "count": 1,
+              "operation": "maintenance node-1 STATUS_PROBE"
+            },
+            {
+              "count": 6,
+              "operation": "maintenance node-1 TRANSFER_COMMIT"
+            },
+            {
+              "count": 12,
+              "operation": "maintenance node-3 CHUNK"
+            },
+            {
+              "count": 1,
+              "operation": "maintenance node-3 STATUS_PROBE"
+            },
+            {
+              "count": 6,
+              "operation": "maintenance node-3 TRANSFER_COMMIT"
+            }
+          ],
+          "vote": "a54122ebb64e72bac95980037af03e5772983a6f00e0cfc59a6d58e48b2d2f8d"
+        },
+        {
+          "acceptMillis": 17250,
+          "ack": "63d91d07dc98680c52ea403ff5ae495c0e6e38073c6c3e181677e9888a7dc1fb",
+          "maintenanceMillis": 202619,
+          "node": "node-3",
+          "receiverMillis": 220065,
+          "request": "889889aa6167bb677a873e5bcdcf7a7f992dd0fd91fb8300156a2e32ba2391d1",
+          "reverseCalls": [
+            {
+              "count": 6,
+              "operation": "accept node-1 CHUNK"
+            },
+            {
+              "count": 3,
+              "operation": "accept node-1 TRANSFER_COMMIT"
+            },
+            {
+              "count": 12,
+              "operation": "maintenance node-1 CHUNK"
+            },
+            {
+              "count": 1,
+              "operation": "maintenance node-1 STATUS_PROBE"
+            },
+            {
+              "count": 6,
+              "operation": "maintenance node-1 TRANSFER_COMMIT"
+            },
+            {
+              "count": 12,
+              "operation": "maintenance node-2 CHUNK"
+            },
+            {
+              "count": 1,
+              "operation": "maintenance node-2 STATUS_PROBE"
+            },
+            {
+              "count": 6,
+              "operation": "maintenance node-2 TRANSFER_COMMIT"
+            }
+          ],
+          "vote": "a54122ebb64e72bac95980037af03e5772983a6f00e0cfc59a6d58e48b2d2f8d"
+        }
+      ]
+    }
+  },
+  "slotReader": {
+    "source": "404795057e6df9999ab0ab57919c9526aad3ceaf",
+    "profile": "5-REPLACE-required-four-backup-segmented",
+    "originalInventorySha256": "98c9e67d0ec4087af0a34ebd03df9f1fa60885cf45bc2f87d43b90f766b70f90",
+    "originalVerificationReceiptSha256": "e83eff1c1d78b7f1facf41a478db79110caad6a549ac13ecdc6256411e8f2d86",
+    "slotReceiptSha256": "cec7f56dfeb46610094e610df666604adaf6e045d3c1b4e02dd8c63ae9519c47",
+    "attempts": 4836,
+    "boundReservations": 172,
+    "host": "WSL, CPython 3.11.15",
+    "timings": [
+      {
+        "reader": "frozen",
+        "seconds": 38.837,
+        "cpuSeconds": 38.816
+      },
+      {
+        "reader": "reuse checked connections and leases",
+        "seconds": 24.822,
+        "cpuSeconds": 24.819
+      },
+      {
+        "reader": "reuse checked connections, leases and parsed wire catalog",
+        "seconds": 13.184,
+        "cpuSeconds": 13.18
+      }
+    ],
+    "negativeCases": 22,
+    "negativeResultsSha256": "183f71d8f7e2a489d443d065627e433d933eaa69c16216d54fe67ff344266a94",
+    "wireSample": {
+      "framesPerPass": 256,
+      "passes": 8,
+      "sample": "both directions of 128 evenly spaced transcript rows",
+      "decodedSha256": "1fa4ec5e4859e392ec4184003477b658434f157d4dced861e49754398eca69f6",
+      "baselineCpuSeconds": 0.922,
+      "currentCpuSeconds": 0.271
+    }
+  },
+  "localDiagnosticArchive": {
+    "name": "concurrent-voters-and-slot-replay.tar.gz",
+    "sha256": "d462e812f192179ba55c45dd614edad556430df69e06b027b21f5c0254130094",
+    "bytes": 26059,
+    "files": 29
+  },
+  "maximumNativeHistoryQualified": false,
+  "phase3Complete": false
+}

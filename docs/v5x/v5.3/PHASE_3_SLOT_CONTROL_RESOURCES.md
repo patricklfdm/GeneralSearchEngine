@@ -108,3 +108,7 @@ after sharing the checked connections and leases, and 13.18 s after also
 reusing the parsed wire catalog. Each returned exactly the accepted slot
 receipt. These times cover the slot check alone and exclude input preparation,
 physical replay and inventory verification.
+
+All 22 slot mutations on that original produced the same ordered cases and
+rejection reasons as the frozen verification. The raw inventory still matched
+after the last mutation. [Comparison and negative-result digests](phase3-evidence/concurrent-barrier-and-slot-replay-48536120085.json)

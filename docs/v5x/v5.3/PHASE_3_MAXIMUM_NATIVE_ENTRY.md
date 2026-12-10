@@ -273,6 +273,29 @@ including cached data. `read_bytes` and `write_bytes` report kernel storage
 accounting. Work on other threads is outside that interval. These diagnostics
 add context to floor acquisition, retirement and durable ACCEPT timing.
 
+### Concurrent replay of the two archived ACCEPT requests
+
+A local WSL diagnostic restored the same 77 files from run 48536120085.
+It decoded each original ACCEPT directly from the leader's recorded wire bytes,
+checked the digest against all three sends to that voter, then started the two
+receivers together. Both used the same restored leader and each other's
+transfer services during maintenance. Replies were correlated to the original
+ballot, trace, endpoints, entry and voter receipt. After all three owners
+closed, both old voters reopened with the original durable vote and all resource
+leases drained.
+
+| Receiver | Maintenance | ACCEPT handling | Start to checked ACK |
+| --- | ---: | ---: | ---: |
+| node-2 | 192.785 s | 17.481 s | 210.466 s |
+| node-3 | 202.619 s | 17.250 s | 220.065 s |
+
+The first local execution also produced both ACKs. Its diagnostic serializer
+failed while writing the summary. A new restore produced the timings above and
+the complete receipt. Both executions are archived. This exercise covers the
+initial BARRIER with concurrent owners and in-process transfers. Cloud TCP
+delivery, later slots including FINAL, and the maximum-size end-to-end history
+still require native qualification. [Requests, timings and archive digest](phase3-evidence/concurrent-barrier-and-slot-replay-48536120085.json)
+
 ## Future execution
 
 Run only on a qualifying native Linux host, after the remaining reader-memory
