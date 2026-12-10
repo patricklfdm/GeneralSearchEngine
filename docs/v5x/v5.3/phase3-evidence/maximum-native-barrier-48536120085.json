@@ -1,0 +1,65 @@
+{
+  "run": "48536120085",
+  "attempt": 1,
+  "source": "072b6286d72d6f225e23ed27458d5193c4952edc",
+  "job": "149116450547",
+  "url": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085/job/149116450547",
+  "conclusion": "failure",
+  "entry": "BARRIER",
+  "index": 1,
+  "junitElapsedSeconds": 5423,
+  "rpcSeconds": 300,
+  "roundSeconds": 72000,
+  "peers": {
+    "node-2": {
+      "requestSha256": "ad47624cc31ed6f1b1f9220499775eebdfa330e0c83ee12d9f29792beccf9d6f",
+      "receivedSecondsAfterFirstSend": [
+        3.526,
+        306.45,
+        609.526
+      ],
+      "outboundFailures": {
+        "DEADLINE": 3
+      },
+      "responseWrites": 0,
+      "responseReads": 0
+    },
+    "node-3": {
+      "requestSha256": "889889aa6167bb677a873e5bcdcf7a7f992dd0fd91fb8300156a2e32ba2391d1",
+      "receivedSecondsAfterFirstSend": [
+        5.249,
+        312.359,
+        615.762
+      ],
+      "outboundFailures": {
+        "DEADLINE": 2,
+        "IO": 1
+      },
+      "responseWrites": 0,
+      "responseReads": 0
+    }
+  },
+  "inputs": {
+    "maven.log": "54ed59e900f303d9256f9536fdc212757d1d1aa8ec0f1eb782abad36c4d32ec9",
+    "events.json": "5ba2e1c5899cc9f6cf9db3e64a47c487034c3f5624340f0ede152bb8163bab5f",
+    "run-1cfe05ad-064c-40d0-a840-c938ce83f51a.jsonl": "f1530b74739960f0e2dd0b59785c7123808f5047a87191a2c0bd3b9150c0ef0a"
+  },
+  "leaderPendingAcceptSha256": "76ba20f63243a48acbe7842b7d12d89957f7341f73ee4a0d9db1330e1e400056",
+  "archive": {
+    "archiveSha256": "c3a1e41ae67bc9f366ae850559cc724ea6a80971615fb09f3381e07e12bc5f76",
+    "attempt": 1,
+    "bytes": 124780544,
+    "cleanup": "PASS",
+    "files": 18371,
+    "run": "48536120085",
+    "source": "072b6286d72d6f225e23ed27458d5193c4952edc"
+  },
+  "githubRaw": {
+    "artifactId": 16408736282,
+    "zipBytes": 30853821,
+    "zipSha256": "bafebac387982ce4ba703bd9178e223ec96fb9ae6553979a17b16eee18693e69",
+    "manifestSha256": "829eec53d66608f8ef26d61d3c0a758cb8254c519cfda1699c9c021c343724e4",
+    "archiveSha256": "c190a352c3ce2eb3eafa004f6fd5e4900ce2cdb9fa5475651382a21d96948022"
+  },
+  "qualified": false
+}

@@ -221,6 +221,20 @@ receipt byte for byte. The [failure inventory](phase3-evidence/maximum-native-fa
 records the job URL, artifact ID, ZIP digest and receipt digest for each attempt.
 Full protocol replay and final-source admission remain separate gates.
 
+The subsequent December 10 execution on `072b6286` stopped at the first
+BARRIER (index 1). The leader's original pending vote contains that entry. Both
+old voters received three ACCEPT requests and forced their floor copies. Neither
+offered an ACCEPT_ACK. Node 2's first request arrived 3.526 seconds after the
+first send and node 3's arrived at 5.249 seconds. The leader recorded three
+outbound deadlines for node 2 and two deadlines and one I/O failure for node 3.
+The exception surfaced in the socket response read. JUnit ended after 5,423
+seconds of its 72,000-second allowance. The measurements locate the wait at
+incoming voter maintenance. They do not separate hash CPU, physical disk latency
+and scheduling. The complete guest evidence and the original GitHub ZIPs were
+verified off-host before the runner, VM and both disks were retired.
+[Execution job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085/job/149116450547)
+and [trace and archive digests](phase3-evidence/maximum-native-barrier-48536120085.json).
+
 ## Future execution
 
 Run only on a qualifying native Linux host, after the remaining reader-memory
