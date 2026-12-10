@@ -9,6 +9,7 @@ import shutil
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
+from .test_preparation_report import preparation_suite
 from . import joining_fault_hosted as w
 from . import test_joining_fault_composition as fixtures
 from .test_process_toolchain import record
@@ -218,9 +219,7 @@ class JoiningFaultHostedTest(unittest.TestCase):
         for name in w.m.legacy.BUILDS:
             target=work/name;target.mkdir(parents=True);(target/'original.class').write_bytes(b'original build')
         reports=work/w.h.MODULE/'target/surefire-reports';reports.mkdir()
-        suite=ET.Element('testsuite',dict(name='io.test.V53BallotAllocatorTest',tests='1',failures='0',errors='0',skipped='0'))
-        ET.SubElement(suite,'testcase',dict(classname='io.test.V53BallotAllocatorTest',name='syntheticPreparationOnly'))
-        ET.ElementTree(suite).write(reports/'TEST-original.xml')
+        ET.ElementTree(preparation_suite()).write(reports/'TEST-original.xml')
         repository=Path(os.environ['MAVEN_OPTS'].split('=',1)[1]);(repository/'surefire.jar').write_bytes(b'dependency');(repository/'plugin.pom').write_bytes(b'pom')
         return dict(exit=0)
 

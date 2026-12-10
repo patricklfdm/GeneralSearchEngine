@@ -1,0 +1,111 @@
+{
+  "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+  "scope": "historical preparation compatibility",
+  "status": "PARTIAL",
+  "gitBlobs": 5638,
+  "commonPins": {
+    "sourceSha256": "5b9b63fec7eaaa76e7b9e82efd3d37943fe561af3081285cc9db28f9d25d4143",
+    "buildSha256": "174003b950ec16b2cd5cf5afb13db1200008ff1029437d32f20a29cce0108c8b",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "members": [
+    {
+      "family": "profiles",
+      "run": "42699337007",
+      "attempt": "1",
+      "original": {
+        "name": "v53-profiles-seed-42699337007-1-5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+        "id": 13711735336,
+        "zipBytes": 35741193,
+        "zipSha256": "46abae53bf4207a64d0af4c798a7d21771b66d4493bbf29f0a42911c80ea81fe",
+        "manifestSha256": "2e134dbddf1bfa04249a69b5a1525b73fada5d3c8a5aed343a5a6532873ba84b",
+        "archiveSha256": "66327edb48d3a328d1e6f320ab53909677749f2593fae836edf67ade302ba11e"
+      },
+      "readerSha256": "5011c81d1a0aad7199482c4a859b916c926ce0fbe11eaa7255aeb795cc281385",
+      "prepareTests": 10,
+      "prepareReportSha256": "1256f347d0168e46fd315c501faaf06f2723357d90e213feb13cea7c1963ff6e"
+    },
+    {
+      "family": "remove-process",
+      "run": "42716178420",
+      "attempt": "1",
+      "original": {
+        "name": "v53-remove-seed-42716178420-1-5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+        "id": 13717538956,
+        "zipBytes": 35744844,
+        "zipSha256": "8f1fd3baf542c0fc974d44b9feb83422d623670114c85aeee5314d09223cef9c",
+        "manifestSha256": "cccf3e8bf50757be1258ee93284fedb33f0df9cd2cd83b5c9f28d60329cc0c85",
+        "archiveSha256": "6a217044c1896406288dbb9ffe53e69c2eba0eb68284a28c3727c3256e4bf978"
+      },
+      "readerSha256": "3cf9f890cb7af6d66810da93e21726922c8546b23c80980d02d44b50988ab2d3",
+      "prepareTests": 10,
+      "prepareReportSha256": "368918f7c19701078415c54423d726b36194680204dbeb6933232c9afab50208"
+    },
+    {
+      "family": "transfer-histories",
+      "run": "42716179974",
+      "attempt": "1",
+      "original": {
+        "name": "v53-transfer-histories-seed-42716179974-1-5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+        "id": 13717229008,
+        "zipBytes": 35743930,
+        "zipSha256": "a8590e4677670e8bc6484ed41863691da3595de1ca748c8e01c82fc0c1f7aeae",
+        "manifestSha256": "02f3fe3a620054e5523736537234b6f3fd567bf72f3e3a2ea950fe9d1baa0a6f",
+        "archiveSha256": "1601fe84193e1da2fa3d4daa4dd0ede6c65d130b8561774e4f361661fbac4348"
+      },
+      "readerSha256": "3cf9f890cb7af6d66810da93e21726922c8546b23c80980d02d44b50988ab2d3",
+      "prepareTests": 10,
+      "prepareReportSha256": "4aea33c08bd7d3ec84a620b7aa480aa3bad493a3292c7fe4036d9d32a86c0ccf"
+    },
+    {
+      "family": "required-four",
+      "run": "42699339465",
+      "attempt": "1",
+      "original": {
+        "name": "v53-required-four-resources-seed-42699339465-1-5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+        "id": 13710507912,
+        "zipBytes": 35740019,
+        "zipSha256": "c04b61639f1816ac6bc541dca04148f38fb7d6b07636861fffa49b902c25214f",
+        "manifestSha256": "3b597c3551b3388660109749ac8c9d03877148c14212ca301887b177fda51e0c",
+        "archiveSha256": "b5f7ce4e32b13d5bfdb66b540fedaf8bea7f33c93e1a536d5528e71d639b3db9"
+      },
+      "readerSha256": "3cf9f890cb7af6d66810da93e21726922c8546b23c80980d02d44b50988ab2d3",
+      "prepareTests": 10,
+      "prepareReportSha256": "66d376b72af935c08ba6fc9d4b0a321a0d54bf82caaa17cbee0fc9e958a14c88"
+    },
+    {
+      "family": "capacity-completion",
+      "run": "42716181225",
+      "attempt": "1",
+      "original": {
+        "name": "v53-capacity-completion-seed-42716181225-1-5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+        "id": 13717618502,
+        "zipBytes": 35744050,
+        "zipSha256": "aca821b43604dd097a5d87076b2089dff51f2d6befb5c5f1ee310d12a9d2271f",
+        "manifestSha256": "7741412e62cb1478a6e04c216372b73376a4440784b397c8c9be3cb5c7c8b4d6",
+        "archiveSha256": "7bbf7f72f64c05800974d578580863addc518e202ef0bf651b683df404cd9e4d"
+      },
+      "readerSha256": "3cf9f890cb7af6d66810da93e21726922c8546b23c80980d02d44b50988ab2d3",
+      "prepareTests": 10,
+      "prepareReportSha256": "6ffc0fce4ab792d3be8f08e06c0f873d95d7ceb7d9c0eb93e76f72fd25fc4457"
+    }
+  ],
+  "reportChecks": {
+    "before": {
+      "originalsAccepted": 5,
+      "missingRejected": 0,
+      "duplicateRejected": 0,
+      "unknownRejected": 0
+    },
+    "after": {
+      "originalsAccepted": 5,
+      "missingRejected": 5,
+      "duplicateRejected": 5,
+      "unknownRejected": 5
+    }
+  },
+  "allRequiredSeedsVerified": false,
+  "runtimeQualified": false,
+  "phase3Complete": false
+}

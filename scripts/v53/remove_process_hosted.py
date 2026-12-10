@@ -23,6 +23,32 @@ WORKFLOW='.github/workflows/v53-remove-process.yml'
 BRANCH='refs/heads/experiment/v53-remove-process'
 MAX_BYTES=1024*1024*1024
 SCHEMA='gse-v53-remove-hosted-v1'
+PREPARATION_CLASS = 'io.github.patricklfdm.generalsearch.replication.V53BallotAllocatorTest'
+PREPARATION_CASES = frozenset({
+    'countersSurviveReopenAndJumpBeyondObservedBoundsForAllInitialSizes',
+    'exclusiveOwnerAndClosedHandleCannotAllocate',
+    'incompleteOrForeignAuthorityNeverCreatesOrRepairsFiles',
+    'fullRootAndNodeIdentityArePinnedBeforeAnyWrite',
+    'linkedPathsAndReplacedOwnerInodesFailClosed',
+    'completePendingReservationIsBurnedAndInvalidPendingIsRetained',
+    'failureAtEachPersistenceBoundaryPoisonsHandleAndPreservesRestartDecision',
+    'exhaustionAndInvalidObservationLeaveBytesUnchanged',
+    'interruptedRecoveryReleasesOwnerAndNeverReusesCompletePendingCounter',
+    'successfulReturnFollowsBothFileAndDirectoryForces',
+})
+
+
+def preparation_test_count(suite):
+    cases = suite.findall('testcase')
+    need(suite.tag == 'testsuite' and suite.get('name') == PREPARATION_CLASS and
+         len(cases) == len(PREPARATION_CASES) and suite.get('tests') == str(len(cases)) and
+         {case.get('name') for case in cases} == PREPARATION_CASES and
+         all(case.get('classname') == PREPARATION_CLASS for case in cases) and
+         len(list(suite.iter('testcase'))) == len(cases), 'seed cohort preparation test inventory')
+    rejected = {'failure', 'error', 'skipped', 'flakyFailure', 'flakyError', 'rerunFailure', 'rerunError'}
+    need(all(suite.get(key) == '0' for key in ('failures', 'errors', 'skipped')) and
+         not any(row.tag in rejected for row in suite.iter()), 'seed cohort preparation unretried test')
+    return len(cases)
 
 
 def context(*,workflow=WORKFLOW,branch=BRANCH):
@@ -136,10 +162,7 @@ def prepare_source(data,maven,ctx):
     need(execution['exit']==0,'REMOVE hosted preparation failed');h.check_source(producer/'workspace',source)
     reports=list((producer/'workspace'/h.MODULE/'target/surefire-reports').glob('TEST-*.xml'))
     need(len(reports)==1,'REMOVE hosted preparation exact report');suite=ET.parse(reports[0]).getroot()
-    need(suite.get('name','').endswith('.V53BallotAllocatorTest') and int(suite.get('tests','0'))>0 and
-        all(suite.get(k)=='0' for k in ('failures','errors','skipped')) and not any(
-            row.tag in {'failure','error','skipped','flakyFailure','flakyError','rerunFailure','rerunError'} for row in suite.iter()),
-        'REMOVE hosted preparation unretried test')
+    preparation_test_count(suite)
     h.save(producer/'build.json',{name:h.inventory(producer/'workspace'/name) for name in m.BUILDS})
     return dict(sourceSha256=h.digest((producer/'source.json').read_bytes()),
                 buildSha256=h.digest((producer/'build.json').read_bytes()),

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
+from .test_preparation_report import preparation_suite
 
 from . import phase3_seed_cohort as c
 from .test_process_toolchain import record
@@ -38,10 +39,7 @@ class Phase3SeedCohortTest(unittest.TestCase):
             for filename in c.shared.m.BUILDS:
                 path = work/filename; path.mkdir(parents=True); (path/'test.class').write_bytes(b'synthetic class')
             reports=work/c.h.MODULE/'target/surefire-reports';reports.mkdir()
-            cls='io.github.patricklfdm.generalsearch.replication.V53BallotAllocatorTest'
-            suite=ET.Element('testsuite',dict(name=cls,tests='1',failures='0',errors='0',skipped='0'))
-            ET.SubElement(suite,'testcase',dict(classname=cls,name='syntheticTest'))
-            ET.ElementTree(suite).write(reports/'TEST-original.xml')
+            ET.ElementTree(preparation_suite()).write(reports/'TEST-original.xml')
             c.h.save(producer/'build.json', {k:c.h.inventory(work/k) for k in c.shared.m.BUILDS})
             c.h.save(producer/'toolchain.json', record('/host-'+name, 'kernel-'+name))
             repo=data/'repository';repo.mkdir();(repo/'surefire.jar').write_bytes(b'synthetic jar')

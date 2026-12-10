@@ -5,13 +5,12 @@ original rename/learner failures, the explicit qualification timing changes,
 the passing rename rerun and the subsequent learner refusal-reader correction.
 The learner follow-up now passes all six jobs at `571c3d69`, including its
 exact-attempt aggregate. The [prelaunch review](PHASE_3_PRELAUNCH_REVIEW.md)
-records the remaining manual-registration and SSD-quota prerequisites. The
-[GCP runbook](PHASE_3_GCP_RUNNER_RUNBOOK.md) is prepared only; no large original
-or paid host has been started.
+records the registration and SSD-quota checks. The maximum-native second group
+started on the replacement host at `072b6286`. Its backup, provider deadline
+and retained-work-disk recovery procedure are in the
+[GCP runbook](PHASE_3_GCP_RUNNER_RUNBOOK.md).
 
 Status: tooling implemented; final-source execution and Phase 3 remain OPEN.
-The operator will arrange a qualifying native Linux machine after development.
-This entry neither provisions it nor dispatches any workflow.
 
 The [2026-11-15 acceptance inventory](PHASE_3_ACCEPTANCE_STATUS.md) reconciles all
 18 families. Its latest November 16 follow-up records fourteen successes and

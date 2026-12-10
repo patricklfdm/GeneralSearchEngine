@@ -12,6 +12,7 @@ import sys
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
+from .test_preparation_report import preparation_suite
 from . import maximum_resource_attested as c
 from . import test_maximum_resource_artifacts as binding_fixture
 from . import test_maximum_native_run as native
@@ -43,10 +44,7 @@ class MaximumAttestedTest(unittest.TestCase):
             for folder in adapter.m.BUILDS:
                 path=work/folder;path.mkdir(parents=True);(path/'synthetic.class').write_bytes(b'same synthetic compiled bytes')
             self.reports=work/c.h.MODULE/'target/surefire-reports';self.reports.mkdir(parents=True)
-            cls='io.github.patricklfdm.generalsearch.replication.V53BallotAllocatorTest'
-            suite=ET.Element('testsuite',dict(name=cls,tests='1',failures='0',errors='0',skipped='0'))
-            ET.SubElement(suite,'testcase',dict(classname=cls,name='synthetic'))
-            ET.ElementTree(suite).write(self.reports/'TEST-synthetic.xml')
+            ET.ElementTree(preparation_suite()).write(self.reports/'TEST-synthetic.xml')
             c.h.save(producer/'toolchain.json',record());repo=data/'repository';repo.mkdir();(repo/'surefire.jar').write_bytes(b'same dependency')
             seed=dict(schema=adapter.SCHEMA,context=self.value['cohorts'][name],profile=adapter.PROFILE,status='PARTIAL',phase3Complete=False,
                 reader=self.reader,readerSha256=self.reader['sha256'],preparationExecution=dict(exit=0,elapsedSeconds=1))

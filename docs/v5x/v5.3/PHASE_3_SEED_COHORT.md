@@ -69,8 +69,10 @@ audit receipt are retained; no twelve-way expanded build copy is required.
 - Every owning seed reader passes. Reader sets may differ, but their hashes
   must be correct and every file must belong to the same complete source; the
   audit records both each reader pin and their union.
-- The retained preparation execution succeeded and its sole ballot-allocator
-  test report has actual cases with no errors, skips or hidden rerun/flaky nodes.
+- The retained preparation execution succeeded. Both the producer and the
+  offline reader require the sole Surefire report to name every test method
+  in `V53BallotAllocatorTest` exactly once under its fully qualified class.
+  Method order may vary. Failures, errors, skips and reported retries reject.
 - Each input is unchanged after its own inspection and after the entire audit.
   Index and checkout are checked again. On failure the overall receipt stays
   FAIL, even if earlier individual seeds were inspected successfully.
@@ -82,6 +84,14 @@ of the supplied seed bytes only. Neither a self-reported build/test record nor
 the index establishes that GitHub actually ran a workflow.
 
 ## Remaining admission and validation
+
+Five independent preparations at `5217a556` shared all four common pins.
+The replay covered three history workflows and two supplemental resource
+workflows. All five original reports passed. Removing a method and updating
+the total, duplicating a method, or substituting an unknown method produced
+15 rejected copies. The receipt records the original artifact and report
+digests and identifies the five sampled workflows.
+[Historical five-seed receipt](phase3-evidence/historical-seed-compatibility-5217a556.json)
 
 The [history-cohort entry](PHASE_3_HISTORY_COHORT.md) now invokes this seed gate
 before replaying all declared original artifacts through their owning readers

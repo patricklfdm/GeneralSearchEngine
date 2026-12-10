@@ -130,14 +130,8 @@ def preparation(data, value):
     reports = list((data/'producer/workspace'/h.MODULE/'target/surefire-reports').glob('TEST-*.xml'))
     need(len(reports) == 1, 'seed cohort preparation exact report')
     raw = h.snapshot.s.regular(reports[0], 8*1024*1024); suite = ET.fromstring(raw)
-    cls = 'io.github.patricklfdm.generalsearch.replication.V53BallotAllocatorTest'
-    cases = suite.findall('testcase')
-    need(suite.tag == 'testsuite' and suite.get('name') == cls and cases and
-         suite.get('tests') == str(len(cases)) and all(suite.get(k) == '0' for k in ('failures', 'errors', 'skipped')) and
-         all(row.get('classname') == cls and row.get('name') for row in cases) and
-         not any(row.tag in {'failure', 'error', 'skipped', 'flakyFailure', 'flakyError', 'rerunFailure', 'rerunError'}
-                 for row in suite.iter()), 'seed cohort preparation unretried test')
-    return dict(reportSha256=h.digest(raw), tests=len(cases), execution=execution), raw
+    tests = shared.preparation_test_count(suite)
+    return dict(reportSha256=h.digest(raw), tests=tests, execution=execution), raw
 
 
 def inspect_seed(name, adapter, bundle, output, ctx, source):
