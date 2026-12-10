@@ -80,16 +80,71 @@ changes, refresh and review the plan; do not silently select a moving family.
 : "${V53_IMAGE:?pin exact Ubuntu 24.04 amd64 image}"
 gcloud compute instances create gse-v53-large-runner \
   --project="$V53_PROJECT" --zone=us-central1-a \
+  --max-run-duration=56h --instance-termination-action=DELETE \
   --machine-type=e2-standard-8 --provisioning-model=STANDARD \
   --subnet="$V53_SUBNET" --network-tier=PREMIUM \
   --image-project=ubuntu-os-cloud --image="$V53_IMAGE" \
-  --boot-disk-size=32GB --boot-disk-type=pd-balanced \
+  --boot-disk-size=32GB --boot-disk-type=pd-balanced --boot-disk-auto-delete \
   --create-disk=name=gse-v53-large-work,type=pd-balanced,size=1024GB,device-name=v53-work,auto-delete=no \
   --no-service-account --no-scopes \
   --tags=gse-v53-large-evidence \
   --metadata=block-project-ssh-keys=TRUE \
   --labels=purpose=v53-large-evidence
 ```
+
+The 56-hour provider timer covers the second group's VM lifetime. Compute
+Engine sets the termination timestamp when the VM enters `RUNNING`. Stopping
+and starting a VM with a duration sets a new timestamp, so record the value
+again if it is restarted. The workload's own round limit is 20 hours.
+[Compute Engine runtime limits](https://docs.cloud.google.com/compute/docs/instances/limit-vm-runtime)
+
+Once the VM is running, read the deployed settings before registering the runner.
+In WSL, set `V53_ATTEMPT_BACKUP` to this attempt's existing backup directory on
+the mounted D drive. The following block saves the observations there so the
+disk IDs are available even after the VM disappears.
+
+```bash
+(
+  set -eu
+  backup=$(realpath -e -- "${V53_ATTEMPT_BACKUP:?set the off-host attempt directory}")
+  if [[ $(findmnt -n -o TARGET --target "$backup") != /mnt/d ]]; then
+    echo "Backup directory must be on the mounted D drive" >&2
+    exit 1
+  fi
+  receipt=$(mktemp -d -- "$backup/runner-lifetime.XXXXXX")
+  echo "Runner lifetime observations in $receipt"
+  vm=gse-v53-large-runner
+  work=gse-v53-large-work
+  zone=us-central1-a
+  gcloud compute instances describe "$vm" --project="$V53_PROJECT" --zone="$zone" --format=json > "$receipt/vm.json"
+  for disk in "$vm" "$work"; do
+    gcloud compute disks describe "$disk" --project="$V53_PROJECT" --zone="$zone" --format=json > "$receipt/$disk.json"
+  done
+  jq -e -s --arg project "$V53_PROJECT" --arg zone "$zone" --arg vm "$vm" --arg work "$work" '
+    . as [$v, $boot, $data] |
+    ("https://www.googleapis.com/compute/v1/projects/" + $project + "/zones/" + $zone) as $base |
+    select(length == 3 and $v.selfLink == ($base + "/instances/" + $vm) and $v.status == "RUNNING"
+      and $v.deletionProtection == false and $v.scheduling.instanceTerminationAction == "DELETE"
+      and $v.scheduling.maxRunDuration.seconds == "201600"
+      and ($v.resourceStatus.scheduling.terminationTimestamp | type == "string" and length > 0)
+      and $boot.selfLink == ($base + "/disks/" + $vm) and $data.selfLink == ($base + "/disks/" + $work)
+      and $boot.sizeGb == "32" and $data.sizeGb == "1024"
+      and $boot.users == [$v.selfLink] and $data.users == [$v.selfLink]
+      and ([$v.id, $boot.id, $data.id] | all(type == "string" and test("^[1-9][0-9]*$")))
+      and ($v.disks | length == 2)
+      and any($v.disks[]; .source == $boot.selfLink and .boot == true and .autoDelete == true)
+      and any($v.disks[]; .source == $data.selfLink and .deviceName == "v53-work" and .boot == false and .autoDelete == false)) |
+    {vmId: $v.id, bootDiskId: $boot.id, retainedWorkDiskId: $data.id,
+     terminationTimestamp: $v.resourceStatus.scheduling.terminationTimestamp}
+  ' "$receipt/vm.json" "$receipt/$vm.json" "$receipt/$work.json" > "$receipt/lifetime.json"
+  cat "$receipt/lifetime.json"
+)
+```
+
+An empty result or nonzero exit calls for inspecting the observed settings
+before dispatch. At the provider deadline the VM and boot disk can be deleted
+while WSL is offline. The retained work disk continues to incur storage fees
+until the backup is verified and that disk is deleted.
 
 The template uses an ephemeral external IPv4 for outbound Actions traffic;
 ingress must use the reviewed SSH/IAP route, with no public replication ports.
@@ -242,10 +297,10 @@ or alter the existing V5.2 runner/network during this process.
 ### Recovering the sole work disk after a provider deadline
 
 For [second-group run 48536120085, attempt 1](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085),
-the provider deadline is 2026-12-12 19:24:38 UTC. The recorded VM termination
-action is `DELETE`. Its boot disk has auto-delete enabled and its 1 TiB work
-disk has auto-delete disabled. Those settings apply even if WSL is offline.
-The work disk continues to incur storage charges until its verified retirement.
+the provider deadline was 2026-12-12 19:24:38 UTC. The recorded VM termination
+action was `DELETE`, with auto-delete enabled for the boot disk and disabled
+for the 1 TiB work disk. Use the attempt's own off-host observations for recovery.
+The following paths and IDs identify that historical attempt.
 
 1. On return, read `launch.json`, `lifetime.json` and `work-disk-observed.json`
    from `D:\GSE-research-archives\v53-maximum-native-48536120085-1`. Query
