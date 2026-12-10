@@ -152,13 +152,15 @@ class Reader(Sequence):
         if index<0:index+=self.count
         if not 0<=index<self.count:raise IndexError(index)
         for path,key in self.directories.items():need(identity(path,directory=True)==key,'segmented evidence directory changed')
-        for path,key in self.files.items():
-            if path.parent!=self.root/'segments':need(identity(path)==key,'segmented evidence file changed')
+        for path in self.index_hashes:
+            need(identity(path)==self.files[path],'segmented evidence file changed')
         path,offset,size,digest=self.rows[index]
         with self.open(path) as stream:stream.seek(offset);raw=stream.read(size)
         need(len(raw)==size and hashlib.sha256(raw).digest()==digest,'segmented evidence row content')
         need(identity(path)==self.files[path],'segmented evidence file changed')
-        return canonical(raw[:-1])
+        # scan() validated these exact bytes before recording the per-row digest.
+        # Each read returns a fresh object, so callers can mutate it independently.
+        return json.loads(raw)
 
     def __iter__(self):
         self.check_unchanged()

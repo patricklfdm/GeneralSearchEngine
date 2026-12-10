@@ -1,10 +1,12 @@
 """Independent bounded format checks, without treating a capture as qualification."""
 import copy
 import hashlib
+from io import BytesIO
 import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from . import segmented_evidence as s
 
 
@@ -36,6 +38,27 @@ class SegmentedEvidenceTest(unittest.TestCase):
         with self.assertRaises(IndexError):reader[3]
         with self.assertRaisesRegex(ValueError,'integer index'):reader[:]
         self.assertEqual(value,reader.complete)
+
+    def test_random_reads_decode_independent_copies_of_prevalidated_rows(self):
+        parts = [[{'nested': ['\nλ"', -(1 << 63), (1 << 63) - 1, True, None]}], [{'end': True}]]
+        self.fixture(parts)
+        with patch.object(s, 'canonical', wraps=s.canonical) as validate:
+            reader = s.Reader(self.root, cut='prefix')
+            for part in parts:
+                validate.assert_any_call(s.f.canonical(part[0]))
+            validate.reset_mock()
+            reader[0]['nested'].clear()
+            self.assertEqual(parts[0][0], reader[-1])
+            self.assertEqual(parts[0], list(reader))
+            validate.assert_not_called()
+
+    def test_wrong_row_of_same_size_is_rejected_before_decoding(self):
+        self.fixture([[{'n': 1}]])
+        reader = s.Reader(self.root)
+        with patch.object(reader, 'open', return_value=BytesIO(b'{"n":2}\n')), patch.object(s.json, 'loads') as decode:
+            with self.assertRaisesRegex(ValueError, 'row content'):
+                reader[0]
+            decode.assert_not_called()
 
     def test_empty_complete_and_empty_cut_are_observations_only(self):
         self.fixture([]);self.assertEqual([],list(s.Reader(self.root,cut='prefix')))
@@ -87,7 +110,6 @@ class SegmentedEvidenceTest(unittest.TestCase):
             with self.subTest(raw=raw),self.assertRaises(ValueError):s.canonical(raw)
 
     def test_parser_budget_precedes_object_allocation_and_handles_escaped_quotes(self):
-        from unittest.mock import patch
         for raw in (b'{"a":'+b'['*17+b'0'+b']'*17+b'}',b'{"a":['+b'0,'*65536+b'0]}'):
             with self.subTest(size=len(raw)),patch.object(s.json,'loads') as decode:
                 with self.assertRaisesRegex(ValueError,'parser budget'):s.canonical(raw)

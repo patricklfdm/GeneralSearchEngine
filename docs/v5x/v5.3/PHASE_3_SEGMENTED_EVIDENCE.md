@@ -58,6 +58,23 @@ string ends without a backtracking frame per base64 character. Canonical ASCII
 encoding, unique keys, key syntax and signed integer bounds are independently
 checked. A manifest hash is never treated as a native semantic proof.
 
+### Repeat reads of verified records
+
+The initial scan validates each row through the end of the complete history,
+including rows beyond a selected cut. A later read checks directory and index
+identities, opens the original segment, and verifies the row extent, SHA-256
+(including LF) and file identity. It then decodes those bytes into a fresh
+object. Mutating that object has no effect on later reads.
+
+Using the [archived queue original](phase3-evidence/segmented-queue-072b6286-local.json),
+three local traversals of the 910 main-wire rows took a median of 0.460 seconds
+before this change and 0.231 seconds after it. Both versions hashed the request
+and response of every row and produced the same digest. One complete independent
+replay per version took 30.12 and 26.68 seconds respectively. The original
+result and all 17 evidence rejections matched the archived output byte for byte.
+These timings cover readback of this queue fixture on WSL. Maximum-image
+execution and remote replay have separate measurements.
+
 ## Development evidence
 
 The [development index](phase3-evidence/segmented-evidence-development.json)
