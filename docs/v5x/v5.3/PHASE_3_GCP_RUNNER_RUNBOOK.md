@@ -186,6 +186,18 @@ archives and hashes before de-registering the runner and deleting the VM/disk.
 `auto-delete=no` preserves the data disk on VM deletion; it continues to incur
 charges until deliberately removed. Stopping compute alone is not final cleanup.
 
+For maximum-native and maximum-queue, preserve both the guest workspace and the
+original GitHub ZIP containers. The runner's artifact download step extracts
+`manifest.json` and `bundle.tar.gz`. Those files preserve the bundle, but the
+outer ZIP has its own GitHub digest. Download each exact-attempt seed and raw
+artifact by ID as it becomes available, using the
+[ZIP and bundle directory layout](PHASE_3_MAXIMUM_EXTERNAL_ATTESTATION.md#bind-the-actual-retained-bytes).
+Verify the repository, workflow, ref, commit, run and attempt, then the ZIP byte
+count and SHA-256. Check both member hashes against the guest download when it
+exists. Save the API metadata with the copy. A failed upload can leave the only
+raw evidence on the guest work disk. Keep the disk until that evidence has been
+backed up and verified off-host.
+
 Retirement order: stop accepting runner jobs after the active workflow finishes;
 download and verify original/replay inventories off-host; remove runner registration;
 verify the recorded VM/disk IDs still match; delete only that VM, its retained
