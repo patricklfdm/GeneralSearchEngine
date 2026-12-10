@@ -1,0 +1,71 @@
+{
+  "originalRun": "48536120085",
+  "localRuntimeCommit": "642b8b29",
+  "inputOriginalInventorySha256": "09c309683d12ad8dbb81908b24900e47aae29ad1da365f13bf49c4ce271cf9ec",
+  "scope": "WSL sequential exact duplicate prefix offers on separate restored leaders; diagnostic request, fixed trace; no native quorum or TCP",
+  "samples": {
+    "hw": [
+      {
+        "trial": 1,
+        "intrinsic": true,
+        "request": "941e566fd28674f2c7e54416d908c4f2e4d8579cce851788d1ce33718d95ddc2",
+        "reply": "fadd66615e64194b3958c31bc1a93772a5b7bcedca644c1fc0fc851b89a7e713",
+        "threadCpuNanos": 344887297,
+        "wallNanos": 344904490,
+        "threadRcharBytes": 538602913
+      },
+      {
+        "trial": 2,
+        "intrinsic": true,
+        "request": "941e566fd28674f2c7e54416d908c4f2e4d8579cce851788d1ce33718d95ddc2",
+        "reply": "fadd66615e64194b3958c31bc1a93772a5b7bcedca644c1fc0fc851b89a7e713",
+        "threadCpuNanos": 341405591,
+        "wallNanos": 341449525,
+        "threadRcharBytes": 538602919
+      },
+      {
+        "trial": 3,
+        "intrinsic": true,
+        "request": "941e566fd28674f2c7e54416d908c4f2e4d8579cce851788d1ce33718d95ddc2",
+        "reply": "fadd66615e64194b3958c31bc1a93772a5b7bcedca644c1fc0fc851b89a7e713",
+        "threadCpuNanos": 341319736,
+        "wallNanos": 341310690,
+        "threadRcharBytes": 538602919
+      }
+    ],
+    "sw": [
+      {
+        "trial": 1,
+        "intrinsic": false,
+        "request": "941e566fd28674f2c7e54416d908c4f2e4d8579cce851788d1ce33718d95ddc2",
+        "reply": "fadd66615e64194b3958c31bc1a93772a5b7bcedca644c1fc0fc851b89a7e713",
+        "threadCpuNanos": 2259262403,
+        "wallNanos": 2259446365,
+        "threadRcharBytes": 538602913
+      },
+      {
+        "trial": 2,
+        "intrinsic": false,
+        "request": "941e566fd28674f2c7e54416d908c4f2e4d8579cce851788d1ce33718d95ddc2",
+        "reply": "fadd66615e64194b3958c31bc1a93772a5b7bcedca644c1fc0fc851b89a7e713",
+        "threadCpuNanos": 2267267916,
+        "wallNanos": 2267657484,
+        "threadRcharBytes": 538602919
+      },
+      {
+        "trial": 3,
+        "intrinsic": false,
+        "request": "941e566fd28674f2c7e54416d908c4f2e4d8579cce851788d1ce33718d95ddc2",
+        "reply": "fadd66615e64194b3958c31bc1a93772a5b7bcedca644c1fc0fc851b89a7e713",
+        "threadCpuNanos": 2262140472,
+        "wallNanos": 2262405396,
+        "threadRcharBytes": 538602919
+      }
+    ]
+  },
+  "cpuMedianRatioIntrinsicDisabledOverEnabled": 6.626,
+  "archive": "original-prefix-sha-20261210.tar.gz",
+  "archiveSha256": "8dd7a7f6ca7592dc14fd27e96299efd3647614dadfa1a65619dc45cb40662e48",
+  "verifiedFiles": 7,
+  "fullNativeQualification": false
+}

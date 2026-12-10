@@ -125,6 +125,13 @@ SHA-256 intrinsic disabled. This probe measured thread CPU over bytes already
 in memory. It establishes sensitivity to hardware acceleration for that
 operation. End-to-end timing still requires the native history.
 
+A second local probe sent one fixed duplicate prefix request to the restored
+leader from run 48536120085. Both JVM configurations returned identical reply
+bytes and read about 539 MB per call. Across three calls per configuration,
+median thread CPU was 0.341 s with the intrinsic and 2.262 s with it disabled.
+The native worker's settings and its complete execution time still require
+measurement. [Samples and archive digest](phase3-evidence/restored-prefix-sha-48536120085.json)
+
 Install the runner using GitHub's current repository **Settings → Actions →
 Runners → New self-hosted runner → Linux x64** instructions, checking the supplied
 download hash. Use a short-lived registration token on the VM; do not commit it
