@@ -488,3 +488,23 @@ The corrected-source local preparation passed all ten allocator cases and
 seven worker-entry tests. An independent offline build matched all 2,133
 compiled files in the transported seed. The paid maximum-image history and its
 independent replay remain open. [Original frames, TCP observations, file I/O and seed bindings](phase3-evidence/exact-final-tcp-44854501978.json)
+
+### TCP deadline on the original first BARRIER
+
+Restoring the five nodes' 90 pre-network files and keeping the real reverse
+transfers changed the result of the local BARRIER check. Both voters installed
+the selected basis on the second TCP attempt. Each received all three original
+ACCEPT requests. Neither returned an ACK to the leader by its last deadline.
+
+| Voter | First send to last deadline | Vote parent forced after last deadline |
+| --- | ---: | ---: |
+| node-2 | 903.926 s | 5.280 s |
+| node-3 | 904.083 s | 0.490 s |
+
+Independent decoding after shutdown found the expected vote in all three
+journals. In the first three minutes of ACCEPT handling, 28,402 of 28,504
+membership execution samples included the JDK SHA-256 implementation. The
+WSL process used two cores and disabled the SHA-256 intrinsic for the existing
+guest-throughput comparison. The read-only replay matched each caller's three
+socket endpoint pairs, failures and stored original vote after extracting the
+archive. [Socket observations, runtime binding and archive digest](phase3-evidence/before-network-tcp-48611461841.json)

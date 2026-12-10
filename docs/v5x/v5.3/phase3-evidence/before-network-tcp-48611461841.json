@@ -1,0 +1,158 @@
+{
+  "scope": "Local reproduction of the original paid BARRIER on WSL loopback",
+  "originalPaidRun": "48611461841",
+  "replicationRuntimeFiles": 653,
+  "coreRuntimeFiles": 399,
+  "boundsHelperSha256": "542f231617f9f0027d5edca533ff17601e43ecc3b2038cf1d7ac20bd8fad17d9",
+  "matchedDependencyJars": 8,
+  "matchedSeedSource": "42a1f5066c0744e604e40e68d072713a3a1c2c76",
+  "originalInputFiles": 90,
+  "inputArchiveSha256": "3692e73608a3078d90ad381a5dd632bd30cc9756944894d880b6f513039f66ad",
+  "inputsSha256": "aa7ab2b470bb42ac15be4dcbeebf5950435083e4652ed598a903b41a3ccbdb03",
+  "rpcSeconds": 300,
+  "roundBudgetHours": 20,
+  "localCpuAffinity": [
+    8,
+    10
+  ],
+  "sha256Intrinsics": false,
+  "trial": {
+    "scope": "local live TCP diagnosis",
+    "fullNativeQualification": false,
+    "status": "FAIL",
+    "error": "java.util.concurrent.ExecutionException: io.github.patricklfdm.generalsearch.replication.MembershipTransport$Failure: membership exchange deadline",
+    "sourceRun": "48611461841",
+    "participants": [
+      "node-1",
+      "node-2",
+      "node-3"
+    ],
+    "selection": "ddae373e4735e47a810fa5b8ca1d2652067e57bba9a56f62db0f0d0f19359c8a",
+    "elapsedMs": 2523172,
+    "logSha256": "30980ad11437c5692d0c521e015d43b21e4fc8ecd00dd642d4d36796c1a260dd",
+    "resultSha256": "92e2006fcc353b95cc3321084c9110deeb93209e4c9bc138c14d238397fb112e",
+    "voters": {
+      "node-2": {
+        "durableAccept": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+        "pendingFileSha256": null,
+        "request": "fa4ca7f457ceb00172197e1025c0c515ae13e0d73502920dd94ab9f9b775df24",
+        "expectedAck": "3763e57ea782855eda08cf53c3e3bded4c3d23982413249b20dd3055f284351d",
+        "attempts": [
+          {
+            "attempt": 1,
+            "caller": "aa3f046b-8cd9-46a3-be04-797f81a183b6",
+            "voter": "2ca7f316-cf0c-40a1-94af-251bbde89bdb",
+            "clientPort": 45370,
+            "serverPort": 46187,
+            "sendMs": 1610104,
+            "arriveMs": 1611190,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 1910101,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "IO"
+          },
+          {
+            "attempt": 2,
+            "caller": "a31ec3df-bc7a-446c-b583-f0aca3d50839",
+            "voter": "2e0bafe1-e562-4388-bdef-3aba8b920f91",
+            "clientPort": 51464,
+            "serverPort": 46187,
+            "sendMs": 1911796,
+            "arriveMs": 1913051,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 2211796,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "IO"
+          },
+          {
+            "attempt": 3,
+            "caller": "0040dfe2-bf36-4639-adbc-db19e2d36881",
+            "voter": "d916a66c-da0f-41ef-bf26-246f0a3bce1d",
+            "clientPort": 44110,
+            "serverPort": 46187,
+            "sendMs": 2214036,
+            "arriveMs": 2215847,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 2514030,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "IO"
+          }
+        ],
+        "delivered": false,
+        "firstWriteToEndMs": 903926
+      },
+      "node-3": {
+        "durableAccept": "34969fb44232e5ffbdc5a4c56585cc568a624b116cb4799d8d2b93b296cd65fb",
+        "pendingFileSha256": null,
+        "request": "c03d72de3946e22ddb33aece303aff7e61848c49695a5b9db341e5d76de4007f",
+        "expectedAck": "068e5485f290ba122e6ade5e5e905906b027f777349bd180e301abb4260d0796",
+        "attempts": [
+          {
+            "attempt": 1,
+            "caller": "9bef2344-6a3a-4fb4-8e45-3bf320102a22",
+            "voter": "1859e395-852d-4c6e-88e5-59a97df8f43b",
+            "clientPort": 46794,
+            "serverPort": 37683,
+            "sendMs": 1610645,
+            "arriveMs": 1611760,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 1910645,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "IO"
+          },
+          {
+            "attempt": 2,
+            "caller": "888f499a-f931-4fbb-bf0b-583e0108ea69",
+            "voter": "28f9a1c1-16e8-41d5-b0ab-d3500927a302",
+            "clientPort": 56802,
+            "serverPort": 37683,
+            "sendMs": 1912336,
+            "arriveMs": 1915551,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 2212336,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "IO"
+          },
+          {
+            "attempt": 3,
+            "caller": "57352d06-f289-45b1-b6e0-bca7bb18e021",
+            "voter": "ce371d6d-336b-4043-ba7c-b239e158f4f0",
+            "clientPort": 55532,
+            "serverPort": 37683,
+            "sendMs": 2214732,
+            "arriveMs": 2216621,
+            "beforeReplyMs": null,
+            "readReplyMs": null,
+            "endMs": 2514728,
+            "reply": null,
+            "callerFailure": "DEADLINE",
+            "voterFailure": "IO"
+          }
+        ],
+        "delivered": false,
+        "firstWriteToEndMs": 904083
+      }
+    }
+  },
+  "profileSeconds": 180,
+  "membershipSamples": 28504,
+  "membershipSamplesWithSHA2": 28402,
+  "archive": {
+    "name": "tcp-barrier-before-network-48611461841.zip",
+    "files": 32,
+    "bytes": 765091,
+    "sha256": "44af309e95494ac23bf1a0afde7b425619562723650d52d2f8c68d7f22771ac5"
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}
