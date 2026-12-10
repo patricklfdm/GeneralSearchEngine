@@ -138,10 +138,28 @@ have been checked, while exact coverage, combined physical resource maxima,
 historical failure review and final Phase 3 closure stay separate.
 Neither command authorizes hosted execution or supplies missing originals.
 
-The [development receipt](phase3-evidence/workflow-cohort.json) records actual
-source-contract inspection and synthetic collection/orchestration tests. No
-GitHub cohort has been collected or attested by this implementation yet. Existing
-workflows, Required checks, runtime Java, POMs and frozen limits are unchanged.
+The [development receipt](phase3-evidence/workflow-cohort.json) records the
+initial source-contract inspection and synthetic collection/orchestration tests.
 The [v4 development index](phase3-evidence/cohort-maximum-development.json)
 records synthetic integration checks only. No complete hosted cohort or maximum
 JVM history was executed for this change.
+
+### December 10 historical API check
+
+The observer checked 559 selected jobs from 16 completed workflows. The sample
+covered the twelve ordinary and four supplemental workflows across eight source
+commits. It retained both attempts of the maximum-image run, including the
+failed first attempt. The 242-job joining-process and 106-job REMOVE runs exercised
+multi-page collection. Each run was checked individually against its committed
+workflow and the exact selected job and step contract. Those contracts also
+matched the frozen `072b6286` definitions. Run IDs, commits, response inventory
+hashes and initial failures are in the [historical observation index](phase3-evidence/historical-workflow-observations-20261210.json).
+
+On the transfer and carried-DATA runs, GitHub reported an `updated_at` one
+second later on the attempt endpoint than on the latest-run endpoint. The
+observer now compares execution identity, status and conclusion across those
+endpoints and records each endpoint's timestamp separately. Repeated reads of
+the same latest-run endpoint must still match exactly. The normalized
+observations bind both timestamps across independent physical replay. The
+historical check inspected API records only. Final-source collection and
+physical replay of every original remain outstanding.

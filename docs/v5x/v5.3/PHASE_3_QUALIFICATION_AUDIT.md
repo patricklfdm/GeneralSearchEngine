@@ -166,8 +166,8 @@ missing do not undo later implementations.
 | --- | --- | --- |
 | Native component coverage | Twelve implemented source-bound catalogues; carried-transition v5 has sixteen histories | Actual complete source-bound originals; all twelve carried crash axes at matching capture/admission scope |
 | Combined resources | Native ownership/readers, [same-callback nonempty counts](PHASE_3_NATIVE_APPLICATION_OVERLAP.md), source-bound SOURCE refusal/recovery, same-original learner byte pressure and locally qualified full operation-231 continuation | Final-source refusal/continuation originals and feasible whole-runtime combined maxima |
-| Requirement coverage | Twenty-two exact witnesses and complete source negative catalogue | Original-derived applicability and rejection evidence for each Phase 3 requirement |
-| Cohort admission | Seed, whole-history replay, workflow observer and attested entries | Complete actual source/build/toolchain set, exact attempts and failed-history review |
+| Requirement coverage | [Twenty-four candidate witnesses](PHASE_3_COVERAGE_WITNESSES.md) and complete source negative catalogue | Original-derived applicability and rejection evidence for each Phase 3 requirement |
+| Cohort admission | Seed, whole-history replay and attested entries. The workflow observer checked [559 historical jobs across eight sources](PHASE_3_WORKFLOW_COHORT.md#december-10-historical-api-check) | Complete actual source/build/toolchain set, exact attempts and failed-history review |
 | Final execution | 566 histories, 260 execution groups, 500 raw archives and 544 selected jobs | Final-source execution plus independent downloaded replay; not inferred from component runs |
 
 The shared staging limit is the actual configured limit recorded by each owner.

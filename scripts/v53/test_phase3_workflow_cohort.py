@@ -164,6 +164,34 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
         path='actions/runs/100/attempts/1/jobs?per_page=100&page=1';self.api[path]['jobs'][0]['run_attempt']=2
         with self.assertRaisesRegex(ValueError,'duplicate/mixed'):self.run_gate()
 
+    def test_successful_run_and_selected_attempt_retain_their_own_update_times(self):
+        base='actions/runs/100'
+        self.api[base]['updated_at']='2026-01-01T00:10:01Z'
+        self.run_gate()
+        selected=w.seeds.read(self.output/'observations.json')['profiles'][-1]
+        self.assertEqual(self.api[base]['updated_at'],selected['latestRunUpdatedAt'])
+        self.assertEqual(self.api[base+'/attempts/2']['updated_at'],selected['run']['updated_at'])
+
+    def test_update_times_do_not_hide_state_or_same_endpoint_changes(self):
+        base='actions/runs/100'
+        self.api[base]['updated_at']='2026-01-01T00:10:01Z'
+        for change in ({'status':'in_progress'},{'conclusion':'failure'},{'updated_at':'invalid'}):
+            def changed_attempt(path):
+                if path==base+'/attempts/2':return json.dumps(self.api[path] | change).encode()
+                return self.get(path)
+            with self.subTest(change=change),self.assertRaisesRegex(ValueError,'selected attempt changed|timestamp'):
+                self.run_gate(changed_attempt)
+        for observation,error in ((2,'changed during observation'),(3,'later rerun/state change')):
+            seen=0
+            def changed_run(path):
+                nonlocal seen
+                if path==base:
+                    seen+=1
+                    if seen==observation:return json.dumps(self.api[path] | {'updated_at':'2026-01-01T00:10:02Z'}).encode()
+                return self.get(path)
+            with self.subTest(observation=observation),self.assertRaisesRegex(ValueError,error):
+                self.run_gate(changed_run)
+
     def test_workflow_graph_planner_and_matrix_drift_are_rejected(self):
         name='profiles';a=self.modules[name];text=(w.plan.ROOT/a.WORKFLOW).read_text()
         for old,new in [('needs: [prepare, execute]','needs: prepare'),('fromJSON(needs.prepare.outputs.matrix)','fromJSON(inputs.matrix)'),

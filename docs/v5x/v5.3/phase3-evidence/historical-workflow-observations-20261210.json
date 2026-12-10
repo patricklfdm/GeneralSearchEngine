@@ -1,0 +1,208 @@
+{
+  "schema": "gse-v53-historical-workflow-observations-v1",
+  "observedDateUtc": "2026-12-10",
+  "scope": "Each historical workflow checked separately using its committed YAML and the candidate job catalogue. Selected jobs compared with frozen 072b6286. Job observations only.",
+  "selection": "Latest successful run per ordinary or supplemental workflow in the retained December 10 listing. All attempts of each selected run included.",
+  "finalSourceCohortAttested": false,
+  "physicalReplayPerformed": false,
+  "phase3Complete": false,
+  "frozenComparisonSource": "072b6286d72d6f225e23ed27458d5193c4952edc",
+  "distinctSources": 8,
+  "selectedJobs": 559,
+  "workflowCount": 16,
+  "apiResponses": 85,
+  "archive": {
+    "name": "v53-workflow-job-contracts-20261210/api-observations.tar.gz",
+    "sha256": "1e12286c7b866ec4e9bc61bd835170a47c269065ceb7444320372725a0026beb"
+  },
+  "workflows": [
+    {
+      "family": "histories/profiles",
+      "run": 42699337007,
+      "attempt": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "workflowSha256": "260dbcf968e5d7f6f83ebfa1b82c583f63d4ac13ef750e722f2d3f20ae3e0e7b",
+      "selectedJobs": 16,
+      "apiInventorySha256": "548cef23abbf99cee907e71261deb94f3f8eb395a3574bec4659b11414b1356a",
+      "observationsSha256": "997cd32a4d4c7bfdca9bfa9eae8e97958f8eab4466167202d0b5be81132ef36c"
+    },
+    {
+      "family": "histories/joining-reply-loss",
+      "run": 43123624778,
+      "attempt": 1,
+      "source": "defd80d258845a4965fb1a51d9073f5cd8c8a409",
+      "workflowSha256": "dc513aee2017327a53b4ec389ae1c84905ed5268359e18d88317d2c2fb83a7af",
+      "selectedJobs": 8,
+      "apiInventorySha256": "338763eea7532e1a1b98c9041c090d1e8f185873b5534e2df37d72898756822b",
+      "observationsSha256": "a674e1e2a877ce07972a74e2a71daed42591a72957f5b8f78ee3fc310acf0b14"
+    },
+    {
+      "family": "histories/remove-process",
+      "run": 42716178420,
+      "attempt": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "workflowSha256": "65f8fff0499a72cf16b0376a8473710054dc213ec12ca7535289f2a8ca2e7308",
+      "selectedJobs": 106,
+      "apiInventorySha256": "299b8547be88ea2659e6f32521abf80febc38bb83f09b4fcb9e12ae9c92c9a25",
+      "observationsSha256": "a94faefd8f994580131dbc71c6147737a5ada2e1547c2fa256a7093c11bb0966"
+    },
+    {
+      "family": "histories/node-renames",
+      "run": 43803439569,
+      "attempt": 1,
+      "source": "b7b378a61ca188919bb12ed04ecf7fe46f629f80",
+      "workflowSha256": "74bafb4ba939ddedb736bf557023c2969578c039d9478f464da213e81196a0eb",
+      "selectedJobs": 10,
+      "apiInventorySha256": "171389287b106252f01df8c5148277c2047916a63a9deada5486c15732a45ae9",
+      "observationsSha256": "8992246a67c5dd1f3778fb4cd581e81c3bcdb9a06408adaaab21fc0c6bee45fc"
+    },
+    {
+      "family": "histories/joining-process",
+      "run": 43582470815,
+      "attempt": 1,
+      "source": "a260689977679acb8582001bb00a135784ce9531",
+      "workflowSha256": "701fd1f9a415c75b47370f6140200244d72daae119b7097692f309f713b33198",
+      "selectedJobs": 242,
+      "apiInventorySha256": "f938d26742cf455e72df8de9877637fd474992a9f32cb27942a175fb0e83fc07",
+      "observationsSha256": "1cbe160a9b1cd47eaf18d0cca1a2f59d815c9ad9a641183bfddfc5f0d82fca1a",
+      "initialObservationFailure": "workflow cohort GitHub read failed/oversized"
+    },
+    {
+      "family": "histories/learner-histories",
+      "run": 43823342145,
+      "attempt": 1,
+      "source": "571c3d69a995d6802a10e0af8528e0a4ea3945f2",
+      "workflowSha256": "4a8000275b3763f0d757f03ec36a31b0ee005be40efcf46e552bb755c34444ef",
+      "selectedJobs": 6,
+      "apiInventorySha256": "97af88305708d09d1d2d328ca7f326a35201d95cc8aa4d51d4f6eb2cf7922483",
+      "observationsSha256": "e5e7fbe2245e038f74a02ac42c7f1b65b8f90f6f35615b01663b07aa965e0aa4"
+    },
+    {
+      "family": "histories/transfer-histories",
+      "run": 42716179974,
+      "attempt": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "workflowSha256": "474f0d0e07c99dc50f9a1418c8d45b99acc26ded5ba0762226f7b36a72807519",
+      "selectedJobs": 6,
+      "apiInventorySha256": "2d56abaf36552f6a485ec40c9299475a7e824269fb992cc60c8a5e513953b408",
+      "observationsSha256": "00287f3fa21462539ad8d883a24d1fe2c8c32ef255e55eb47b2ba49a85e4d07a",
+      "latestRunUpdatedAt": "2026-11-09T23:03:02Z",
+      "selectedAttemptUpdatedAt": "2026-11-09T23:03:03Z",
+      "initialObservationFailure": "workflow cohort selected attempt changed"
+    },
+    {
+      "family": "histories/round-histories",
+      "run": 43123647228,
+      "attempt": 1,
+      "source": "defd80d258845a4965fb1a51d9073f5cd8c8a409",
+      "workflowSha256": "1d909c08bc2bb081c7342160d6f67e7cba48a975dd1d0aac0a66cd3586d575db",
+      "selectedJobs": 16,
+      "apiInventorySha256": "34155423d10f89679bdcaf2593237d6bbbeb051203ec30e2e360f5e54215ae0c",
+      "observationsSha256": "64f2dcaab7587676773644a3a9e2b31e75ab492d17c7e4f6f5f16a6c5c985e75"
+    },
+    {
+      "family": "histories/carried-data-histories",
+      "run": 43582470403,
+      "attempt": 1,
+      "source": "a260689977679acb8582001bb00a135784ce9531",
+      "workflowSha256": "8971ae19dc958a91881c81135faa4b0bd3fefb879535b950963d6c70ed55287a",
+      "selectedJobs": 26,
+      "apiInventorySha256": "aa60dbfc50a68f2aa30a6ae962ca2d71815698fb35810ad1a38596bb25835f3f",
+      "observationsSha256": "f028bfb0f258de2b088055aee1b5a18c7869fbec4be4dc976b90ce2f0e6c5490",
+      "latestRunUpdatedAt": "2026-11-14T10:56:25Z",
+      "selectedAttemptUpdatedAt": "2026-11-14T10:56:26Z",
+      "initialObservationFailure": "workflow cohort selected attempt changed"
+    },
+    {
+      "family": "histories/carried-transition-histories",
+      "run": 43653110389,
+      "attempt": 1,
+      "source": "b23242fae2f55acee96bbdffdf3993bb82a14c2a",
+      "workflowSha256": "92d5219a5a31ec6c0de19f21aa68e8b56fed9ce4ecb0908fa9818b63d40955d4",
+      "selectedJobs": 34,
+      "apiInventorySha256": "3df9f8025c52ee958476c018c16b88fd3f162b0e9bff2fa90e2ce777eb39bd6e",
+      "observationsSha256": "c3468a41b5b98dcf578e3a54ff8445f2a4ef425426e933488a95e9bee8c00ec0"
+    },
+    {
+      "family": "histories/automatic-histories",
+      "run": 43705461994,
+      "attempt": 1,
+      "source": "659377b3ea89245fb939d124a0783f5b840492b1",
+      "workflowSha256": "856e2d79280d73d33c430ad8910406a75a69cee0512ef4a45bb972a493f9d8a8",
+      "selectedJobs": 8,
+      "apiInventorySha256": "b267a2a16792ec482069edd345f7b878e71fcf3ced59f5a5b68492e01228b477",
+      "observationsSha256": "2dbfffdb84cb1932e09a303dd04e43a345ec92f171c85024585f072f0662906f"
+    },
+    {
+      "family": "histories/joint-floor-process",
+      "run": 43582470481,
+      "attempt": 1,
+      "source": "a260689977679acb8582001bb00a135784ce9531",
+      "workflowSha256": "7f8efd72994b3b9477b15eceae9ca809d5b88160f1cccd686195649699cbc1a7",
+      "selectedJobs": 66,
+      "apiInventorySha256": "77fb321a528482764772d74a71b37ab8188767ee594190d4459f2bbd370b40ed",
+      "observationsSha256": "194eb4ed3fa1ad104c55fbddad3ddc0e8887c4503274513d9a4d40efcd9924b8"
+    },
+    {
+      "family": "resources/required-four",
+      "run": 42699339465,
+      "attempt": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "workflowSha256": "182655f26218464ff0835716cf374607825716b6021d813f594888846a09435a",
+      "selectedJobs": 3,
+      "apiInventorySha256": "ab47f1048016883904c01a3cf023a02599eb6da18f8f06dc7491ac1bb364c6f3",
+      "observationsSha256": "358136d5436e80dc5d3396f3c9ec7d0db4665b5c68d994cda56ed5189eeecfda"
+    },
+    {
+      "family": "resources/maximum-image",
+      "run": 43876770063,
+      "attempt": 2,
+      "source": "60ad5a3a776ac58b7d6ae69a33ed5dac9f34babd",
+      "workflowSha256": "e938736f8bbf0518ca6dc7de52729ccd788201ecf1404d50f8de8c9efeb6b44f",
+      "selectedJobs": 3,
+      "apiInventorySha256": "d59a7bb0859a726ef4289f4f17e8f049900a6499d8805640f42a6ce04b5e7546",
+      "observationsSha256": "c42f8618e5a1b3aa4507823ecd295fdfefa5c1fead814bf13b6176bb552fe97b",
+      "attempts": [
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "jobConclusions": {
+            "failure": 2,
+            "success": 1
+          },
+          "jobs": 3,
+          "status": "completed"
+        },
+        {
+          "attempt": 2,
+          "conclusion": "success",
+          "jobConclusions": {
+            "success": 3
+          },
+          "jobs": 3,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "family": "resources/capacity-completion",
+      "run": 42716181225,
+      "attempt": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "workflowSha256": "59e7c575601a9cfe44d06dfd453842b58421175b799685b23b2bc8aa686fcba4",
+      "selectedJobs": 3,
+      "apiInventorySha256": "f9af90b145ab8133820af7f1935a38a4e5bd8154ac84bf359df882162e2afc12",
+      "observationsSha256": "4846b94bd7e91c4d7c77fe2e816bfc81a4005c812b22b874a8a6ced52864cb77"
+    },
+    {
+      "family": "resources/queue-resources",
+      "run": 43867140745,
+      "attempt": 1,
+      "source": "60ad5a3a776ac58b7d6ae69a33ed5dac9f34babd",
+      "workflowSha256": "d14a65bcbff492e6be602f65909f3f36265a88192d8f8735dd7c47d895e33428",
+      "selectedJobs": 6,
+      "apiInventorySha256": "a80fa81e0120c04057c3e36a95e87b13f4a26330d0d52bb31b5fe3211693a4db",
+      "observationsSha256": "ee80d65cb02d2f2695699bca991ced55169d82638905531cdc798dabe713d16c"
+    }
+  ]
+}

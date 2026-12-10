@@ -21,7 +21,8 @@ MAX_ATTEMPTS=100
 MAX_JOBS=1024
 MAX_RESPONSE=16*1024*1024
 LARGE_CONCURRENCY_GROUP='v53-maximum-transition-large-runner'
-RUN_KEYS=('id','run_attempt','head_sha','head_branch','event','path','workflow_id','status','conclusion','updated_at')
+EXECUTION_KEYS=('id','run_attempt','head_sha','head_branch','event','path','workflow_id','status','conclusion')
+RUN_KEYS=(*EXECUTION_KEYS,'updated_at')
 
 
 def integer(value,low,high,label):
@@ -118,6 +119,7 @@ def run_identity(value,ctx,attempt):
          value['head_sha']==ctx['source'] and value['head_branch']==ctx['ref'].removeprefix('refs/heads/') and
          value['event']==ctx['event'] and value['path']==ctx['workflow'],'workflow cohort exact context')
     integer(value['workflow_id'],1,10**20-1,'workflow cohort workflow ID')
+    stamp(value['updated_at'])
 
 
 def check_jobs(jobs,ctx,expected,now):
@@ -234,11 +236,17 @@ def collect_declared(index,output,get,inspect,schema):
                          'workflow cohort duplicate/mixed attempt job')
                     current_ids.add(identifier)
                 seen_ids.update(current_ids);all_job_ids.update(current_ids)
-                observations[name].append(observed_attempt(run,jobs));h.save(output/'observations.json',observations)
+                observation=observed_attempt(run,jobs)
+                if number==attempt:
+                    # The latest-run and attempt endpoints have separate update times.
+                    # Preserve both in the digest compared around physical replay.
+                    observation['latestRunUpdatedAt']=before['updated_at']
+                observations[name].append(observation);h.save(output/'observations.json',observations)
                 attempts.append(dict(attempt=number,status=run['status'],conclusion=run['conclusion'],jobs=len(jobs),
                     jobConclusions=dict(Counter(j.get('conclusion') or 'unfinished' for j in jobs))))
                 if number==attempt:
-                    need(selected_signature(run)==selected_signature(before),'workflow cohort selected attempt changed');selected_jobs=jobs
+                    need(all(run[k]==before[k] for k in EXECUTION_KEYS),'workflow cohort selected attempt changed')
+                    selected_jobs=jobs
                 else:
                     need(run['status']=='completed','workflow cohort prior attempt not terminal');prior_count+=1
             after=fetch(base,folder+'/after.json');run_identity(after,ctx,attempt)
