@@ -213,13 +213,15 @@ remain explicitly false.
 
 ## Historical failure evidence
 
-On 2026-12-10, the workflow run list contained seven completed failed runs.
-Each had one attempt. For each run, the original execution job failed on the
-recorded commit. The downloaded execution diagnostics ZIP matched GitHub's
-SHA-256 digest, and its `receipt.json` matched the retained local failure
-receipt byte for byte. The [failure inventory](phase3-evidence/maximum-native-failure-provenance-20261210.json)
-records the job URL, artifact ID, ZIP digest and receipt digest for each attempt.
-Full protocol replay and final-source admission remain separate gates.
+At 20:58 UTC on 2026-12-10, GitHub listed nine runs of the maximum-native
+workflow. Each had one attempt. All nine passed preparation and failed both
+execution and verification. The audit checked all 27 jobs against their run,
+attempt and commit, and matched each execution diagnostics ZIP to GitHub's
+SHA-256 digest. For runs `48536120085` and `48611461841`, both the execution
+and verification receipts matched the copies recovered from the guest disk.
+Their verification jobs stopped at the prerequisite for a successful execution.
+The failure count therefore represents nine failed native executions.
+[Job, receipt and archive digests](phase3-evidence/maximum-native-failure-provenance-20261210.json)
 
 The subsequent December 10 execution on `072b6286` stopped at the first
 BARRIER (index 1). The leader's original pending vote contains that entry. Both

@@ -2,7 +2,7 @@
   "schema": "gse-v53-maximum-native-failure-provenance-v1",
   "repository": "patricklfdm/GeneralSearchEngine",
   "workflow": ".github/workflows/v53-maximum-native-resources.yml",
-  "observedAt": "2026-12-10T11:35:08.220628+00:00",
+  "observedAt": "2026-12-10T20:58:40.699296+00:00",
   "receiptPathInArtifact": "receipt.json",
   "status": "VERIFIED",
   "scope": "historical failed execution diagnostics",
@@ -77,6 +77,57 @@
       "artifactSha256": "sha256:1beb1d04848a068ff37757be5b104b21347041a036de71d436390ea9360d3e5c",
       "artifactBytes": 27554,
       "receiptSha256": "9ba91e86767bebc2914277dd91ecbf3b53160038ffbb260d79ac45bd5e21cdb3"
+    },
+    {
+      "run": "48536120085",
+      "attempt": 1,
+      "source": "072b6286d72d6f225e23ed27458d5193c4952edc",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085/job/149116450547",
+      "artifactId": 16408671253,
+      "artifactSha256": "sha256:2cdc0620744bf85cd3ef9c26932b55648f4f18c62e8f142e534a72f12777a64a",
+      "artifactBytes": 13986,
+      "receiptSha256": "d93c5d37c0d230ebef7fed3e52a1b3e1b5bce750c4035e49057917b2b4b5936a",
+      "verification": {
+        "job": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48536120085/job/149172409134",
+        "artifactId": 16407693726,
+        "artifactSha256": "sha256:e42e4a3a28a5520f5e0d4b63d850835422558b1a619223ba11f1247c592ba90a",
+        "receiptSha256": "66e5b16ae10efd7defffa7858b1bf81fe2ed620aad825d01767e32c6f658fbe9",
+        "reason": "maximum native hosted successful execution job required"
+      },
+      "guestReceiptsCompared": [
+        "execute",
+        "verify"
+      ]
+    },
+    {
+      "run": "48611461841",
+      "attempt": 1,
+      "source": "ea9ba4061c020fa40b2439e214298104d2cc66cd",
+      "executionJob": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48611461841/job/149385403923",
+      "artifactId": 16445517169,
+      "artifactSha256": "sha256:c06671072fdc06038dff09fde288210dfe7d6f17a589de8f294c31a83790fcfa",
+      "artifactBytes": 15422,
+      "receiptSha256": "15a2978cf814f809e8beda907e1ce91f8efef2b2fb64f5d1bf23ef81f9857f34",
+      "verification": {
+        "job": "https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48611461841/job/149448990179",
+        "artifactId": 16446113738,
+        "artifactSha256": "sha256:1cbe1a25bea0cfc9e8b05fd6cfbe77b5f779023cff7a49316bfdb97c2c6d6a94",
+        "receiptSha256": "bcf04593cb71891eb658998d5582d834242daa477ddb707aacaf316b5070eb06",
+        "reason": "maximum native hosted successful execution job required"
+      },
+      "guestReceiptsCompared": [
+        "execute",
+        "verify"
+      ]
     }
-  ]
+  ],
+  "workflowId": 420086559,
+  "runListSha256": "431a6aa3f7252149cca4de839b9aeeb98f7aaae1364374cf3ea28870384e09d9",
+  "attemptsChecked": 9,
+  "jobsChecked": 27,
+  "archive": {
+    "name": "nine-maximum-native-attempts.zip",
+    "bytes": 73319,
+    "sha256": "c397921bd8e482837b29df01a00c576edf24efc7a620d00e1da8b91281c23707"
+  }
 }
