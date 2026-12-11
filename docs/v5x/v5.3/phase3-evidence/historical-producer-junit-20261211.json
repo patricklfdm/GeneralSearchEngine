@@ -1,0 +1,78 @@
+{
+  "scope": "historical non-maximum original jobs with a retained Maven failure",
+  "historicalFailedProducers": 30,
+  "earlierRuns": 17,
+  "families": 7,
+  "laterSuccessfulProducers": 16,
+  "laterDownloadedReplays": 16,
+  "visibleExceptions": {
+    "slot deadline": 3,
+    "existing observation path": 3,
+    "quorum deadline or closure": 1,
+    "timeout": 5,
+    "source-pull deadline": 1,
+    "expected and observed counts differ": 1,
+    "exchange deadline": 13,
+    "allocation fenced": 1,
+    "journal closed or failed": 1,
+    "missing file": 1
+  },
+  "finalSourceCohortQualified": false,
+  "phase3Complete": false,
+  "originalCommits": 7,
+  "laterCommits": 6,
+  "observedLater": [
+    {
+      "family": "automatic-histories",
+      "run": 43705461994,
+      "earlierFailures": 8,
+      "laterOriginals": 2
+    },
+    {
+      "family": "carried-data-histories",
+      "run": 43582470403,
+      "earlierFailures": 8,
+      "laterOriginals": 6
+    },
+    {
+      "family": "learner-histories",
+      "run": 43823342145,
+      "earlierFailures": 2,
+      "laterOriginals": 1
+    },
+    {
+      "family": "node-renames",
+      "run": 43803439569,
+      "earlierFailures": 8,
+      "laterOriginals": 4
+    },
+    {
+      "family": "profiles",
+      "run": 42699337007,
+      "earlierFailures": 1,
+      "laterOriginals": 1
+    },
+    {
+      "family": "required-four",
+      "run": 42699339465,
+      "earlierFailures": 2,
+      "laterOriginals": 1
+    },
+    {
+      "family": "round-histories",
+      "run": 43123647228,
+      "earlierFailures": 1,
+      "laterOriginals": 1
+    }
+  ],
+  "archive": {
+    "directory": "v53-producer-dispositions-20261211",
+    "name": "producer-junit-dispositions.zip",
+    "bytes": 358018,
+    "sha256": "a4ac20c47859f09d5f926977a6f3e352a374cfb9a1575a595570adb4467b4210",
+    "diagnosticAndVerifierZips": 62,
+    "reviewSha256": "31997f56a796eaaf404c7204c05cda9931612f9adcdc43ac14bf12812800d9d7",
+    "offlineReader": "check_pairs.py",
+    "alteredMappingsRejected": 5
+  }
+}

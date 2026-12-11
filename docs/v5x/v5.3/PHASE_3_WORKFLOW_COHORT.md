@@ -250,3 +250,14 @@ interleaved and single-campaign histories with 161 rejected mutations and
 27 inapplicable mutations in total. The D-drive archive retains those four
 original ZIPs. The other 34 failures have later same-case evidence in this
 review. Their earlier originals retain their historical outcomes.
+
+Of the 41 original jobs that reported a Maven failure, 30 ran ordinary
+history or required-four tests and 11 ran maximum native. Across the 30
+ordinary jobs, 13 JUnit logs reported a membership exchange deadline and
+three reported an existing observation path. The other logs included slot
+and source-pull deadlines, a count mismatch, fencing and journal failures.
+On later commits, 16 distinct original jobs ran those same JUnit methods
+with zero skips and zero retries. Each downloaded replay recorded the SHA-256
+of the corresponding producer receipt. This comparison covers seven families
+and preserves all earlier failures at their original commit and attempt.
+[Run pairs, observed exceptions and offline archive](phase3-evidence/historical-producer-junit-20261211.json)
