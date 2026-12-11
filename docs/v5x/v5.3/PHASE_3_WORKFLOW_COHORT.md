@@ -200,3 +200,17 @@ members requires the inner receipts. The review read 320 complete job logs
 and archived their digests and selected error lines. GitHub returned HTTP 404
 for the remaining log and recorded runner communication loss in its check
 annotation. [Joining group 047](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/42716178947/job/129498753408)
+
+The 66 failed joining verifiers contained 198 member results. Of these,
+181 failed and 17 reached the expected member status of PARTIAL. The failures
+covered 180 distinct case names across four commits. Missing caller terminal
+events accounted for 157 failures. The archive maps each occurrence to its
+original job, group and error. [Member review and archive digest](phase3-evidence/historical-joining-member-review-20261211.json)
+
+At `a2606899`, all 180 previously affected case names appeared in the
+successful 360-case joining run. A separate offline check used that commit's
+seed, reader and 120 verifier receipts to rebuild the aggregate. All 360
+member records and their archive digests matched the published aggregate.
+The 54,000 negative checks comprised 53,084 rejections and 916 recorded
+as inapplicable. Physical replay of the histories on the final source
+remains open. [Successful joining run](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/43582470815)

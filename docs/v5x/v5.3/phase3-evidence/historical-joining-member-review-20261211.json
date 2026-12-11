@@ -1,0 +1,58 @@
+{
+  "schema": "gse-v53-historical-joining-member-review-v1",
+  "scope": "Historical joining-process verification receipts at four earlier source commits and aggregate-only replay of the later a2606899 member set.",
+  "archivedFailedGroups": 66,
+  "memberOccurrences": 198,
+  "failedMemberOccurrences": 181,
+  "otherPartialMemberOccurrences": 17,
+  "distinctFailedCaseNames": 180,
+  "memberErrorCounts": {
+    "joining failure missing caller terminal": 157,
+    "joining failure receiver lifetime": 7,
+    "joining continuation exact inventory: applied-10: node-5": 5,
+    "joining export inactive current generation": 3,
+    "joining continuation exact inventory: applied-10: node-6": 3,
+    "joining network ambiguous overlapping retry": 2,
+    "joining aborted prefix missing committed prefix": 1,
+    "joining process matrix authority qualification failed": 1,
+    "joining abandoned offer generation boundary": 1,
+    "joining failure unqualified response delivery": 1
+  },
+  "groupsByRun": {
+    "43491014287": 1,
+    "43350565983": 1,
+    "43123587436": 4,
+    "42716178947": 60
+  },
+  "successor": {
+    "context": {
+      "attempt": "1",
+      "event": "push",
+      "kind": "github",
+      "ref": "refs/heads/experiment/v53-joining-process",
+      "repository": "patricklfdm/GeneralSearchEngine",
+      "run": "43582470815",
+      "source": "a260689977679acb8582001bb00a135784ce9531",
+      "workflow": ".github/workflows/v53-joining-process.yml"
+    },
+    "jobs": 242,
+    "verifiedGroups": 120,
+    "cases": 360,
+    "negativeCases": 54000,
+    "rejected": 53084,
+    "notApplicable": 916,
+    "publishedAggregateReceiptSha256": "5b821a617fa95543e9c70bd2c48e5c24f0ba321859fa9536797f73f955ba82e1",
+    "offlineStatus": "PARTIAL"
+  },
+  "originalFailuresChanged": false,
+  "originalHistoriesPhysicallyReplayedByThisReview": false,
+  "phase3Complete": false,
+  "archive": {
+    "directory": "v53-phase3-attempt-inventory-20261211",
+    "name": "joining-verifier-receipts.zip",
+    "sha256": "12df1bfd42fae5fb7909e1301e0e3e5f863c9c7ebea6bbc5306abfbba96fe17d",
+    "files": 198,
+    "bytes": 2693958,
+    "comparisonsSha256": "8d6a28e27d79d9554f897458fd52bc69b425f7069b2b6dbab82dcf80d7a3d5de"
+  }
+}
