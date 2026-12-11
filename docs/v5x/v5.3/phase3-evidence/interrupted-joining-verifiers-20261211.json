@@ -1,0 +1,61 @@
+{
+  "schema": "gse-v53-interrupted-joining-verifier-review-v1",
+  "context": {
+    "kind": "github",
+    "event": "push",
+    "repository": "patricklfdm/GeneralSearchEngine",
+    "ref": "refs/heads/experiment/v53-joining-process",
+    "workflow": ".github/workflows/v53-joining-process.yml",
+    "run": "43123587436",
+    "attempt": "1",
+    "source": "defd80d258845a4965fb1a51d9073f5cd8c8a409"
+  },
+  "seed": {
+    "id": 13901584003,
+    "size": 35764726,
+    "digest": "sha256:f5c2c0e7cef7bffa05cd3c8b8f1729363f18d40bc47a79c8cf199fe20cc9536f",
+    "name": "v53-joining-process-seed-43123587436-1-defd80d258845a4965fb1a51d9073f5cd8c8a409"
+  },
+  "seedArchiveSha256": "0f0139935bd400116c5d7ea8b8f2c713633c4827b4a1207294b5e341206ae923",
+  "workflowSha256": "905c8619e033aac2f7c6d663f965287be5bfd904d6dff63e383db14007fffbcc",
+  "jobTimeoutMinutes": 360,
+  "matrixFailFast": false,
+  "cancelInProgress": false,
+  "interruptedVerifierJobs": 36,
+  "pairedSuccessfulOriginalJobs": 36,
+  "timeoutAnnotations": 35,
+  "unspecifiedCancellation": {
+    "group": "group-009",
+    "job": 130978045904,
+    "verifiedArtifactPresent": false
+  },
+  "timeoutJobSecondsRange": [
+    21616,
+    21662
+  ],
+  "listedInterruptedVerifierReceipts": 35,
+  "caseNames": 108,
+  "recordedMemberTerminals": 70,
+  "noRecordedMemberTerminal": 38,
+  "completedMemberNegativeCounts": {
+    "negativeCases": 10500,
+    "rejected": 10295,
+    "notApplicable": 205
+  },
+  "comparisonRun": "43582470815",
+  "comparisonSource": "a260689977679acb8582001bb00a135784ce9531",
+  "laterPublishedAggregateSha256": "5b821a617fa95543e9c70bd2c48e5c24f0ba321859fa9536797f73f955ba82e1",
+  "comparisonCases": 108,
+  "originalsReexecuted": false,
+  "oldGroupResultsQualified": false,
+  "phase3Complete": false,
+  "archive": {
+    "directory": "v53-phase3-attempt-inventory-20261211",
+    "name": "interrupted-joining-receipts.zip",
+    "sha256": "bbafc9e4bae1bc7fb8a378e18580b8cc12df3b312ffb9ede2e7a3d915e385e66",
+    "files": 84,
+    "bytes": 35328432,
+    "memberBoundariesSha256": "baf63b2d2efa02014d0c5c09e1605df20756419151786967839e66b8ee8e574a"
+  },
+  "reviewChecksPassed": 8
+}

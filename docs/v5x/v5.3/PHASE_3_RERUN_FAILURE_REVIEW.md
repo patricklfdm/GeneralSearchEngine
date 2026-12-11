@@ -30,6 +30,16 @@ groups retain actual validator errors: 044, 094 and 105 reject a current-generat
 interval; 073 rejects an abandoned offer boundary. Partial successes inside a
 failed/cancelled group do not make that group green.
 
+The original seed and verifier from this commit confirm how far the 36
+interrupted replay jobs got. Each of the 35 timed-out groups retained validated
+receipts for its first two histories. Those 70 histories recorded 10,295
+rejections and 205 inapplicable cases. The third history in each group and
+all three histories in group 009 have no retained verifier result. All 36
+paired producer jobs succeeded. A later run at `a2606899` completed all 108
+case names on its own source. The D-drive archive contains the original seed,
+annotations and available verifier receipts for the interrupted attempt.
+[Member counts and archive digest](phase3-evidence/interrupted-joining-verifiers-20261211.json)
+
 ## Current repair batch
 
 * Joint-floor accepts the producer's existing connection format by independently
