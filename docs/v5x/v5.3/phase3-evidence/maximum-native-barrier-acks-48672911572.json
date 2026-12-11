@@ -1,0 +1,103 @@
+{
+  "schema": "gse-v53-original-barrier-ack-review-v1",
+  "baselineRun": "48611461841",
+  "originalPrefix": {
+    "entry": "000a46c11acb895af1730e92a2c450d59ba78bf6a1783306e9a2b01ba88f46e1",
+    "index": 1,
+    "kind": "BARRIER",
+    "stages": {
+      "ACCEPT": {
+        "node-3": {
+          "request": "0deafe30d5efbf70457eec74c2ac65c57c994b2d4329518b2380764ad609cfdb",
+          "response": "2490fed3979f425cd3a3215425dd28d7edf8aab0352f43b8adb49a85c71ba71e",
+          "rowOrdinals": [
+            1390,
+            1391,
+            1502,
+            1503
+          ]
+        },
+        "node-2": {
+          "request": "8bc3a345b83a5c9f93f95007a445dd6b01b5a7420661b5cad0e8e8e90ab7ad40",
+          "response": "86098bffc3216acd033abb7e99f0668c6226f1c4782a1e07c7d63caa58c10d4d",
+          "rowOrdinals": [
+            1383,
+            1387,
+            1508,
+            1509
+          ]
+        }
+      },
+      "PROOF": {
+        "node-2": {
+          "request": "d0c94e6b66788d687f34078a36b97745aa3d19870888b40bc83c8ae0760b3cc1",
+          "response": "50dd5421b2a9348e06275582f306a7d20fdfd35b2124038c219ed85346c1e6f2",
+          "rowOrdinals": [
+            1547,
+            1549,
+            1643,
+            1644
+          ]
+        },
+        "node-3": {
+          "request": "9a219139129981febe40acaeb53cd7ad7942f4fecbd7d6c086eeae0b8a7f74c5",
+          "response": "d8cfa002660bd2105f3c0e59ef7e6bfe652ea85af7263ed363a82140cb50183d",
+          "rowOrdinals": [
+            1548,
+            1550,
+            1645,
+            1646
+          ]
+        }
+      },
+      "APPLY": {
+        "node-3": {
+          "request": "eb600ff62b6c0d4e2912050e199a3844c57a118ebdba920a808ff858d91ac93a",
+          "response": "a1fe1268b486f44a6cc22acd93d9543ac7898b529629c4049c164de6ab9a82f5",
+          "rowOrdinals": [
+            1740,
+            1742,
+            1934,
+            1935
+          ]
+        },
+        "node-2": {
+          "request": "73f36ab5f13524de93ab643cab16a0e77f197cdaddde987d08cadab6000007f1",
+          "response": "7f6a3b91ecf0cb130051ac613ad61a894bbd6312e9305ac969845666f7b79ffa",
+          "rowOrdinals": [
+            1940,
+            1946,
+            2009,
+            2010
+          ]
+        }
+      }
+    },
+    "run": 48672911572,
+    "attempt": 1,
+    "source": "218bda39759c86f78a04938e28d88c1bf3d3eb9c",
+    "timeUtc": "2026-12-11T01:08:27.607046+00:00",
+    "prefixSha256": "04dd1ddfdc320df0e835df28c7411e427932a35ecd57f931597ead0a13a48fd8",
+    "prefixBytes": 702840,
+    "prefixRows": 2093,
+    "directory": "run-e197ecd4-bf36-432d-85fd-74e7593a3f9a",
+    "scope": "original initial BARRIER through peer APPLY acknowledgments",
+    "phase3Complete": false
+  },
+  "receiverTiming": {
+    "node-3": {
+      "attemptsObserved": 3,
+      "firstRequestToFirstResponseWriteSeconds": 700
+    },
+    "node-2": {
+      "attemptsObserved": 3,
+      "firstRequestToFirstResponseWriteSeconds": 701
+    }
+  },
+  "archive": {
+    "name": "barrier-acknowledgments.zip",
+    "bytes": 125458,
+    "sha256": "1651318cdee099bd9dedaeebb77dbe24dd94311b1a2309f4e9c45036355a625c"
+  },
+  "maximumNativeQualified": false
+}

@@ -111,3 +111,10 @@ digests matched the native seed from [run 48672911572, attempt 1](https://github
 The [preparation record](phase3-evidence/maximum-queue-preparation-218bda39.json)
 identifies both seed archives for this comparison. Maximum queue execution and
 physical replay remain open.
+
+The smaller segmented history then used that frozen queue seed on WSL. At
+62,141,613 queued bytes the eighth send was refused. The identical request
+recovered, FINAL and BARRIER published, and close returned the queue to zero.
+The original ran once in 858 seconds. After restoring the archive from D, a
+fresh process reproduced the complete verifier receipt, including all 17
+rejections. [Small-profile execution and backup digests](phase3-evidence/segmented-queue-218bda39-local.json)

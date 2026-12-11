@@ -553,3 +553,13 @@ archive checked the socket events, durable records and terminal observations.
 The earlier third-attempt timings above used software SHA-256. The full
 maximum-image round still needs its native measurement and replay.
 [Original process receipt and archive checksum](phase3-evidence/original-close-tcp-48611461841.json)
+
+At frozen source `218bda39`, the leader received both original voters'
+`ACCEPT_ACK` responses for the first `BARRIER` at index 1. The same voters
+subsequently returned `PROOF_ACK` and `APPLY_ACK`. Each voter had read three
+attempts by its first response write, 701 seconds after the first request read
+on node 2 and 700 seconds on node 3. The [retained event prefix](phase3-evidence/maximum-native-barrier-acks-48672911572.json)
+binds each acknowledgment to the requesting leader socket, the opposite peer
+socket and the response digest. This resolves the missing-reply observation
+from run 48611461841 for this BARRIER. Maximum qualification requires the
+complete original and its independent replay. [Run 48672911572](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48672911572)
