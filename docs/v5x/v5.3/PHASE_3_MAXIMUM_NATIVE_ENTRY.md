@@ -702,3 +702,20 @@ mutations across nine families. The producer and verifier archives were read
 back from the D drive. Two additional suites covering retained ancestry and
 promised sources passed 21 tests against the same compiled classes.
 [Run, quorum selections and archive hashes](phase3-evidence/maximum-reserve-publication-replay.json)
+
+### Maximum-size rerun passed the previous RESERVE failure point
+
+On frozen source `7bcd1141`, leader node-1 received the RESERVE PUBLISH_ACK
+from node-2 at event 4289 and from node-3 at event 4426. The slot completed
+at event 4563. For each voter the original trace links the leader's send,
+the peer's request and response, and the leader's read on the same TCP
+exchange. The guest reported RESERVE complete at 2,799 s and PREPARE
+complete at 6,198 s on its elapsed clock.
+[GitHub execution 48751825853, attempt 1](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853/job/149869786135)
+
+The first 4 MiB of the live trace were copied to the D drive and verified
+by reading the archive back. The trace check rejected five altered records
+and the unchanged original of the failed run `48704558444/1`. At the
+11:32 UTC observation on December 11, the full replacement history and its
+independent replay were still pending.
+[Frame hashes, event ordinals and archive digest](phase3-evidence/maximum-native-reserve-48751825853.json)

@@ -1,0 +1,65 @@
+{
+  "run": 48751825853,
+  "attempt": 1,
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "observedAtUtc": "2026-12-11T11:32:22.045274+00:00",
+  "prefixSha256": "1615f03a78cfc2c50eb6db3bd4f2465506d18bec6f0798cb9e2bb77787978717",
+  "prefixBytes": 4194304,
+  "completePrefixRows": 13226,
+  "observed": {
+    "index": 2,
+    "entry": "6e6244fadf179ad88e00b6f27d6ac54dfa82c5829874be14ac20abc6b5db34bc",
+    "certificate": "3cecca48c9b5237dd0594a93b2938d468ba6267299fa1b17fb32c5bc6754fb55",
+    "terminalAck": "4b50c04e1f388eb0da48af95dae3ae9e64348b920729557ff2423bc0dc28565b",
+    "beginRow": 2727,
+    "endRow": 4563,
+    "peers": {
+      "node-2": {
+        "rows": [
+          4153,
+          4155,
+          4288,
+          4289
+        ],
+        "request": "e988bdcb5f672937fe76d44f3555748ad0b1bc2a939a46ea892e4cfd32fd6f17",
+        "response": "8a37a342f595f5c970a29aee816f9a40634b13ccef8e4708421b44ac51d8bf6e"
+      },
+      "node-3": {
+        "rows": [
+          4290,
+          4292,
+          4425,
+          4426
+        ],
+        "request": "a4a8ba02d8916127f6f1afaae6596e91bb7c8302a191543f6aaf30e952b71b0a",
+        "response": "dbd0bf4dd73bc7e5475c57ed449e51c787cab1a2d901af50d08c228cbdec6ef0"
+      }
+    }
+  },
+  "unchangedFailedRun": 48704558444,
+  "failedRunEventsSha256": "9ecc250fa7823396298d10ed9767c4b8b8f6b1cb34cf85e6ecb07c66bd9d7737",
+  "smallLocalReferenceEntry": "2f6c2d10b20f4cd02ea634667393e5c24ee19dc4b6dfde4439079d1acf2c9cd1",
+  "tamperedTraceRejections": 5,
+  "wholeHistoryQualified": false,
+  "scope": "Live maximum required-four prefix through RESERVE publication",
+  "rowOrdinals": "zero-based original events.json rows",
+  "backup": {
+    "file": "reserve-slot-publication.zip",
+    "sha256": "f3108c6bd64a463ab2d4d8e70ef7afdcc71fb75f14c4c77c65d2f0fd18f32f02",
+    "bytes": 715479,
+    "membersVerified": 11
+  },
+  "seed": {
+    "id": 16504165636,
+    "zipSha256": "1cb0f13789e1c9b21e25f234da82f86269f47b3f2ede32f8574b1d5b137e340e",
+    "gitBlobsChecked": 5715,
+    "matchingLocalBuild": true
+  },
+  "guestElapsedSeconds": {
+    "seed-ready": 4,
+    "initial-barrier-start": 572,
+    "initial-barrier-complete": 1657,
+    "reserve-complete": 2799,
+    "prepared": 6198
+  }
+}
