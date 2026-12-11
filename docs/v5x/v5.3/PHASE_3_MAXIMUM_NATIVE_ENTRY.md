@@ -854,3 +854,16 @@ peak resident set of 567,956 KiB. This measurement covers the publication
 maps only. The formal native gate measures a separate child across the
 whole physical replay and its 150 evidence mutations.
 [Scoped measurements and original artifact identity](phase3-evidence/maximum-publication-memory-48751825853.json)
+
+### Seven simultaneous image copies in the retained original
+
+Offline replay with the archived reader checked all 633 inputs to the
+retirement projection against the producer's file inventory. Of the 330
+retirement callbacks, 70 bound seven distinct physical paths to seven distinct
+application lease owners at the same callback. The first was node 1 at event
+28,452 (`SOURCE_RETIREMENT_CREATED`), with 469,761,824 application bytes.
+Replacing one owner with a duplicate failed. Substituting the pre-bootstrap
+source digest matched zero callbacks and failed the seven-copy check.
+These observations cover the retirement projection. The formal gate also requires
+the original physical and resource replay, its negatives and reader measurement.
+[Projection, original collection identity and reproducible archive](phase3-evidence/maximum-native-retirement-48751825853.json)
