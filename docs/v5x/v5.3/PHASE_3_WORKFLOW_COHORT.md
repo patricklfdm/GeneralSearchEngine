@@ -184,3 +184,19 @@ job and step records for the failures, and the runner-loss annotation. It
 preserves the first attempts of the two runs that succeeded on attempt two.
 The disposition of each failure still requires its original diagnostics and
 the applicable correction or acceptance evidence.
+
+Review of all 321 failed jobs found 52 original-execution failures, 232
+verification failures, 35 aggregate failures and two preparation failures.
+Thirty-four aggregates and thirteen verifiers explicitly rejected an
+unsuccessful upstream stage. Seven other verifiers could not download the
+named archive from their failed producer. In another 32 cases the raw
+download succeeded, but the verifier rejected the original member binding.
+These counts identify where the checks stopped. [Job counts and archived diagnostics](phase3-evidence/historical-job-boundaries-20261211.json)
+
+Independent verification raised an exception in 176 jobs after their matching
+original-execution job succeeded. The largest group comprised 66 joining
+verifiers whose outer error reported failed group members. Diagnosing those
+members requires the inner receipts. The review read 320 complete job logs
+and archived their digests and selected error lines. GitHub returned HTTP 404
+for the remaining log and recorded runner communication loss in its check
+annotation. [Joining group 047](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/42716178947/job/129498753408)
