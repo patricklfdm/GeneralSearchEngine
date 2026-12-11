@@ -39,6 +39,19 @@ original source bytes, exact request/reply attempts, classified refusal, retry,
 joint/FINAL boundaries and zero terminal ownership. All declared negative
 mutations require a passing original and their exact rejection reasons.
 
+At both pressure checkpoints the reader requires one cached reply per original
+sequence-5 request. Each of the seven held sends must have a live request-read
+buffer with the same connection ID. The journal must retain those buffers
+through the eighth probe. On the archived `be533699` original, the earlier
+reader accepted a duplicate cache for one request, an unpaired send, and a
+send released and reacquired between the two checkpoints. The corrected
+reader rejects each change. It reproduced both original verification results,
+including all 17 expected rejections on each run. In the archived multi-chunk
+rehearsal the eighth send succeeded while the original seven stayed held.
+Replay reproduced its original receipt at 685,231 queued bytes.
+[First original](phase3-evidence/segmented-queue-218bda39-local.json) ·
+[Second original](phase3-evidence/queue-source-be533699.json)
+
 The old continuous reader retains its 512 MiB evidence bound and empty-bootstrap
 default. This large-image adapter explicitly permits an 8 GiB **observation
 archive**, including repeated physical snapshots. The new fixture permits a

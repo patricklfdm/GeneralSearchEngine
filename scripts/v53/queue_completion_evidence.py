@@ -92,6 +92,32 @@ def image_commit_sequence(image,chunk):
     return 5+(len(image)+chunk-1)//chunk
 
 
+def held_buffers(live,request_sizes,reply_size):
+    """Identify the cached reply for each original request and the held TCP buffers."""
+    held=set()
+    for digest in request_sizes:
+        prefix='source-response-'+digest+'-'
+        caches=[key for key in live if key[0]=='CONTROL' and key[1].startswith(prefix)]
+        need(len(caches)==1 and live[caches[0]]['bytes']==reply_size,'queue completion four original cached requests')
+        held.add(caches[0])
+    prefix='transport-response-send-'
+    sends=[key for key in live if key[0]=='CONTROL' and key[1].startswith(prefix)]
+    need(len(request_sizes)==4 and len(sends)==7 and all(live[key]['bytes']==reply_size for key in sends),
+         'queue completion four caches seven sends')
+    for key in sends:
+        read_key=('CONTROL','transport-request-read-'+key[1].removeprefix(prefix))
+        need(read_key in live and live[read_key]['bytes'] in request_sizes.values(),'queue completion held transport connection')
+        held.update((key,read_key))
+    return held
+
+
+def check_held_interval(before,after,changes,request_sizes,reply_size):
+    held=held_buffers(before,request_sizes,reply_size)
+    need(held==held_buffers(after,request_sizes,reply_size) and
+         all(t.key(charge) not in held for row in changes for charge in row['removed']),
+         'queue completion held buffers released before probe')
+
+
 def replay_session(session,requests,answers,frames,basis,image,chunk):
     """Derive every tail offset and terminal sequence from the original bytes.
 
@@ -216,11 +242,12 @@ def replay(value,*,rehearsal=False,multi_chunk_rehearsal=False,wire_layout=histo
     need(len(baseline)==2,'queue completion original live exports')
     sizes={frames[answers[session[5]]][2] for session in sessions.values()}
     need(len(sizes)==1,'queue completion equal original chunk extents');size=sizes.pop()
-    for name in ('SEVEN_SENDS_HELD','EIGHTH_SEND_DELIVERED' if rehearsal else 'EIGHTH_SEND_REFUSED'):
+    request_sizes={s[5]:requests[s[5]][2] for s in sessions.values()}
+    pressure_points=pressure_storage.names(rehearsal)
+    first,second=(markers[name]['sequence'] for name in pressure_points)
+    check_held_interval(states[first],states[second],trace['changes'][first+1:second+1],request_sizes,size)
+    for name in pressure_points:
         point=markers[name];live=states[point['sequence']]
-        caches=[v for v in live.values() if any(v['owner'].startswith('source-response-'+s[5]+'-') for s in sessions.values())]
-        sends=[v for v in live.values() if v['owner'].startswith('transport-response-send-')]
-        need(len(caches)==4 and len(sends)==7 and all(v['unit']=='CONTROL' and v['bytes']==size for v in caches+sends),'queue completion four caches seven sends')
         exports={k:v for k,v in live.items() if k[1].startswith('source-export-')}
         need(len(exports)==6 and all(exports.get(k)==v for k,v in baseline.items()) and
              all(v['owner'].startswith('source-export-'+queue.sha(value['basis'])+'-') and v['bytes']==value['exportBytes'] for v in exports.values()),

@@ -68,6 +68,35 @@ class QueueCompletionEvidenceTest(unittest.TestCase):
         for changed in (rows[:-2]+rows[-1:],rows+[rows[-2]]):
             with self.assertRaisesRegex(ValueError,'^queue completion original joint grant$'):q.joint_grant(changed,2)
 
+    def test_buffer_counts_require_four_distinct_original_requests_and_seven_paired_connections(self):
+        requests={f'{i:064x}':745 for i in range(4)}
+        live={('CONTROL',f'source-response-{digest}-cache-{i}'):dict(bytes=5000)
+              for i,digest in enumerate(requests)}
+        for i in range(7):
+            live['CONTROL',f'transport-request-read-{i}']=dict(bytes=745)
+            live['CONTROL',f'transport-response-send-{i}']=dict(bytes=5000)
+        self.assertEqual(set(live),q.held_buffers(live,requests,5000))
+        probe=dict(unit='CONTROL',owner='transport-request-read-7',bytes=745)
+        q.check_held_interval(live,live,[dict(added=[probe],removed=[]),dict(added=[],removed=[probe])],requests,5000)
+        send=dict(unit='CONTROL',owner='transport-response-send-0',bytes=5000)
+        with self.assertRaisesRegex(ValueError,'^queue completion held buffers released before probe$'):
+            q.check_held_interval(live,live,[dict(removed=[send],added=[]),dict(removed=[],added=[send])],requests,5000)
+        first,second,*_=requests
+        cases=[
+            (('CONTROL',f'source-response-{second}-cache-1'),('CONTROL',f'source-response-{first}-cache-1'),
+             'four original cached requests'),
+            (('CONTROL','transport-response-send-3'),('CONTROL','transport-response-send-7'),
+             'held transport connection'),
+        ]
+        for old,new,reason in cases:
+            changed=live.copy()
+            changed[new]=changed.pop(old)
+            with self.subTest(old=old),self.assertRaisesRegex(ValueError,'^queue completion '+reason+'$'):
+                q.held_buffers(changed,requests,5000)
+        live['CONTROL','transport-request-read-0']=dict(bytes=746)
+        with self.assertRaisesRegex(ValueError,'^queue completion held transport connection$'):
+            q.held_buffers(live,requests,5000)
+
     def test_broken_original_cannot_be_counted_as_negative_success(self):
         with patch.object(q,'replay',side_effect=ValueError('original failed')) as replay,patch.object(q.copy,'deepcopy') as mutate:
             with self.assertRaisesRegex(ValueError,'^original failed$'):q.qualify({})
