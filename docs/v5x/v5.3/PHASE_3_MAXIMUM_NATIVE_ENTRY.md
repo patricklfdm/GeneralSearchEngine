@@ -760,3 +760,15 @@ archive rejected six altered ACKs and two altered maintenance windows. These
 measurements cover the two receivers on WSL. Group acceptance still requires
 the native original through the stable barrier and cold reopen, followed by
 independent replay. [Original votes, seed identity, timings and archive](phase3-evidence/final-votes-and-cloud-seed-replay-7bcd1141.json)
+
+A WSL control used the same seed from `48751825853/1` with a 1,762-byte
+application image and a verified, nonempty backup. At FINAL cut 10 the leader
+received ACCEPT, PROOF, APPLY and PUBLISH acknowledgements from nodes 2, 3
+and 6. Nodes 2 and 3 each replied to the first ACCEPT. Node 6 required a
+second send. At BARRIER cut 11 both selected peers (2 and 6) acknowledged
+all four steps, and the stable configuration survived cold reopen. The
+original ran once in 19 min 44 s. Independent replay took 38 min 19 s and
+rejected all 149 prescribed evidence mutations. The D-drive archive passed
+readback of all 17,053 entries. Maximum-image qualification still requires
+the native run and its own independent replay.
+[Slot receipts, seed pins and archive digest](phase3-evidence/small-backup-control-7bcd1141.json)

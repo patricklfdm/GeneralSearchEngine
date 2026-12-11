@@ -1,0 +1,284 @@
+{
+  "execution": "local-isolated-loopback",
+  "scope": "required-four-backup-observed-ownership",
+  "profile": "5-REPLACE-required-four-backup-segmented",
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "cloudSeed": {
+    "archiveSha256": "051893b28bceeb1508bfabcfb71988b76f46a96071095f0f7d37d95b0635b213",
+    "artifactId": 16504165636,
+    "manifestSha256": "1efd54ce57d59fd263cb8ed144d7ddbb17af2769d446ba3dc5692ff0d6fde0bc",
+    "zipBytes": 36023130,
+    "zipSha256": "1cb0f13789e1c9b21e25f234da82f86269f47b3f2ede32f8574b1d5b137e340e"
+  },
+  "seedContext": {
+    "kind": "github",
+    "repository": "patricklfdm/GeneralSearchEngine",
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "ref": "refs/heads/experiment/v53-maximum-native-7bcd1141",
+    "event": "workflow_dispatch",
+    "run": "48751825853",
+    "attempt": "1",
+    "workflow": ".github/workflows/v53-maximum-native-resources.yml"
+  },
+  "sourcePins": {
+    "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99",
+    "readerSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a"
+  },
+  "localRun": "run-d723c430-21c9-4e04-b996-d19a5ebee261",
+  "junit": {
+    "className": "io.github.patricklfdm.generalsearch.replication.V53BackupJoiningQualification",
+    "errors": 0,
+    "failures": 0,
+    "method": "verifiedBackupCompletesReplacementFinalAndStableBarrier",
+    "retries": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "timings": {
+    "capture": {
+      "elapsedSeconds": 1183.691,
+      "exit": 0
+    },
+    "replay": {
+      "elapsedSeconds": 2298.859,
+      "exit": 0
+    }
+  },
+  "applicationImageBytes": 1762,
+  "slots": [
+    {
+      "kind": "FINAL",
+      "index": 10,
+      "entrySha256": "eba85befd1455fb201c50cab8db9626b452d047be4aa21185dbf5f9512422309",
+      "certificateSha256": "83fa102609ab8d7daa4dc7c424714c23ae0330edb68ac18f0de8e88ae3140daf",
+      "beginEvent": 31952,
+      "completeEvent": 35457,
+      "selection": {
+        "cut": 9,
+        "selection": "e0a057491cbf68c14ee4946d26358c6cedf6e25f0df7d5f86b9569ce620c2fda",
+        "voters": [
+          "node-1",
+          "node-2",
+          "node-3",
+          "node-6"
+        ]
+      },
+      "leaderReceived": {
+        "ACCEPT": {
+          "node-3": [
+            {
+              "send": 32445,
+              "receive": 33706,
+              "ack": "3384bbd33f379cd4992b46d5f1e5318b6d9e31af85e9b9972308cc4cbb25ae98"
+            }
+          ],
+          "node-2": [
+            {
+              "send": 32443,
+              "receive": 33713,
+              "ack": "5dc9c46e728f147abf2ab82183dc9876b3ddaef9798458a2aa68ec4530b6c9b5"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 33791,
+              "receive": 34026,
+              "ack": "9f3e45351ebbccd8eb625a71b28b1e2b4939fcca0ec01d2e7182de0ab523d78f"
+            }
+          ]
+        },
+        "PROOF": {
+          "node-2": [
+            {
+              "send": 34076,
+              "receive": 34223,
+              "ack": "55cafe301580850e966731ffc1898f00dc33b28ebccda779de5b577f712f5860"
+            }
+          ],
+          "node-3": [
+            {
+              "send": 34074,
+              "receive": 34243,
+              "ack": "cd183a2b28cdfd18b3267b64aeca49fcef062a5a4daffdf31f20e4ad6dc24f32"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 34077,
+              "receive": 34259,
+              "ack": "b17a18c01aea9cc64a9c66dad0bb13bd36f807b9ee39b5caf1817af3d49e82f4"
+            }
+          ]
+        },
+        "APPLY": {
+          "node-3": [
+            {
+              "send": 34365,
+              "receive": 34715,
+              "ack": "81452ab5c4823b6917c29c4f1b2070e450686c9250cc86f4edcf0b985f50b089"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 34368,
+              "receive": 34762,
+              "ack": "2d970a121e45a8fcb38dc494b04982ba0e4353cecffd8fecd8214d17cf8edc63"
+            }
+          ],
+          "node-2": [
+            {
+              "send": 34367,
+              "receive": 34834,
+              "ack": "d66c85d436f728ac440ac5cd2634e7a8c27f0a3c364843c39d7ad7b63962612d"
+            }
+          ]
+        },
+        "PUBLISH": {
+          "node-2": [
+            {
+              "send": 35001,
+              "receive": 35113,
+              "ack": "409f107b89cf99312a80fb769a57ef21ef82107796642458370263ce8c70c59b"
+            }
+          ],
+          "node-3": [
+            {
+              "send": 35114,
+              "receive": 35236,
+              "ack": "15a27756b71814239e17ceafb5cff83e1a43b5e2690bc2dbc9bc1ccb683183d0"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 35237,
+              "receive": 35343,
+              "ack": "d92c4062f40a98cc272c2605ced66e9b12a02139ab008196f2ad0fde7881cb42"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "BARRIER",
+      "index": 11,
+      "entrySha256": "22ab8c2a97848297835f5a7f0b2017c884fba8e4019ba03e6b5ab1d59b2686cf",
+      "certificateSha256": "56b3a87ff05b6e921ba69af93eaea047326d1db33be94e033788283d384e3677",
+      "beginEvent": 37044,
+      "completeEvent": 39050,
+      "selection": {
+        "cut": 10,
+        "selection": "347361b4cb47d0e5df13f5afb0ad6e4f646cd60bdf896a3df10c1db2d4b96708",
+        "voters": [
+          "node-1",
+          "node-2",
+          "node-6"
+        ]
+      },
+      "leaderReceived": {
+        "ACCEPT": {
+          "node-2": [
+            {
+              "send": 37383,
+              "receive": 37862,
+              "ack": "42e331d64f0d53cb989863e85c87024d9384a9339e35b6159535f441bb5633fb"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 37382,
+              "receive": 38137,
+              "ack": "ab225d4b7c456b9db25935a69032c8eed67a0f3757e464e33cc0b7e385b2201f"
+            }
+          ]
+        },
+        "PROOF": {
+          "node-2": [
+            {
+              "send": 38173,
+              "receive": 38246,
+              "ack": "df9abe84eb4efc4e8698fe8aa1718e0623271475e55f9d67d022ea0920115ed3"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 38171,
+              "receive": 38270,
+              "ack": "f816200e87101f309d10a4155257ac696ed95bdfff1fa00d89c1242b3197dbdd"
+            }
+          ]
+        },
+        "APPLY": {
+          "node-2": [
+            {
+              "send": 38365,
+              "receive": 38549,
+              "ack": "d5fdad771e5a0393662581e43012110cb9c4ee8ee65547355fafb2438934b99a"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 38364,
+              "receive": 38631,
+              "ack": "b570eddd1a67696943260f874358d4722aa9c406e867c5411da15b15b04605b9"
+            }
+          ]
+        },
+        "PUBLISH": {
+          "node-2": [
+            {
+              "send": 38717,
+              "receive": 38829,
+              "ack": "a4621bbc3346e57dec3b5eb22f66fb193b43da5c3f4a13f0d1ed33bcdd3c33b4"
+            }
+          ],
+          "node-6": [
+            {
+              "send": 38830,
+              "receive": 38936,
+              "ack": "00d92f5b0d4ee4311696fbd02c4685786839c1dc24202cf5f1834540a53988cd"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "coldReopened": true,
+  "negativeCounts": {
+    "accounting": 15,
+    "activation-control": 20,
+    "bootstrap-source": 1,
+    "export-allocations": 18,
+    "files": 13,
+    "handoff": 19,
+    "joining-close": 12,
+    "network-close": 12,
+    "slot-control": 22,
+    "voting-control": 16,
+    "wire-layout": 1
+  },
+  "omittedFinalPeerAckRejections": [
+    "ACCEPT",
+    "PROOF",
+    "APPLY",
+    "PUBLISH"
+  ],
+  "rawInventory": {
+    "bytes": 126708731,
+    "files": 7032,
+    "sha256": "8e3814c73fe020d3440fd3f3594ef9bd72f4a6368e9566351384d12d1b5e133d"
+  },
+  "producerReceiptSha256": "7a5fe350d03b8e5aa45cc1b6f9b7bc01b910cb910822cefdfca7129a361f869e",
+  "verificationReceiptSha256": "78938014a3546bf726821445f91ac3fa40ab901172628858e0f8f7de79c7144d",
+  "archiveDirectory": "v53-backup-control-7bcd1141-20261211",
+  "archive": {
+    "name": "control.tar.gz",
+    "bytes": 52763697,
+    "sha256": "3adeb969595a8747a23873b72e81cfcdc84be583b463d637a96c28c9692e9d93",
+    "verifiedEntries": 17053
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false
+}
