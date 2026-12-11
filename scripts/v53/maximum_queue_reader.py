@@ -99,5 +99,9 @@ def observe(output,producer,pins):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('output');p.add_argument('--producer',required=True);p.add_argument('--pins',required=True)
-    a=p.parse_args();run(a.output,a.producer,m.read(a.pins))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--producer', type=Path, required=True)
+    parser.add_argument('--pins', type=Path, required=True)
+    args = parser.parse_args()
+    run(args.output, args.producer, m.read(args.pins))

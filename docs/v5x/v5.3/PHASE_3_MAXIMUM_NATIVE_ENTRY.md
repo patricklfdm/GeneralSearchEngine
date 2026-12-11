@@ -820,3 +820,18 @@ raw ZIP, GitHub metadata (`artifact-api.json`), the restore driver
 (`restore_raw.py`) and its output (`offline-intake.json`). The hosted verifier
 separately checks physical ownership, the 150 evidence mutations and reader
 memory. [Offline transport and image receipt](phase3-evidence/maximum-native-raw-48751825853.json)
+
+The [downloaded-original replay job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853/job/150234507970)
+failed before the first physical assertion. The child received the pins filename
+as a string and its strict file reader called `is_file()` on that string.
+The child exited after 1.07 seconds. The verified artifact contains the traceback
+in `measurement/reader.log`. Both the native and queue reader CLIs now parse
+their filesystem arguments as paths. Their subprocess regressions exercise the
+actual module commands, including duplicate-key rejection and failure receipts.
+The archived native child reproduced the exception with the original pins;
+the corrected child reached the native-host capacity check on WSL.
+
+The complete guest backup was verified on D before the VM, 32 GiB boot disk
+and 1 TiB work disk were retired. The archive directory contains the GitHub
+artifacts, `guest-evidence.sqlite` and `retired.json`. The cloud workflow
+conclusion remains failure for this attempt.
