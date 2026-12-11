@@ -736,3 +736,27 @@ published cut on completion. On the failed maximum original it found only
 node-6's ACK. On the completed empty-application control it found all three
 peer ACKs and the published cut. The dated counters, control identities and
 backup hash are in the [observation record](phase3-evidence/maximum-native-sealed-io-48751825853.json).
+
+### Which voters retained the failed FINAL
+
+For run `44854501978/1`, 57 files from the retired work disk matched the
+GitHub raw artifact's inventory. After shutdown, the selected generations on
+nodes 1, 2, 3 and 6 were at the same joint cut 9. Nodes 1 and 6 retained the
+original index-10 FINAL entry and ACCEPT in their pending vote files. Nodes
+2 and 3 had canonical empty vote files despite each reading three matching
+requests. Nodes 4 and 5 remained at cut 0. Under the joint configuration
+the retained votes accounted for one of five old voters and two of five new
+voters. Each side required three. Only node 6 replied on a connection where
+the leader read its ACK. The trace ends before the first FINAL PROOF send.
+The shutdown files establish what survived, without timing individual writes.
+
+A local replay extracted the exact GitHub seed from `48751825853/1`,
+restored 148 original files from the failed run, and sent its two original
+FINAL frames concurrently. Node 2 returned its first ACK in 170.394 seconds
+and node 3 in 161.758 seconds. Generation maintenance occupied 152.953 and
+145.796 seconds respectively inside those requests. Both votes survived cold
+reopen and reproduced their ACK bytes. A reader run against the D-drive
+archive rejected six altered ACKs and two altered maintenance windows. These
+measurements cover the two receivers on WSL. Group acceptance still requires
+the native original through the stable barrier and cold reopen, followed by
+independent replay. [Original votes, seed identity, timings and archive](phase3-evidence/final-votes-and-cloud-seed-replay-7bcd1141.json)

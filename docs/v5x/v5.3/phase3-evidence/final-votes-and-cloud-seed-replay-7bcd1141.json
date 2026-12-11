@@ -1,0 +1,164 @@
+{
+  "schema": "gse-v53-final-vote-comparison-v1",
+  "historicalOriginal": {
+    "run": "44854501978",
+    "attempt": 1,
+    "source": "c5683b0437ab1a5ec16d419eaa0e7fdef4ef9f8e",
+    "artifactId": 14714542863,
+    "rawZip": "sha256:e678550df9f93f13cc8edcade2c681b970bcee82cd435abef4235a1223a05eed",
+    "rawManifestSha256": "344c2282194d7ee923fbdd3f52022088599ae63bb92b2dfee8549d1b976404e0",
+    "eventsSha256": "a7fed671121bf0ff490152bcd4ab63377cabd4e85ab0cc65930e36af9e1fcf41",
+    "guestFilesMatchedAgainstRawManifest": 57,
+    "entry": "85acd3c2b64db3bf2e652b52e6ecd74730e655862c6134857341f11f368a0cd9",
+    "vote": "21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3",
+    "jointCut": 9,
+    "jointPredecessor": "fa71653ba63fc3691d1f1964dbdd81e4c42873bd9de19a78d78467bc5509f02a",
+    "quorums": {
+      "old": {
+        "members": [
+          "node-1",
+          "node-2",
+          "node-3",
+          "node-4",
+          "node-5"
+        ],
+        "votes": [
+          "node-1"
+        ],
+        "required": 3
+      },
+      "new": {
+        "members": [
+          "node-1",
+          "node-2",
+          "node-4",
+          "node-5",
+          "node-6"
+        ],
+        "votes": [
+          "node-1",
+          "node-6"
+        ],
+        "required": 3
+      }
+    },
+    "nodes": {
+      "node-1": {
+        "cut": 9,
+        "pendingBytes": 2751,
+        "pendingSha256": "3834478109a45ce27f90ab258ccff595ce984dc398b9b25515e7f551e048ba98",
+        "finalVote": true
+      },
+      "node-2": {
+        "cut": 9,
+        "pendingBytes": 12,
+        "pendingSha256": "88718e53fcecd2714439783ffc781e55f6d35526d8ab38537395e4dfbb0412de",
+        "finalVote": false
+      },
+      "node-3": {
+        "cut": 9,
+        "pendingBytes": 12,
+        "pendingSha256": "88718e53fcecd2714439783ffc781e55f6d35526d8ab38537395e4dfbb0412de",
+        "finalVote": false
+      },
+      "node-4": {
+        "cut": 0,
+        "pendingBytes": 12,
+        "pendingSha256": "88718e53fcecd2714439783ffc781e55f6d35526d8ab38537395e4dfbb0412de",
+        "finalVote": false
+      },
+      "node-5": {
+        "cut": 0,
+        "pendingBytes": 12,
+        "pendingSha256": "88718e53fcecd2714439783ffc781e55f6d35526d8ab38537395e4dfbb0412de",
+        "finalVote": false
+      },
+      "node-6": {
+        "cut": 9,
+        "pendingBytes": 2751,
+        "pendingSha256": "278a793756e359221c6c19ffebfbbf331634a0e049eaef6274a5cf2b1df603b2",
+        "finalVote": true
+      }
+    },
+    "remoteRequestReads": {
+      "node-2": 3,
+      "node-3": 3,
+      "node-6": 3
+    },
+    "remoteCallerAcks": {
+      "node-6": 1
+    },
+    "proofSends": 0
+  },
+  "localReceiverReplay": {
+    "cloudSeed": {
+      "kind": "github",
+      "repository": "patricklfdm/GeneralSearchEngine",
+      "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+      "ref": "refs/heads/experiment/v53-maximum-native-7bcd1141",
+      "event": "workflow_dispatch",
+      "run": "48751825853",
+      "attempt": "1",
+      "workflow": ".github/workflows/v53-maximum-native-resources.yml"
+    },
+    "seedArtifactId": 16504165636,
+    "seedZipSha256": "1cb0f13789e1c9b21e25f234da82f86269f47b3f2ede32f8574b1d5b137e340e",
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "driverSha256": "61579434093b78b7e9d9a704eba4690f26b99926f362cc1db5ad821a3cdb8288",
+    "snapshotInventorySha256": "c296745de20669a7e98ae01cd5d5e1614287770a6e42b5e9df7c0f007b3c08f5",
+    "restoredFiles": 148,
+    "profile": "WSL, two local cores, default Java SHA, 300-second RPC",
+    "rpcMs": 300000,
+    "executionMs": 213233,
+    "nodes": {
+      "node-2": {
+        "firstSendMs": 35378,
+        "firstRequestReadMs": 35516,
+        "maintenanceStartMs": 38216,
+        "maintenanceEndMs": 191169,
+        "acceptParentForcedMs": 204672,
+        "receivedAckMs": 205772,
+        "sendToAckMs": 170394,
+        "maintenanceMs": 152953,
+        "attempts": 1,
+        "maintenanceTransferReplies": 0,
+        "request": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+        "response": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+        "trace": "e01f20ac-fdfd-43c0-a5cb-3cec521db92c",
+        "voterReceipt": "2e4b5aeb394f6506b4379ac78b000d84038e2feec67b651157caf642b8007582"
+      },
+      "node-3": {
+        "firstSendMs": 35600,
+        "firstRequestReadMs": 35673,
+        "maintenanceStartMs": 38435,
+        "maintenanceEndMs": 184231,
+        "acceptParentForcedMs": 196412,
+        "receivedAckMs": 197358,
+        "sendToAckMs": 161758,
+        "maintenanceMs": 145796,
+        "attempts": 1,
+        "maintenanceTransferReplies": 0,
+        "request": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+        "response": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a",
+        "trace": "d07e5751-a67b-43bd-98e7-47d8e6fd795c",
+        "voterReceipt": "9276dca3d77dfc2e9c70085d379589a245466bf3b44040b2e556a51f3e72d7a4"
+      }
+    },
+    "coldAckBytesReproduced": true,
+    "alteredAckCasesRejected": 6,
+    "alteredMaintenanceWindowsRejected": 2,
+    "eventLogSha256": "57f90dd675d24f7b727a8f02635f7334ee7649f86a407f0490209a384720ff2c",
+    "receiptSha256": "2e8a7b651f03c720e4c2c010d4b82032d255e52b34406f9c465995716266072a"
+  },
+  "backup": {
+    "directory": "v53-maximum-native-48751825853-1",
+    "zip": "two-final-receivers-7bcd1141.zip",
+    "sha256": "ab07b2e45014ceae8c41d3b0fe32350be2098ae047e32842e37bdef42d47a8d3",
+    "bytes": 1481604,
+    "files": 92,
+    "originalMatchedFiles": 57,
+    "restoredColdReplay": true
+  },
+  "fullNativeQualification": false,
+  "phase3Complete": false
+}
