@@ -201,6 +201,16 @@ final class MembershipAppliedEndFiles implements AutoCloseable {
         require(Arrays.equals(wanted.statement().bytes(),actual.statement().bytes()) && Arrays.equals(wanted.acknowledgement().bytes(),actual.acknowledgement().bytes())
                 && wanted.owned().equals(actual.owned()),"publication original parent endorsement");
     }
+    /** Bind the immutable application and endorsements to the exact files once.
+     * Each subsequent poll still opens and verifies the live physical inventory. */
+    MembershipGenerationFiles.Guard pinCompletion(MembershipCheckpointPlan plan,Decoded selector,MembershipIdentity identity,Completion completion)throws IOException {
+        completed(plan,selector,identity,completion);
+        var originals=Map.copyOf(files);
+        return ()->{
+            if(files.equals(originals))check();
+            else completed(plan,selector,identity,completion);
+        };
+    }
     void completed(MembershipCheckpointPlan plan,Decoded selector,MembershipIdentity identity,Completion completion)throws IOException {
         check();require(!retirementPending(),"applied-end retirement pending");var expected=materialization(plan,selector,identity);
         require(exists && files.keySet().equals(expected.keySet()),"publication requires complete applied end");

@@ -79,6 +79,23 @@ class V53PendingPublicationTest {
             assertThrows(IllegalArgumentException.class,pending::target);
         }finally{V53NativeApplicationTest.save(f);}
     }
+    @Test void pinnedCompletionRechecksImageBytesOnEveryObservation()throws Exception {
+        Path raw=Files.createDirectories(Path.of("target/v53-pending-publication/image-"+UUID.randomUUID()));
+        var f=certified(Files.createDirectory(temp.resolve("image")),raw,3,false);
+        var target=f.request.targets().getFirst();
+        try(var owner=f.open(target,"same-inode-image")) {
+            var pending=owner.pendingPublication(owner.applyCurrent(builder().configuration(),target.materialization()));
+            var original=pending.target();
+            Path image=target.replicaDirectory().resolve("applied-end/application.image");
+            byte[] bytes=Files.readAllBytes(image);
+            var changed=bytes.clone();
+            changed[changed.length-1]^=1;
+            Files.write(image,changed,StandardOpenOption.WRITE);
+            assertThrows(IllegalArgumentException.class,pending::target);
+            Files.write(image,bytes,StandardOpenOption.WRITE);
+            assertEquals(original,pending.target());
+        }finally{V53NativeApplicationTest.save(f);}
+    }
     @Test void twoFreshProcessesRecoverTheSameTargetFromOriginalDiskOnly()throws Exception {
         Path raw=Files.createDirectories(Path.of("target/v53-pending-publication/process-"+UUID.randomUUID()));
         System.out.println("v53PendingPublicationProcessEvidence="+raw.toAbsolutePath());

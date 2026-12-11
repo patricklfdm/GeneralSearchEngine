@@ -334,7 +334,10 @@ final class MembershipCurrentGeneration implements AutoCloseable {
     byte[] ancestry()throws IOException {return ancestry(null, null);}
     byte[] ancestry(MembershipGenerationFiles inactive, MembershipBasisSources sources)throws IOException {
         checkAlongside(inactive, sources);
-        return files.containsKey("ancestry.gsr")?AdmissionPaths.read(path.resolve("ancestry.gsr"),96*1024):new byte[0];
+        return ancestryAfterCheck();
+    }
+    byte[] ancestryAfterCheck()throws IOException {
+        return metadataAfterCheck("ancestry.gsr",96*1024).orElseGet(()->new byte[0]);
     }
     Optional<byte[]> selectedSources()throws IOException {
         check();return files.containsKey(MembershipSelectedSources.FILE)?Optional.of(AdmissionPaths.read(path.resolve(MembershipSelectedSources.FILE),MembershipSelectedSources.MAXIMUM)):Optional.empty();
@@ -349,12 +352,22 @@ final class MembershipCurrentGeneration implements AutoCloseable {
     }
     Map<String,byte[]> images() throws IOException {check();var images=materialize(capsule.packet);capsule.packet.verifyImages(images);return images;}
     Optional<byte[]> coverage()throws IOException {
-        check();return files.containsKey(MembershipSelectionCoverage.FILE)?Optional.of(AdmissionPaths.read(path.resolve(MembershipSelectionCoverage.FILE),MembershipSelectionCoverage.MAXIMUM)):Optional.empty();
+        check();return metadataAfterCheck(MembershipSelectionCoverage.FILE,MembershipSelectionCoverage.MAXIMUM);
+    }
+    private Optional<byte[]> metadataAfterCheck(String name,int maximum)throws IOException {
+        var file=files.get(name);
+        if(file==null)return Optional.empty();
+        var bytes=AdmissionPaths.read(path.resolve(name),maximum);
+        require(bytes.length==file.bytes() && hash(bytes).equals(file.digest()),"current metadata changed");
+        return Optional.of(bytes);
     }
     Optional<String> publishedCertificate()throws IOException {
-        check();if(!files.containsKey(MembershipSelectionCoverage.FILE))return Optional.empty();
-        var coverage=object(parse(AdmissionPaths.read(path.resolve(MembershipSelectionCoverage.FILE),MembershipSelectionCoverage.MAXIMUM),MembershipSelectionCoverage.MAXIMUM));
-        return Optional.of((String)coverage.get("certificate"));
+        check();return publishedCertificateAfterCheck();
+    }
+    /** The journal has just verified this generation under its writer monitor. */
+    Optional<String> publishedCertificateAfterCheck()throws IOException {
+        return metadataAfterCheck(MembershipSelectionCoverage.FILE,MembershipSelectionCoverage.MAXIMUM)
+                .map(bytes->(String)object(parse(bytes,MembershipSelectionCoverage.MAXIMUM)).get("certificate"));
     }
     MembershipCapsule.Anchor publishedParent()throws IOException {
         check();require(files.containsKey(MembershipSelectionCoverage.FILE),"published parent requires coverage");

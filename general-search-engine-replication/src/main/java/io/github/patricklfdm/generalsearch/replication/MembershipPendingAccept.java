@@ -97,7 +97,10 @@ final class MembershipPendingAccept {
         return MembershipFormat.decode(bytes,"records",kind);
     }
     static void verify(Vote vote,MembershipCurrentGeneration current,MembershipIdentity local,Collection<Decoded> promises,Collection<Decoded> selections)throws IOException {
-        verify(vote,current.capsule,current.coverage().orElse(null),current.ancestry(),local,promises,selections);
+        // coverage() checks this entire generation. Both metadata reads also
+        // bind the returned bytes to that inventory before verifying the vote.
+        var coverage=current.coverage();
+        verify(vote,current.capsule,coverage.orElse(null),current.ancestryAfterCheck(),local,promises,selections);
     }
     static void verify(Vote vote,MembershipCapsule original,MembershipIdentity local,Collection<Decoded> promises,Collection<Decoded> selections) {
         verify(vote,original,null,new byte[0],local,promises,selections);

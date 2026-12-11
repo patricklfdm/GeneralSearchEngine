@@ -1536,7 +1536,7 @@ final class MembershipGrantJournal implements AutoCloseable {
         return vote!=null && vote.certificate()!=null && current.publishedCertificate().filter(vote.certificate().digest()::equals).isPresent();
     }
     private boolean voteReferencesInactive(MembershipPendingAccept.Vote vote)throws IOException {
-        return vote!=null && !coveredVote(vote) && !Arrays.equals(vote.selector().bytes(),current.selector.bytes());
+        return vote!=null && !Arrays.equals(vote.selector().bytes(),current.selector.bytes()) && !coveredVote(vote);
     }
     /** Only a classification for deferred validation, never permission to erase. */
     private boolean settledVoteCandidate(MembershipPendingAccept.Vote vote)throws IOException {
@@ -1869,7 +1869,7 @@ final class MembershipGrantJournal implements AutoCloseable {
                 var held=vote();
                 if(nativeApplied==null || held==null || held.certificate()==null || record("PROOF").isEmpty()
                         || !held.certificate().digest().equals(nativeApplied.plan().originalCertificate().digest()))return Optional.empty();
-                pendingPublication(nativeApplied).check();check();return Optional.of(nativeApplied);}
+                pendingPublication(nativeApplied);check();return Optional.of(nativeApplied);}
         }
         private Optional<Decoded> applicationAcknowledgement(Decoded request)throws IOException {
             var applied=application();if(applied.isEmpty())return Optional.empty();var actual=applied.get();
@@ -1881,7 +1881,7 @@ final class MembershipGrantJournal implements AutoCloseable {
             payload.put("acknowledgement",actual.votingEnd().map(end->end.acknowledgement().digest()).orElse(null));
             response.put("payload",payload);
             var ack=decode(encode("wire","APPLY_ACK",response),"wire","APPLY_ACK");
-            cut.at("APPLICATION_ACK_BEFORE_RETURN");check();pendingPublication(actual).check();return Optional.of(ack);
+            cut.at("APPLICATION_ACK_BEFORE_RETURN");check();pendingPublication(actual);return Optional.of(ack);
         }
     }
     synchronized Voting voting(MembershipResources budget)throws IOException {
@@ -2069,6 +2069,7 @@ final class MembershipGrantJournal implements AutoCloseable {
         private final Applied applied;
         private final MembershipPendingAccept.Vote vote;
         private final MembershipCapsule before;
+        private MembershipGenerationFiles.Guard completion;
         private PendingPublication(MembershipGrantJournal owner,Applied applied,MembershipPendingAccept.Vote vote) {
             this.owner=owner;this.applied=applied;this.vote=vote;this.before=owner.current.capsule;
         }
@@ -2090,7 +2091,8 @@ final class MembershipGrantJournal implements AutoCloseable {
             require(vote.certificate()!=null && Arrays.equals(vote.certificate().bytes(),applied.plan().originalCertificate().bytes())
                     && before.terminal().equals(applied.plan().originalParent()),"pending publication original application changed");
             require(owner.appliedEnd!=null && owner.replayFiles!=null && !owner.replayFiles.present(),"pending publication incomplete replay");
-            owner.appliedEnd.completed(applied.plan(),vote.selector(),owner.identity,applied.completion());
+            if(completion==null)completion=owner.appliedEnd.pinCompletion(applied.plan(),vote.selector(),owner.identity,applied.completion());
+            else completion.check();
         }
         MembershipCapsule.Anchor target()throws IOException {
             synchronized(owner) {
@@ -2121,7 +2123,8 @@ final class MembershipGrantJournal implements AutoCloseable {
         require(applied!=null && applied==nativeApplied,"pending publication requires this owner's completed native application");
         require(pendingAccept!=null && !pendingAccept.pending() && pendingAccept.active()!=null
                 && pendingAccept.active().certificate()!=null,"pending publication requires complete original certificate");
-        var target=new PendingPublication(this,Objects.requireNonNull(applied),pendingAccept.active());target.check();return target;
+        var target=new PendingPublication(this,applied,pendingAccept.active());
+        target.checkAfterOwner();return target;
     }
     /** Read-only original metadata for the one sealed joining identity. This is
      * deliberately not a complete JOINT capsule or a learner installation token.
@@ -2223,7 +2226,7 @@ final class MembershipGrantJournal implements AutoCloseable {
                 require(promise!=null && promise.value().get("ballot").equals(ballot)
                         && current.manifest.value().get("selection").equals(selection)
                         && current.manifest.value().get("promise").equals(promise.digest()),"publication scope authority changed");
-                if(current.publishedCertificate().filter(certificate::equals).isPresent()) {
+                if(current.publishedCertificateAfterCheck().filter(certificate::equals).isPresent()) {
                     require(current.capsule.terminal().equals(target),"publication scope target changed");return true;
                 }
                 require(pending!=null,"published acknowledgement generation changed");pending.checkAfterOwner();return false;
@@ -3767,7 +3770,7 @@ final class MembershipGrantJournal implements AutoCloseable {
                 for(var parent:renewed){candidates.add(parent.statement());candidates.add(parent.acknowledgement());}
             });
             for(var candidate:candidates)if(candidate.digest().equals(digest) && (kind==null || candidate.kind().equals(kind))) {
-                pendingPublication(nativeApplied).check();return candidate;
+                pendingPublication(nativeApplied);return candidate;
             }
         }
         throw new IllegalArgumentException("original forced record unavailable");

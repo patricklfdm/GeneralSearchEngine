@@ -670,3 +670,14 @@ matched for the event stream, wire segment, calls and failures. The
 retirement receipt records a verified backup and successful cleanup. The
 required-four original and its acceptance replay remain open.
 [Original frame hashes, event ordinals and retirement receipt](phase3-evidence/maximum-native-reserve-48704558444.json)
+
+Two local executions restored the same 135 original files on three nodes,
+verified the four prerequisite retention ACKs, and sent the recorded RESERVE
+PUBLISH over TCP. On the original build the first send to ACK took 201.572 s.
+After removing repeated inventory walks within one serialized vote check and
+binding the immutable application completion once per pending publication,
+the same exchange took 126.639 s. Both received the same ACK on attempt one
+and reproduced it after a cold reopen. Each observation used two local CPU
+cores and the original 300-second RPC limit. The endpoint still verifies the
+live files at each protocol boundary. A same-inode change to the final image
+byte was rejected after the completion had been bound. [Local replay and verified backup](phase3-evidence/maximum-reserve-publication-replay.json)

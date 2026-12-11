@@ -1,0 +1,64 @@
+{
+  "cloudOriginalSource": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "cloudRun": "48704558444",
+  "slot": 2,
+  "kind": "RESERVE",
+  "request": "f7c76cae41db40a5dcfa9ad3818fb059274a058c985c5d5362975e1c04c103b6",
+  "rpcSeconds": 300,
+  "roundSeconds": 72000,
+  "restoredOriginalFiles": 135,
+  "hostedQualification": false,
+  "comparableEnvironment": "Local WSL2; separate private loopback and mount namespace per execution, JDK 21.0.12, two pinned logical CPUs per process. Timings are single observations.",
+  "inventorySha256": "477f4b96bfc24be2eb7f00638a40b24e44154c3537f23f02acbca2d010c92c6b",
+  "prepublicationIntentReceipts": [
+    "76bbe5d377f89879a2e796620f9109fe67cd39d9bd24beded4e901d5afa5a9c7",
+    "d92384e265dc0deec042c9a18f8eebc36ba234c4a4e8ca57605f2309fdb02e45",
+    "ce22bb8f25e63d93541f03a40fc9d8dcb05cbb1815020ddd68257a0395693169",
+    "20f950851fb606e67af2d4d46f35305a3be1ff2f7ffebfbbb67f1138aed0cf31"
+  ],
+  "overlays": {
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipAppliedEndFiles.java": "5dd633a48c68c0e53574ff8d9355580c56043e6ed52f45340f5456a161903d4f",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipCurrentGeneration.java": "577fd504b9160fdbe4064bc8a1d5332b71d7b3f0ad985411b687490362d44c54",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipGrantJournal.java": "434f7812886de319c2a9a3478257f92a188b0175b4d9a718b4f8e1790f5e22c9",
+    "general-search-engine-replication/src/main/java/io/github/patricklfdm/generalsearch/replication/MembershipPendingAccept.java": "714b1c0e1a7bbdf7855bf095baa47a0d92b5294da2647d26418d2517210f2d62",
+    "general-search-engine-replication/src/test/java/io/github/patricklfdm/generalsearch/replication/V53PendingPublicationTest.java": "aa02ef83ea41027d173c21f840e809e7c60f58a06654c142a79066ffe19cb9bf"
+  },
+  "measurements": {
+    "frozen": {
+      "firstSendToValidatedMillis": 174930,
+      "firstSendToAckMillis": 201572,
+      "successfulAttempt": 1,
+      "sameColdAck": true,
+      "logSha256": "62863ebb0233bf65f2c4e458941c62d9daee4b95bf73cd62182e24461326d8b1",
+      "jfrSha256": "9be1aa1a865f6353d40b7463092c3c1fd994bba1a968c47c96a62b1ea03b74af"
+    },
+    "final": {
+      "firstSendToValidatedMillis": 90376,
+      "firstSendToAckMillis": 126639,
+      "successfulAttempt": 1,
+      "sameColdAck": true,
+      "logSha256": "bcb04c6d9e9bc2addedd01e0330fed94999606baa7cc1877e94e25c96f389a8f",
+      "jfrSha256": "c27397ed2c304ef2757eafd45bd747c9fa77fb7ddd86dd09adc7b2e7cb886778"
+    }
+  },
+  "publishAck": "46df956c76d6bbd37205b40aed8f3b687716486568981b4523bd2af10fb617af",
+  "backup": {
+    "path": "/mnt/d/GSE-research-archives/v53-reserve-publication-48704558444/frozen-final.zip",
+    "bytes": 2253438,
+    "sha256": "4e0042d098947e99066b1b99b62ecaa4e67600c5d58acffdf8893f2058524154",
+    "members": 32,
+    "requiredOriginal": "46d193433548b2dce08a21e43b240d4773e38616f5972af1e62b67f0df9624c1"
+  },
+  "newTest": "V53PendingPublicationTest#pinnedCompletionRechecksImageBytesOnEveryObservation",
+  "newTestStatus": "PASS",
+  "cpuAffinity": {
+    "frozen": [
+      8,
+      10
+    ],
+    "final": [
+      12,
+      14
+    ]
+  }
+}
