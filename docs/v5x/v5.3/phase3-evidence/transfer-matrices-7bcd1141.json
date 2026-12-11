@@ -1,0 +1,113 @@
+{
+  "schema": "gse-v53-local-transfer-pair-v1",
+  "scope": "local-capture-and-original-first-replay",
+  "status": "PASS",
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "seedRun": 48751825853,
+  "seedArtifact": {
+    "archiveSha256": "051893b28bceeb1508bfabcfb71988b76f46a96071095f0f7d37d95b0635b213",
+    "artifactId": 16504165636,
+    "manifestSha256": "1efd54ce57d59fd263cb8ed144d7ddbb17af2769d446ba3dc5692ff0d6fde0bc",
+    "zipBytes": 36023130,
+    "zipSha256": "1cb0f13789e1c9b21e25f234da82f86269f47b3f2ede32f8574b1d5b137e340e"
+  },
+  "pins": {
+    "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99",
+    "readerSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a"
+  },
+  "nativeCases": 45,
+  "wholeOwnershipHistories": 21,
+  "exactRejections": 48,
+  "cases": {
+    "tcp-lifetimes": {
+      "junit": {
+        "className": "io.github.patricklfdm.generalsearch.replication.V53TransferFaultsTest",
+        "errors": 0,
+        "failures": 0,
+        "method": "publicBootstrapTcpFaultsAtAllStableSizes",
+        "retries": 0,
+        "skipped": 0,
+        "tests": 1
+      },
+      "retries": 0,
+      "producerReceiptSha256": "00bca22540e380e601210b105713650f1b5dc99ef8e5519e20d4f9745bbfbc57",
+      "collectionSha256": "42e511800ebcb79fa7b7bb72ff5f4f2a7882c097f754c71ba8e6bf6c008b9df9",
+      "rawBytes": 1495296,
+      "rawFiles": 664,
+      "distinctOriginalPlans": 3,
+      "rejected": 25,
+      "selectors": [
+        {
+          "id": "tcp-lifetimes",
+          "selector": "missing-profile",
+          "outcome": "REJECTED",
+          "reason": "transfer fault complete profile inventory"
+        },
+        {
+          "id": "transfer-whole-matrix",
+          "selector": "missing-case",
+          "outcome": "REJECTED",
+          "reason": "transfer fault complete case inventory"
+        }
+      ]
+    },
+    "process-recovery": {
+      "junit": {
+        "className": "io.github.patricklfdm.generalsearch.replication.V53TransferProcessTest",
+        "errors": 0,
+        "failures": 0,
+        "method": "originalSourceSurvivesEveryTransferReplyProcessCut",
+        "retries": 0,
+        "skipped": 0,
+        "tests": 1
+      },
+      "retries": 0,
+      "producerReceiptSha256": "1ab4c59870fb45368f11fba41ac0cf61d31511e1077d67f03a4247a6af698ab9",
+      "collectionSha256": "75eedd113ea5124ce7864a5c7d3192f8f4ccf698c1d2f1ef4540ecf61595bf40",
+      "rawBytes": 6152301,
+      "rawFiles": 4825,
+      "distinctOriginalPlans": 18,
+      "rejected": 23,
+      "selectors": []
+    }
+  },
+  "timings": {
+    "tcp-lifetimes": {
+      "exit": 0,
+      "seconds": 40.715
+    },
+    "process-recovery": {
+      "exit": 0,
+      "seconds": 133.792
+    },
+    "verification": {
+      "exit": 0,
+      "seconds": 31.28
+    }
+  },
+  "receiptSha256": "c0fc6f4632f6bc33e976b657b2780e421354394d26751a6e75ec57271c91c796",
+  "archive": {
+    "path": "v53-transfer-7bcd1141-20261211/originals-and-replay.tar.gz",
+    "sha256": "f8f474883fee515c6f78e7bef2556e39327510a2520a3e4603ef71229cb62c79",
+    "bytes": 55563538,
+    "verifiedRegularFiles": 22268
+  },
+  "workflowExecutionAttested": false,
+  "combinedResourceMaximaQualified": false,
+  "phase3Complete": false,
+  "replayFromArchive": {
+    "verifiedArchiveSha256": "f8f474883fee515c6f78e7bef2556e39327510a2520a3e4603ef71229cb62c79",
+    "receiptSha256": "c0fc6f4632f6bc33e976b657b2780e421354394d26751a6e75ec57271c91c796",
+    "elapsedSeconds": 32.233,
+    "exit": 0,
+    "exactReceiptBytes": true,
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "nativeCases": 45,
+    "originalsExecutedAgain": 0,
+    "evidenceArchive": "restored-replay.zip",
+    "evidenceArchiveSha256": "9ba789b45cb6fa6390f355af43ad81498f0510232fb484cfa7b75bde6101a665"
+  }
+}

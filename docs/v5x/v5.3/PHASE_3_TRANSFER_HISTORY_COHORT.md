@@ -104,6 +104,23 @@ without modifying the originals. All 2,330 V5.3 Python tests pass, including
 `f332b327`; they are not executions of the later documentation commit or a final
 Phase 3 cohort. Existing historical component evidence is not replaced.
 
+## December 11 frozen-build replay
+
+Both matrices ran once in a local loopback network namespace using the
+source, classes, reader, tools and Maven dependencies bound by Group 2's
+hosted seed for `7bcd1141`. The TCP matrix exercised nine consecutive
+service lifetimes on each of three original owners. The process matrix
+passed all eighteen halt and SIGKILL histories. Their independent reader
+checked 45 native cases and rejected all 48 evidence mutations. In
+particular, removing a stable size or a case produced the two rejection
+reasons specified by the frozen transfer witness plan.
+
+Restoring the complete producer directories from the D-drive archive and
+running the aggregate in a fresh directory produced a byte-identical receipt.
+The hosted transfer workflow and the full Phase 3 cohort still require their
+own exact-source execution. The [local transfer receipt](phase3-evidence/transfer-matrices-7bcd1141.json)
+records both replay hashes, the seed artifact ID and the archive inventory count.
+
 Regression tests exercise source/build/tool/reader drift, incomplete or aliased
 matrices, changed process/JUnit evidence, retries, extra/linking paths, mixed
 bootstrap plans, unrelated negatives, overclaimed scope and mutation during

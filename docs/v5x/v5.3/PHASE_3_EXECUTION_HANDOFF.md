@@ -140,6 +140,16 @@ separate space. Measure the selected final-source inputs at staging time and
 check the 448 GiB reserve after staging. The historical selectors, byte counts
 and sampled transport hashes are in the [artifact intake record](phase3-evidence/historical-artifact-intake-20261211.json).
 
+Plan the final replay separately from a single maximum-native producer job.
+Across the 260 historical history groups, the independent verification steps
+on GitHub used 1,002,590 seconds (278.50 cumulative runner-hours). Joining
+process accounted for 939,978 seconds (261.11 hours) across 120 groups. These
+intervals exclude checkout, downloads, original execution, aggregate jobs and
+the supplemental and maximum readers. On GitHub, independent groups ran
+concurrently. The frozen offline history entry visits one group at a time.
+Use timings on the proposed replay host to size that stage. The hosted sum
+does not measure wall time on that host.
+
 ## Execution and remaining closure work
 
 After explicit authorization, push a frozen ref and verify that its remote SHA

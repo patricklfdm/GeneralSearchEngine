@@ -296,5 +296,90 @@
   "scope": "Exact-name API metadata for twelve historical history families and four supplemental resource families. The byte total measures retained transport ZIPs. Only the joining group 047 seed and group ZIP were downloaded and verified in this intake check.",
   "fullCohortReplayed": false,
   "finalSourceCohortQualified": false,
-  "phase3Complete": false
+  "phase3Complete": false,
+  "historyVerifierTiming": {
+    "families": {
+      "profiles": {
+        "groups": 7,
+        "seconds": 4227,
+        "shortest": 138,
+        "longest": 1201
+      },
+      "joining-reply-loss": {
+        "groups": 3,
+        "seconds": 1757,
+        "shortest": 462,
+        "longest": 649
+      },
+      "remove-process": {
+        "groups": 52,
+        "seconds": 21517,
+        "shortest": 220,
+        "longest": 574
+      },
+      "node-renames": {
+        "groups": 4,
+        "seconds": 424,
+        "shortest": 79,
+        "longest": 133
+      },
+      "joining-process": {
+        "groups": 120,
+        "seconds": 939978,
+        "shortest": 2965,
+        "longest": 14484
+      },
+      "learner-histories": {
+        "groups": 2,
+        "seconds": 207,
+        "shortest": 88,
+        "longest": 119
+      },
+      "transfer-histories": {
+        "groups": 2,
+        "seconds": 66,
+        "shortest": 18,
+        "longest": 48
+      },
+      "round-histories": {
+        "groups": 7,
+        "seconds": 258,
+        "shortest": 20,
+        "longest": 65
+      },
+      "carried-data-histories": {
+        "groups": 12,
+        "seconds": 762,
+        "shortest": 20,
+        "longest": 120
+      },
+      "carried-transition-histories": {
+        "groups": 16,
+        "seconds": 13596,
+        "shortest": 424,
+        "longest": 1748
+      },
+      "automatic-histories": {
+        "groups": 3,
+        "seconds": 383,
+        "shortest": 18,
+        "longest": 241
+      },
+      "joint-floor-process": {
+        "groups": 32,
+        "seconds": 19415,
+        "shortest": 371,
+        "longest": 831
+      }
+    },
+    "groups": 260,
+    "seconds": 1002590,
+    "intervalsSha256": "3e82f70bd87cbf72a53891627a700dbf5835b7284b45e6aebef79669376bb541",
+    "intervalArchive": {
+      "path": "v53-historical-intake-20261211/history-verify-steps.tar.gz",
+      "bytes": 8444,
+      "sha256": "2948a643342d4e5a51b825cec64a4c90fd323fc1c685660585f4a08b437aafb8"
+    },
+    "scope": "Successful independent verify step only, across the twelve selected historical history runs. Concurrent job intervals are summed. No final-source replay estimate or billing data."
+  }
 }
