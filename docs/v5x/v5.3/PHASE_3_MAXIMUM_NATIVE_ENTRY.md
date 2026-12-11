@@ -681,3 +681,14 @@ and reproduced it after a cold reopen. Each observation used two local CPU
 cores and the original 300-second RPC limit. The endpoint still verifies the
 live files at each protocol boundary. A same-inode change to the final image
 byte was rejected after the completion had been bound. [Local replay and verified backup](phase3-evidence/maximum-reserve-publication-replay.json)
+
+With the SHA-256 intrinsic disabled locally, the corrected receiver reached
+publication validation after 479.762 s and the leader received the same ACK
+after 612.110 s, on attempt three. Cold reopen reproduced the ACK. The local
+seed built from clean commit `7bcd1141` passed extraction and input checks.
+All 28 class files produced by the four changed runtime sources and the
+changed test had matching method disassemblies in the replay and the seed.
+The final runtime passed 33 Java tests across six suites, including publication
+capacity, checkpoint exports, crash/reopen and mutation of a bound image.
+The maximum-native workflow, run and execution-plan contracts passed 45 tests.
+The complete maximum-size cloud history on that commit remains outstanding.

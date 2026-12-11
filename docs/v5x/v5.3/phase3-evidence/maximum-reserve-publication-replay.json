@@ -39,6 +39,14 @@
       "sameColdAck": true,
       "logSha256": "bcb04c6d9e9bc2addedd01e0330fed94999606baa7cc1877e94e25c96f389a8f",
       "jfrSha256": "c27397ed2c304ef2757eafd45bd747c9fa77fb7ddd86dd09adc7b2e7cb886778"
+    },
+    "final-software": {
+      "firstSendToValidatedMillis": 479762,
+      "firstSendToAckMillis": 612110,
+      "successfulAttempt": 3,
+      "sameColdAck": true,
+      "logSha256": "a4bc8002ceb31d4c813abe92a573b52d3d7be8e7b4e0559c1dd31936a6d7caf2",
+      "jfrSha256": "0ee4b4a8cd3faa546875c84915c77798578c7cfb365fecdf783f4012c789fc2f"
     }
   },
   "publishAck": "46df956c76d6bbd37205b40aed8f3b687716486568981b4523bd2af10fb617af",
@@ -59,6 +67,101 @@
     "final": [
       12,
       14
+    ],
+    "final-software": [
+      16,
+      18
     ]
+  },
+  "softwareSha256Intrinsics": false,
+  "softwareBackup": {
+    "path": "/mnt/d/GSE-research-archives/v53-reserve-publication-48704558444/final-software.zip",
+    "bytes": 2703495,
+    "sha256": "b31a74e3bd45d2c7292ec7bb6920f18c874f0a994bb9a52d209965c83373a66e",
+    "members": 30,
+    "requiredOriginal": "46d193433548b2dce08a21e43b240d4773e38616f5972af1e62b67f0df9624c1"
+  },
+  "preparedSource": {
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "kind": "local-seed-only",
+    "prepared": "PARTIAL",
+    "rehydrated": true,
+    "originalRunStarted": false,
+    "changes": {
+      "sourceSha256": true,
+      "buildSha256": true,
+      "toolchainSha256": false,
+      "repositorySha256": false
+    },
+    "pins": {
+      "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+      "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+      "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+      "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+    }
+  },
+  "verifiedReplayClasses": {
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "classCount": 28,
+    "methodDisassemblyMatched": true
+  },
+  "runtimeRegressions": {
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "totalTests": 33,
+    "cases": {
+      "V53JournalPublicationTest": {
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 596.991,
+        "reportSha256": "1ce96d5cc28036744156010743972f4026ef128a713354a630521a9f6e5cefd9"
+      },
+      "V53PendingCheckpointExportTest": {
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 70.112,
+        "reportSha256": "fd75127d88edca5091781785f48c1740ddeaad9c987ce37b35bc41b8c52744d6"
+      },
+      "V53PendingPublicationLifecycleTest": {
+        "tests": 2,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 37.801,
+        "reportSha256": "ba2c62e3ac8f527475148a9bda8a3229d238cfeeb3bf9fc209ecc8df19d2eb4e"
+      },
+      "V53PendingPublicationTest": {
+        "tests": 5,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 165.17,
+        "reportSha256": "651c91fdbf625ca4afe99e207e183da9715f3118356fa390a401c58a68eb0f46"
+      },
+      "V53PublicationAdmissionTest": {
+        "tests": 6,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 26.546,
+        "reportSha256": "010aa197222ec4c82d52e9ec89d26bdc4e1073049417d53c905862069280ba34"
+      },
+      "V53PublicationCapacityTest": {
+        "tests": 9,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "seconds": 1970.481,
+        "reportSha256": "602ee761d6557ad602af47aa15548091c21a06703569d2be9118e7d13e834cc1"
+      }
+    }
+  },
+  "nativeContractTests": {
+    "tests": 45,
+    "status": "PASS",
+    "logSha256": "80bff0ac5e1b1b83fbd71822d925b8bb98e2afa6633e2f6ca37aea8a64f18c3b"
   }
 }
