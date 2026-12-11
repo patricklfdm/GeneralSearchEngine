@@ -316,6 +316,43 @@ exists. Save the API metadata with the copy. A failed upload can leave the only
 raw evidence on the guest work disk. Keep the disk until that evidence has been
 backed up and verified off-host.
 
+For an offline check after retirement, recover the guest's
+`download-seed/{manifest.json,bundle.tar.gz}` and
+`execute/artifact/{manifest.json,bundle.tar.gz}` from the archived attempt.
+If the verification job downloaded the raw artifact, also recover
+`download-raw/{manifest.json,bundle.tar.gz}`. The retained
+`restore_evidence.py guest PATH OUTPUT` command checks the guest file's
+content chunks. Pass each recovered directory, its original GitHub ZIP and the
+archived artifact metadata to `scripts.v53.maximum_resource_artifacts.zip_binding`
+using the attempt's original context, profile and artifact kind. This reads
+the compressed members directly and avoids expanding the whole experiment.
+
+This procedure recovered the successful maximum-transition attempt
+`43876770063/2` from D. The producer's raw bundle and the verification job's
+download both matched GitHub artifact `14324108620` and the original passing
+receipt. Its inventory describes 18,448 files and 69,312,624,274 bytes. For
+the failed maximum-native attempt `44854501978/1`, the seed and the producer's
+raw bundle also matched. The verification job had no raw download, and the
+owning verifier reproduced its recorded refusal on the failed execution. Both
+checks rejected a different attempt and seed ZIP metadata supplied for the
+raw ZIP. The current paid attempt needs its own original and physical
+replay. [Offline recovery measurements](phase3-evidence/offline-transport-43876770063-44854501978.json)
+
+To repeat those two historical checks from the repository root with the
+December 1 guest archive mounted on D, run the saved driver in a fresh local
+temporary directory. It writes its receipt there and leaves the archive intact.
+
+```bash
+(
+  set -eu
+  tmp=$(mktemp -d)
+  cp /mnt/d/GSE-research-archives/v53-offline-transport-recovery-20261210/qualify.py "$tmp/"
+  printf '%s  %s\n' 1d4717daf9d304fb9db910e880e1ff0b37c566fa70fab8b42421aaebcd0b259c "$tmp/qualify.py" | sha256sum --check
+  PYTHONPATH="$PWD" python3.11 -B "$tmp/qualify.py"
+  cmp "$tmp/result.json" docs/v5x/v5.3/phase3-evidence/offline-transport-43876770063-44854501978.json
+)
+```
+
 Retirement order: stop accepting runner jobs after the active workflow finishes;
 download and verify original/replay inventories off-host; remove runner registration;
 verify the recorded VM/disk IDs still match; delete only that VM, its retained
