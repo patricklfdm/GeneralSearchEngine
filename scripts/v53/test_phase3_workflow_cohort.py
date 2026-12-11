@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 from . import phase3_workflow_cohort as w
 from . import phase3_attested_cohort as admitted
-from .test_phase3_attested_maximum import write_selection_inputs
+from .test_phase3_attested_maximum import write_observed_page, write_selection_inputs
 
 
 class Phase3WorkflowCohortTest(unittest.TestCase):
@@ -205,6 +205,21 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
             self.assertIn(old,text)
             with self.assertRaises(ValueError):w.contract(name,a,self.catalogs[name],text.replace(old,new))
 
+    def test_collection_rejects_a_changed_page_even_when_subsequent_api_reads_succeed(self):
+        altered = []
+        def response(path):
+            page = self.output/'api/joining-process/attempt-2/jobs-2.json'
+            if page.exists() and not altered:
+                page.write_bytes(page.read_bytes()+b' ')
+                altered.append(page)
+            return self.get(path)
+        with self.assertRaisesRegex(ValueError,'retained workflow API response changed'):
+            self.run_gate(response)
+        self.assertEqual(1,len(altered))
+        result = w.seeds.read(self.output/'receipt.json')
+        self.assertEqual('FAIL',result['status'])
+        self.assertFalse(result['workflowExecutionAttested'])
+
     def test_existing_output_is_never_overwritten(self):
         self.run_gate();before=(self.output/'receipt.json').read_bytes()
         with self.assertRaises(FileExistsError):w.collect(self.index_path,self.output,self.get)
@@ -225,6 +240,7 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
                 contractsSha256='0'*64,observationsSha256='1'*64,selectedJobs=15,priorAttempts=4,
                 priorAttemptsRequireReview=True,cohorts={})
             if after_change and work.name.endswith('after'):result['observationsSha256']='2'*64
+            write_observed_page(work,result)
             w.h.save(work/'receipt.json',result);return result
         def bind(index,resource_index,inputs,bundles,work):
             if binding_failure:raise ValueError(binding_failure)

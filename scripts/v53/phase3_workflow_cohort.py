@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 from . import phase3_history_cohort as histories
+from .maximum_transition_inventory import inventory as file_inventory
 
 seeds=histories.seeds;plan=seeds.plan;need=seeds.need;h=seeds.h
 SCHEMA='gse-v53-phase3-workflow-cohort-v1'
@@ -20,6 +21,7 @@ OWNER_ID=147357093
 MAX_ATTEMPTS=100
 MAX_JOBS=1024
 MAX_RESPONSE=16*1024*1024
+MAX_API_BYTES=512*1024*1024
 LARGE_CONCURRENCY_GROUP='v53-maximum-transition-large-runner'
 EXECUTION_KEYS=('id','run_attempt','head_sha','head_branch','event','path','workflow_id','status','conclusion')
 RUN_KEYS=(*EXECUTION_KEYS,'updated_at')
@@ -182,6 +184,23 @@ def inspect_index(index):
     return raw,value,source,expected,catalogs
 
 
+def check_api_pages(output, inventory_digest):
+    records = seeds.read(output/'api-inventory.json')
+    need(h.digest(plan.encoded(records)) == inventory_digest, 'retained workflow API inventory changed')
+    retained = file_inventory(output/'api', maximum=MAX_API_BYTES)
+    files = {'api/'+name: sha for name, sha in retained['files'].items()}
+    need(files == {name: row['sha256'] for name, row in records.items()} and
+         retained['bytes'] == sum(row['bytes'] for row in records.values()),
+         'retained workflow API response changed')
+
+
+def check_retained(output, result):
+    raw = seeds.read_bytes(output/'receipt.json')
+    need(plan.encoded(plan.decode(raw)) == plan.encoded(result), 'retained workflow receipt changed')
+    check_api_pages(output, result['apiInventorySha256'])
+    return h.digest(raw)
+
+
 def collect(index,output,get=github):
     return collect_declared(index,output,get,inspect_index,SCHEMA)
 
@@ -197,7 +216,7 @@ def collect_declared(index,output,get,inspect,schema):
     def fetch(path,file):
         nonlocal total_bytes
         raw=get(path);need(type(raw) is bytes and 0<len(raw)<=MAX_RESPONSE,'workflow cohort bounded API bytes')
-        total_bytes+=len(raw);need(total_bytes<=512*1024*1024,'workflow cohort observation byte bound')
+        total_bytes+=len(raw);need(total_bytes<=MAX_API_BYTES,'workflow cohort observation byte bound')
         target=output/file;target.parent.mkdir(parents=True,exist_ok=True)
         with target.open('xb') as stream:stream.write(raw)
         inventory[file]=dict(endpoint=path,sha256=h.digest(raw),bytes=len(raw))
@@ -263,8 +282,10 @@ def collect_declared(index,output,get,inspect,schema):
             current=fetch('actions/runs/'+ctx['run'],'api/'+name+'/final.json');run_identity(current,ctx,int(ctx['attempt']))
             need(selected_signature(current)==selected_signature(latest[name]),'workflow cohort later rerun/state change')
         need(inspect(index)==inspected,'workflow cohort input/source changed')
+        inventory_digest = h.digest(plan.encoded(inventory))
+        check_api_pages(output, inventory_digest)
         receipt.update(status='PARTIAL',source=source_sha,indexSha256=h.digest(raw),contractsSha256=h.digest(plan.encoded(expected)),
-            apiInventorySha256=h.digest(plan.encoded(inventory)),workflowExecutionAttested=True,subsets=len(expected),
+            apiInventorySha256=inventory_digest,workflowExecutionAttested=True,subsets=len(expected),
             observationsSha256=h.digest(plan.encoded(observations)),
             selectedJobs=sum(len(v['jobs']) for v in expected.values()),priorAttempts=prior_count,
             priorAttemptsRequireReview=prior_count>0,failedOriginalsReplayed=False,

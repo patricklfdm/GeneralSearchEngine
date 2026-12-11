@@ -47,8 +47,13 @@ job IDs and attempt identity must agree. Missing historical attempts, partial
 reruns that reuse old jobs, truncated pages or changing run state reject.
 
 All raw JSON responses are written exclusively to a new output directory before
-semantic interpretation. An API inventory binds endpoint, hash and size. Failed
-or cancelled selected attempts are retained and then rejected. A missing API
+semantic interpretation. An API inventory binds endpoint, hash and size. Each
+collector reads the stored response pages back against that inventory before
+returning. At the end of attested replay the entry repeats the check for both
+history observations and both supplemental observations. It also checks each
+saved receipt against the result returned by that collector. This catches a
+missing or changed local response even if the later GitHub query succeeds.
+Failed or cancelled selected attempts are retained and then rejected. A missing API
 permission or network failure leaves a FAIL receipt and all fetched observations;
 it never becomes a workflow success. Earlier failures and cancellations remain
 listed even when the selected complete attempt succeeds. `priorAttemptsRequireReview`
@@ -156,7 +161,8 @@ The observer checked 559 selected jobs from 16 completed workflows. The sample
 covered the twelve ordinary and four supplemental workflows across eight source
 commits. It retained both attempts of the maximum-image run, including the
 failed first attempt. The 242-job joining-process and 106-job REMOVE runs exercised
-multi-page collection. Each run was checked individually against its committed
+multi-page collection. A later readback matched all 85 retained API responses
+to the inventories from those 16 observations. Each run was checked individually against its committed
 workflow and the exact selected job and step contract. Those contracts also
 matched the frozen `072b6286` definitions. Run IDs, commits, response inventory
 hashes and initial failures are in the [historical observation index](phase3-evidence/historical-workflow-observations-20261210.json).

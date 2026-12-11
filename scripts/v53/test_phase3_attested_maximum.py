@@ -13,6 +13,17 @@ from . import phase3_attested_cohort as c
 from . import test_maximum_resource_attested as maximum_fixture
 
 
+def write_observed_page(output, value):
+    page = output/'api'/'sample'/'attempt-1'/'jobs-1.json'
+    page.parent.mkdir(parents=True)
+    raw = b'{"jobs": []}'
+    page.write_bytes(raw)
+    records = {page.relative_to(output).as_posix(): dict(endpoint='actions/runs/100/attempts/1/jobs?per_page=100&page=1',
+                                                        sha256=c.h.digest(raw), bytes=len(raw))}
+    c.h.save(output/'api-inventory.json', records)
+    value['apiInventorySha256'] = c.h.digest(c.seeds.plan.encoded(records))
+
+
 def workflow_index(owner, source, first_run):
     return dict(schema=owner.INDEX_SCHEMA, source=source, cohorts={
         name: dict(kind='github', repository=c.workflows.REPOSITORY, source=source, ref=adapter.BRANCH,
@@ -70,6 +81,7 @@ class Phase3AttestedMaximumTest(unittest.TestCase):
             indexSha256=c.h.digest(index.read_bytes()),
             contractsSha256='1'*64,observationsSha256='2'*64,selectedJobs=544 if index==self.index else 15,
             priorAttempts=0,priorAttemptsRequireReview=False,cohorts={})
+        write_observed_page(output,value)
         c.h.save(output/'receipt.json',value);return value
 
     def inspect(self,*args):
@@ -221,6 +233,18 @@ class Phase3AttestedMaximumTest(unittest.TestCase):
             self.assertTrue((self.output/'maximum/binding-before/receipt.json').is_file())
             self.assertFalse((self.output/'maximum/replay').exists())
             setattr(self,field,None)
+
+    def test_replay_cannot_accept_changed_retained_workflow_observations(self):
+        for name in ('workflow-before','resource-workflow-before'):
+            for file, payload in [('api/sample/attempt-1/jobs-1.json',b'{"jobs": 12}'),
+                                  ('receipt.json',b'{"status":"FAIL"}'), ('api-inventory.json',b'{}')]:
+                with self.subTest(stage=name,file=file):
+                    self.calls.clear()
+                    self.fixture.calls.clear()
+                    self.history_change=lambda: (self.output/name/file).write_bytes(payload)
+                    with self.assertRaisesRegex(ValueError,'retained workflow'):
+                        self.run_gate()
+                    self.assertEqual('FAIL',c.seeds.read(self.output/'receipt.json')['status'])
 
     def test_maximum_attempt_change_during_old_histories_rejects_whole_cohort(self):
         self.history_change=lambda:self.fixture.fixture.api['actions/runs/100'].update(run_attempt=3)

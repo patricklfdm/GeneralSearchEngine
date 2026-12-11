@@ -153,6 +153,9 @@ def run(index,seed_inputs,inputs,output,get=maximum.artifacts.github,*,resource_
         resource_artifacts.unchanged(resource_execution_index,resource_index,resource_inputs,resource_bundles,output/'resource-bindings',bound)
         need(seeds.read_bytes(index)==raw and seeds.read_bytes(maximum_index)==maximum_raw,'attested cohort index changed')
         need(seeds.read(output/'maximum/receipt.json')==maximum_result,'attested cohort maximum receipt changed')
+        workflow_hashes = {name: workflows.check_retained(output/name, observation) for name, observation in (
+            ('workflow-before', first), ('workflow-after', last), ('resource-workflow-before', resource_first),
+            ('resource-workflow-after', resource_last))}
         receipt.update(status='PARTIAL',source=first['source'],indexSha256=first['indexSha256'],
             capacitySha256=seeds.shared.tc.file_hash(output/'capacity.json'),
             workflowExecutionAttested=True,allDeclaredHistoriesReplayed=True,historiesReplayed=original['historiesReplayed'],
@@ -165,8 +168,8 @@ def run(index,seed_inputs,inputs,output,get=maximum.artifacts.github,*,resource_
             maximumComponentOriginalsReplayed=True,maximumWorkflowExecutionAttested=True,maximumArtifactsBound=True,
             maximumHistories=maximum_result['wholeHistories'],maximumJobs=6,maximumPriorAttempts=maximum_result['priorAttempts'],
             maximumIndexSha256=maximum_result['indexSha256'],
-            receipts={name:seeds.shared.tc.file_hash(output/name/'receipt.json') for name in ('workflow-before','histories','resources','workflow-after',
-                'resource-workflow-before','resource-bindings','resource-workflow-after','maximum')},
+            receipts=workflow_hashes | {name:seeds.shared.tc.file_hash(output/name/'receipt.json')
+                for name in ('histories','resources','resource-bindings','maximum')},
             acceptanceAuthority='twelve workflow subsets, five supplemental and two maximum originals bound and replayed around exact-attempt observations; combined resource/coverage closure and failed-attempt review remain separate')
     except BaseException as error:
         receipt['failure']=dict(type=type(error).__name__,message=str(error));raise
