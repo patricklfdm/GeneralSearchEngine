@@ -782,3 +782,23 @@ on node 2, 531 s on node 3 and 481 s on node 6. The archived prefix ends
 during PROOF. FINAL publication, the stable barrier, cold reopen and
 independent replay require later evidence.
 [Original frame hashes, timings and archive](phase3-evidence/maximum-final-accept-48751825853.json)
+
+### Published FINAL and stable cold reopen on December 11
+
+In the same original, node 1 published FINAL at cut 10 after receiving
+ACCEPT, PROOF, APPLY and PUBLISH acknowledgements from nodes 2, 3 and 6.
+The next selection used that exact published entry as its predecessor.
+Nodes 1, 2 and 6 formed the new stable majority and published BARRIER at
+cut 11. Node 6 then closed and reopened its owner. Its on-disk selector
+identified a generation with the same cut, catalog and application as the
+leader's publication. Reading the selected image and the original bootstrap
+image produced the same SHA-256 over 67,108,832 bytes each.
+
+The native JUnit test passed in 35,405 seconds. A separate offline recovery
+restored all 5,715 tracked source files from this attempt's GitHub seed and
+read the 39,352 recorded events from D. It reproduced both published cuts.
+Removing any one of the three remote FINAL votes, omitting the cold open,
+or substituting a different cut in a consistently rehashed cold generation
+caused rejection. The hosted workflow still requires the complete original
+artifact and its independent 150-case negative verification.
+[Original test, selectors, image hashes and offline recovery receipts](phase3-evidence/maximum-native-stable-cold-48751825853.json)

@@ -1,0 +1,168 @@
+{
+  "scope": "maximum native original through stable cold reopen",
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "run": "48751825853",
+  "attempt": "1",
+  "originalDirectory": "run-19990933-9d9d-4359-91fa-35b039a2c82d",
+  "checkedAtUtc": "2026-12-11T19:05:34.767041+00:00",
+  "seedManifestSha256": "1efd54ce57d59fd263cb8ed144d7ddbb17af2769d446ba3dc5692ff0d6fde0bc",
+  "junit": {
+    "suite": {
+      "name": "io.github.patricklfdm.generalsearch.replication.V53MaximumNativeQualification",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "35405.33"
+    },
+    "method": "maximumImageCompletesRequiredFourReplacement",
+    "testcaseSeconds": "35405.297",
+    "sha256": "087bf3b65dc38fc13513ab40f18ed0eef77dd61b3a3a02990db401c947ed7a4d"
+  },
+  "slots": [
+    {
+      "ballotCounter": 8,
+      "beganAt": 32195,
+      "certificate": "da812e38d57315639b363210701f035d5ac047fde619c00e9e95920bd7d94bb8",
+      "entry": "2a8c6c4ff490b852f1dca43a87ba78e27bec3a735b6695c1aa8502a7530583bf",
+      "index": 10,
+      "publishedAt": 35709,
+      "selectedAt": 32194,
+      "selectedFrom": "62ae9c98e51ac0dd2f2efe74bee16d2fb22ef568323aab300a5e6e729477355f",
+      "selection": "555051fc2060af5bbc876391ba264aa09f6cfa503a5c1768ee7c27dd2d53c287",
+      "voters": [
+        "node-1",
+        "node-2",
+        "node-3",
+        "node-6"
+      ],
+      "remoteAcknowledgements": {
+        "ACCEPT": {
+          "node-6": 1,
+          "node-2": 1,
+          "node-3": 1
+        },
+        "PROOF": {
+          "node-6": 1,
+          "node-3": 1,
+          "node-2": 1
+        },
+        "APPLY": {
+          "node-6": 1,
+          "node-3": 1,
+          "node-2": 1
+        },
+        "PUBLISH": {
+          "node-2": 1,
+          "node-3": 1,
+          "node-6": 1
+        }
+      }
+    },
+    {
+      "ballotCounter": 9,
+      "beganAt": 37301,
+      "certificate": "eccab9d5cb2a549fbf6a38c958ddd9ff3b811af4dd590dba5dcee38d5fc46e90",
+      "entry": "84921c22f8eed6463ff8bad5eed192a6dcca988b9532a27e9398e6e75cd0b7e9",
+      "index": 11,
+      "publishedAt": 39316,
+      "selectedAt": 37300,
+      "selectedFrom": "2a8c6c4ff490b852f1dca43a87ba78e27bec3a735b6695c1aa8502a7530583bf",
+      "selection": "fa1e8c1418540bbebd77cba7c88cc2731d42764d2244cf7be88d0f2a0b7e4d2b",
+      "voters": [
+        "node-1",
+        "node-2",
+        "node-6"
+      ],
+      "remoteAcknowledgements": {
+        "ACCEPT": {
+          "node-2": 1,
+          "node-6": 1
+        },
+        "PROOF": {
+          "node-6": 1,
+          "node-2": 1
+        },
+        "APPLY": {
+          "node-6": 1,
+          "node-2": 1
+        },
+        "PUBLISH": {
+          "node-2": 1,
+          "node-6": 1
+        }
+      }
+    }
+  ],
+  "coldCallbacks": [
+    "FIXTURE_OPEN_RETURNED",
+    "FIXTURE_CLOSE_RETURNED"
+  ],
+  "image": {
+    "coldApplication": {
+      "bytes": 67108832,
+      "sha256": "00c4e3a425872f7f7167f4366f1f1b34499443dcf481667ca212171e1dd5f181"
+    },
+    "generationSha256": "229eb14739fd380f3902242155f46bff85d5b8b825e7ce19a0fae77c203f9465",
+    "originalBootstrap": {
+      "bytes": 67108832,
+      "sha256": "00c4e3a425872f7f7167f4366f1f1b34499443dcf481667ca212171e1dd5f181"
+    },
+    "selectedGeneration": "a",
+    "selectorSha256": "eaf79acadcef46012ee9ae50ca164c1ca5f4d0104648011cefb48e15cc053510"
+  },
+  "archive": {
+    "directory": "v53-maximum-native-48751825853-1",
+    "filename": "stable-cold-prefix.zip",
+    "bytes": 1590910,
+    "sha256": "76c3713a113e01452a1a7cb8fa50aa3a9f8dfa88eb9eefdb0757c2a67f5cf9aa",
+    "finalRestore": "restore_published_final.py",
+    "coldRestore": "restore_stable.py"
+  },
+  "offlineFinal": {
+    "attempt": 1,
+    "checkpointZipSha256": "af6dc14eb65db53b78e2992664a53b5be49e8adc1f3d74b3c7628b487952d2dc",
+    "eventsSha256": "40784ac749ee3da3cb7b755c183ab38de972b02d70c8fe5d1e8cbc564e70a1d9",
+    "filesRestored": 5715,
+    "finalCertificate": "da812e38d57315639b363210701f035d5ac047fde619c00e9e95920bd7d94bb8",
+    "finalEntry": "2a8c6c4ff490b852f1dca43a87ba78e27bec3a735b6695c1aa8502a7530583bf",
+    "fullGroupQualified": false,
+    "importedFrozenModules": 39,
+    "missingVoteChecks": 3,
+    "offlineNetworkInterfaces": [
+      "lo"
+    ],
+    "restoreDriverSha256": "da501021494dba07d56e97ff06f2001e2d08516a1a941d75be38dd56e25e6c0a",
+    "rows": 35871,
+    "run": 48751825853,
+    "seedZipSha256": "1cb0f13789e1c9b21e25f234da82f86269f47b3f2ede32f8574b1d5b137e340e",
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "verifiedVotes": 3
+  },
+  "offlineStable": {
+    "attempt": 1,
+    "coldCallbacks": [
+      "FIXTURE_OPEN_RETURNED",
+      "FIXTURE_CLOSE_RETURNED"
+    ],
+    "coldGenerationSha256": "229eb14739fd380f3902242155f46bff85d5b8b825e7ce19a0fae77c203f9465",
+    "driverSha256": "62413ba766ed866e0f6762de81e19899bb4ceae7cd84e29fc52ca4606d65c274",
+    "eventsSha256": "19ea07de7bd2f941534b5baeef04e72c946b5df2473b2e1b892190ac9233bebb",
+    "mutationChecks": 2,
+    "offlineNetworkInterfaces": [
+      "lo"
+    ],
+    "rawEventCount": 39352,
+    "run": 48751825853,
+    "slotPublications": [
+      35709,
+      39316
+    ],
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "sourceFiles": 5715,
+    "stableArchiveSha256": "76c3713a113e01452a1a7cb8fa50aa3a9f8dfa88eb9eefdb0757c2a67f5cf9aa",
+    "wholeRunQualified": false
+  },
+  "wholeWorkflowQualified": false,
+  "phase3Complete": false
+}
