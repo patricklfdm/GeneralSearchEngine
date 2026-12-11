@@ -163,3 +163,24 @@ the same latest-run endpoint must still match exactly. The normalized
 observations bind both timestamps across independent physical replay. The
 historical check inspected API records only. Final-source collection and
 physical replay of every original remain outstanding.
+
+### December 11 historical attempts
+
+Across the 18 workflows declared at `7bcd1141`, GitHub listed 71 runs
+created through 11:39 UTC on December 11. Their 74 attempts included 21
+successes across 12 commits, 52 failures and one active maximum-native
+execution. Sixteen workflows had at least one successful attempt. Maximum
+native had eleven earlier failures and maximum queue had no listed run.
+[Counts and failed run/attempt IDs by workflow](phase3-evidence/hosted-attempt-census-20261211.json)
+
+The 52 failed attempts contained 1,672 jobs, including 321 failed jobs and
+35 cancellations. Each failed attempt's run ID has a reference in the
+existing Phase 3 documentation. The one failed job with no reported steps
+was joining-process group 047. GitHub recorded loss of communication with
+its runner. [Original job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/42716178947/job/129498753408)
+
+The archive retains the paginated run listings, individual attempt records,
+job and step records for the failures, and the runner-loss annotation. It
+preserves the first attempts of the two runs that succeeded on attempt two.
+The disposition of each failure still requires its original diagnostics and
+the applicable correction or acceptance evidence.

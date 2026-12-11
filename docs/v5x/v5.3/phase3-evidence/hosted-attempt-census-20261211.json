@@ -1,0 +1,221 @@
+{
+  "schema": "gse-v53-historical-attempt-census-v1",
+  "workflowCatalogueSource": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "documentReferenceSource": "2e4d40a3d8bf37a98dd21842cdb113466455d831",
+  "createdOnOrBeforeUtc": "2026-12-11T11:39:10Z",
+  "lastFetchUtc": "2026-12-11T11:47:46.862902+00:00",
+  "scope": "Visible GitHub runs of the 18 catalogued workflows. Job and step detail collected for all unsuccessful terminal attempts.",
+  "totals": {
+    "runs": 71,
+    "attempts": 74,
+    "nonSuccess": 52,
+    "jobsInNonSuccess": 1672,
+    "jobsWithNonSuccessConclusion": 356,
+    "jobsWithoutFailedStep": 1,
+    "zeroJobAttempts": 0,
+    "activeAtObservation": 1
+  },
+  "jobsAcrossFailedAttempts": {
+    "success": 1311,
+    "failure": 321,
+    "skipped": 5,
+    "cancelled": 35
+  },
+  "distinctSuccessfulSourceCount": 12,
+  "attemptsWithoutPriorRunReference": [],
+  "families": {
+    "histories/profiles": {
+      "runs": 7,
+      "success": 1,
+      "failedAttempts": [
+        "42588017751/1",
+        "42573542558/1",
+        "42556901240/1",
+        "42470755638/1",
+        "42470755638/2",
+        "42463390918/1",
+        "42418110516/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/joining-reply-loss": {
+      "runs": 2,
+      "success": 1,
+      "failedAttempts": [
+        "42716178511/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/remove-process": {
+      "runs": 1,
+      "success": 1,
+      "failedAttempts": [],
+      "nonterminalAttempts": []
+    },
+    "histories/node-renames": {
+      "runs": 3,
+      "success": 1,
+      "failedAttempts": [
+        "43123631252/1",
+        "42716178254/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/joining-process": {
+      "runs": 5,
+      "success": 1,
+      "failedAttempts": [
+        "43491014287/1",
+        "43350565983/1",
+        "43123587436/1",
+        "42716178947/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/learner-histories": {
+      "runs": 4,
+      "success": 1,
+      "failedAttempts": [
+        "43803439571/1",
+        "43123639693/1",
+        "42716179123/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/transfer-histories": {
+      "runs": 1,
+      "success": 1,
+      "failedAttempts": [],
+      "nonterminalAttempts": []
+    },
+    "histories/round-histories": {
+      "runs": 2,
+      "success": 1,
+      "failedAttempts": [
+        "42716180030/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/carried-data-histories": {
+      "runs": 5,
+      "success": 1,
+      "failedAttempts": [
+        "43491014195/1",
+        "43350565916/1",
+        "43123653230/1",
+        "42716180961/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/carried-transition-histories": {
+      "runs": 6,
+      "success": 2,
+      "failedAttempts": [
+        "43582470562/1",
+        "43350566407/1",
+        "43123661360/1",
+        "42716180316/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/automatic-histories": {
+      "runs": 8,
+      "success": 1,
+      "failedAttempts": [
+        "43691550635/1",
+        "43653110445/1",
+        "43582470309/1",
+        "43491013915/1",
+        "43350565615/1",
+        "43123668648/1",
+        "42716179899/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "histories/joint-floor-process": {
+      "runs": 5,
+      "success": 2,
+      "failedAttempts": [
+        "43350566525/1",
+        "43123675932/1",
+        "42716180666/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "resources/required-four": {
+      "runs": 7,
+      "success": 4,
+      "failedAttempts": [
+        "42588017493/1",
+        "42470755416/1",
+        "42463390938/1",
+        "42418110955/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "resources/maximum-image": {
+      "runs": 1,
+      "success": 1,
+      "failedAttempts": [
+        "43876770063/1"
+      ],
+      "nonterminalAttempts": []
+    },
+    "resources/capacity-completion": {
+      "runs": 1,
+      "success": 1,
+      "failedAttempts": [],
+      "nonterminalAttempts": []
+    },
+    "resources/queue-resources": {
+      "runs": 1,
+      "success": 1,
+      "failedAttempts": [],
+      "nonterminalAttempts": []
+    },
+    "maximum/maximum-native": {
+      "runs": 12,
+      "success": 0,
+      "failedAttempts": [
+        "48704558444/1",
+        "48672911572/1",
+        "48611461841/1",
+        "48536120085/1",
+        "44854501978/1",
+        "44725829368/1",
+        "44624736872/1",
+        "44531213031/1",
+        "44487786088/1",
+        "44203209993/1",
+        "44191186582/1"
+      ],
+      "nonterminalAttempts": [
+        "48751825853/1"
+      ]
+    },
+    "maximum/maximum-queue": {
+      "runs": 0,
+      "success": 0,
+      "failedAttempts": [],
+      "nonterminalAttempts": []
+    }
+  },
+  "failedJobWithoutReportedSteps": {
+    "run": 42716178947,
+    "attempt": 1,
+    "job": 129498753408,
+    "annotationSha256": "a1ee556604416954f1213451a8c55cd29edd23a57a78bb0def11b1f16e505ecc"
+  },
+  "apiRunAndJobResponses": 152,
+  "normalizedInventorySha256": "f756c5458316c4821d545bd2dd95bfd1e98f68e1017f7db020dd07c9d23c8ad6",
+  "reviewSha256": "fc580fe0a470f3de71800eb431fb7fbaad8697cba9a0b4c80b8efdb9fad400cc",
+  "archive": {
+    "directory": "v53-phase3-attempt-inventory-20261211",
+    "name": "api-attempts.tar.gz",
+    "bytes": 337090,
+    "files": 158,
+    "sha256": "5ebf334fc773364ec75a81e305d60da6fbade3b72d4c4aca711410de2eba4742"
+  },
+  "priorFailuresResolved": false,
+  "phase3Complete": false
+}
