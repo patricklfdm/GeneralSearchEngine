@@ -1,0 +1,142 @@
+{
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "run": "48751825853",
+  "attempt": "1",
+  "runDirectory": "run-19990933-9d9d-4359-91fa-35b039a2c82d",
+  "observedAtUtc": "2026-12-11T18:04:36.609817+00:00",
+  "seedManifestSha256": "1efd54ce57d59fd263cb8ed144d7ddbb17af2769d446ba3dc5692ff0d6fde0bc",
+  "scope": "live-maximum-native-final-accept",
+  "eventPrefix": {
+    "bytes": 11091649,
+    "sha256": "2ea34669751a1c18673b661663b4ca85d635a37b363ce238d5d5b04c922a9cad",
+    "completeEvents": 34383
+  },
+  "final": {
+    "finalObserved": true,
+    "index": 10,
+    "entrySha256": "2a8c6c4ff490b852f1dca43a87ba78e27bec3a735b6695c1aa8502a7530583bf",
+    "slotBegin": 32195,
+    "sendCount": {
+      "node-3": 2,
+      "node-2": 2,
+      "node-6": 2
+    },
+    "readCount": {
+      "node-3": 2,
+      "node-2": 2,
+      "node-6": 2
+    },
+    "ackCount": {
+      "node-3": 1,
+      "node-6": 1,
+      "node-2": 1
+    },
+    "acks": [
+      {
+        "peer": "node-3",
+        "send": 33578,
+        "requestRead": 33583,
+        "responseWrite": 34278,
+        "leaderRead": 34279,
+        "request": "afb49f461444ac6c4bd574e8ba77c6676298f259c377b64ec40969079f1b2564",
+        "ack": "b75fe3915c3d3da30914a6d5991bdec01e54c4ff089d280dae74ee41b3074cab"
+      },
+      {
+        "peer": "node-6",
+        "send": 33591,
+        "requestRead": 33595,
+        "responseWrite": 34123,
+        "leaderRead": 34124,
+        "request": "6a135934d2efab9695dcae057307f413edf803e5590571f91c5c166919c8a1cc",
+        "ack": "0523a207f33335963f0871eb3f279eb7eff9aa70030bd6bb3c994a009470fb59"
+      },
+      {
+        "peer": "node-2",
+        "send": 33593,
+        "requestRead": 33599,
+        "responseWrite": 34266,
+        "leaderRead": 34267,
+        "request": "2d6d43aa0fd9994f0c021460a4ed0a35339560d9ce358a5354e1936bb055cbf3",
+        "ack": "615d33e61a7bb78aae725bd189f08d278bbf639dfcea9cad963a67038c963d59"
+      }
+    ],
+    "proofSendOrdinals": [
+      34327,
+      34329,
+      34330
+    ],
+    "slotCompleteOrdinals": []
+  },
+  "proofSha256": "0123bd282bb03370c3a65da96f9149bd25f89c8ea1f04da61aef530c29ebc631",
+  "recipientTimings": {
+    "node-3": {
+      "requestReadElapsedSeconds": [
+        31279,
+        31580
+      ],
+      "responseWriteElapsedSeconds": [
+        31810,
+        31810
+      ],
+      "firstRequestReadToFirstResponseWriteSeconds": 531
+    },
+    "node-6": {
+      "requestReadElapsedSeconds": [
+        31281,
+        31581
+      ],
+      "responseWriteElapsedSeconds": [
+        31762,
+        31763
+      ],
+      "firstRequestReadToFirstResponseWriteSeconds": 481
+    },
+    "node-2": {
+      "requestReadElapsedSeconds": [
+        31280,
+        31582
+      ],
+      "responseWriteElapsedSeconds": [
+        31807,
+        31807
+      ],
+      "firstRequestReadToFirstResponseWriteSeconds": 527
+    }
+  },
+  "timeBasis": "same JVM elapsed seconds rounded down; first recipient read to first recipient response write; excludes caller transit",
+  "removedLeaderReadChecks": 3,
+  "ioSampleScope": "same JVM and whole work device; observational only",
+  "ioSample": {
+    "elapsedSeconds": 60.002375033,
+    "jvm": {
+      "userTicks": 7969,
+      "systemTicks": 4745,
+      "rchar": 131359893247,
+      "wchar": 350107,
+      "syscr": 2097315,
+      "syscw": 1138,
+      "read_bytes": 0,
+      "write_bytes": 344064
+    },
+    "workDevice": {
+      "reads": 0,
+      "sectorsRead": 0,
+      "readMillis": 0,
+      "writes": 107,
+      "sectorsWritten": 2352,
+      "writeMillis": 125,
+      "busyMillis": 45,
+      "flushes": 18,
+      "flushMillis": 2
+    }
+  },
+  "maximumNativeQualified": false,
+  "phase3Complete": false,
+  "archive": {
+    "directory": "v53-maximum-native-48751825853-1",
+    "name": "final-accept-20261211T180436Z.zip",
+    "bytes": 1818149,
+    "sha256": "cc71e0f0fe021a606530876495ea8e6222306bebb554411f9e79c5e57fc7f79e",
+    "readbackFiles": 7
+  }
+}

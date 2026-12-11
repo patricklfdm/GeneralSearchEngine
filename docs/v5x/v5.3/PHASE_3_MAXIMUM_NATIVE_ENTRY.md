@@ -772,3 +772,13 @@ rejected all 149 prescribed evidence mutations. The D-drive archive passed
 readback of all 17,053 entries. Maximum-image qualification still requires
 the native run and its own independent replay.
 [Slot receipts, seed pins and archive digest](phase3-evidence/small-backup-control-7bcd1141.json)
+
+At 18:04 UTC on December 11, the maximum-image original in
+`48751825853/1` crossed the failure point from `44854501978/1`. Each of
+nodes 2, 3 and 6 read two FINAL ACCEPT requests. The leader received one
+matching ACK from each and sent the resulting PROOF to all three. From
+the first receiver read to the first response write, the JVM reported 527 s
+on node 2, 531 s on node 3 and 481 s on node 6. The archived prefix ends
+during PROOF. FINAL publication, the stable barrier, cold reopen and
+independent replay require later evidence.
+[Original frame hashes, timings and archive](phase3-evidence/maximum-final-accept-48751825853.json)
