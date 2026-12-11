@@ -1,0 +1,140 @@
+{
+  "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "paidSeedBuild": "e0546a839f4e8a9458a88fdc239d8e04c3a9c0b3ab44e31589c5119b72cab30c",
+  "sourceRun": 44854501978,
+  "inputInventorySha256": "c296745de20669a7e98ae01cd5d5e1614287770a6e42b5e9df7c0f007b3c08f5",
+  "inputFiles": 148,
+  "scope": "local concurrent old-voter FINAL receivers with physical generation maintenance inside the incoming TCP window",
+  "archiveDirectory": "v53-maximum-native-48704558444-1",
+  "guestEventLogSha256": "a7fed671121bf0ff490152bcd4ab63377cabd4e85ab0cc65930e36af9e1fcf41",
+  "originalVoteSha256": "21acfc3a6b2f0eedf1b94c2e96603fad6f9b53d17d9b6dc5c85ffb62627ae0e3",
+  "cutBefore": 9,
+  "entryIndex": 10,
+  "entryKind": "FINAL",
+  "rpcSeconds": 300,
+  "maxAttempts": 3,
+  "localCpuIds": [
+    12,
+    14
+  ],
+  "localMaxHeapGiB": 3,
+  "java": "21.0.12+8",
+  "network": "private loopback",
+  "profiles": {
+    "default": {
+      "voters": {
+        "node-2": {
+          "sendToAckMs": 172636,
+          "maintenanceMs": 153911,
+          "maintenanceTransferReplies": 0,
+          "request": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+          "response": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+          "voterReceipt": "2e4b5aeb394f6506b4379ac78b000d84038e2feec67b651157caf642b8007582",
+          "attempts": [
+            {
+              "sendOffsetMs": 0,
+              "socketElapsedMs": 172636,
+              "outcome": "ACCEPT_ACK"
+            }
+          ]
+        },
+        "node-3": {
+          "sendToAckMs": 170139,
+          "maintenanceMs": 151776,
+          "maintenanceTransferReplies": 0,
+          "request": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+          "response": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a",
+          "voterReceipt": "9276dca3d77dfc2e9c70085d379589a245466bf3b44040b2e556a51f3e72d7a4",
+          "attempts": [
+            {
+              "sendOffsetMs": 0,
+              "socketElapsedMs": 170139,
+              "outcome": "ACCEPT_ACK"
+            }
+          ]
+        }
+      },
+      "coldResponsesVerified": true,
+      "originalPoolsClosed": true,
+      "ackAlterationsRejected": 6,
+      "maintenanceTimingAlterationsRejected": 2,
+      "physicalEventLogSha256": "c9cc5185178dcb6203272a126e7d5930eae604c9b09f355ae372821062afa619",
+      "processReceiptSha256": "88a487b2a6b52b395b0e35df70ff515db76b839662dd265313778440d71293a8",
+      "archive": {
+        "name": "local-final-receiver.zip",
+        "sha256": "4f0be298d94a25b524a8bfec36bbecd26d13ad1ec7fedc57a69e412a498611fd",
+        "sizeBytes": 31573,
+        "members": 23,
+        "coldReceiptReplayedFromD": true
+      }
+    },
+    "softwareSha256": {
+      "voters": {
+        "node-2": {
+          "sendToAckMs": 901179,
+          "maintenanceMs": 799753,
+          "maintenanceTransferReplies": 0,
+          "request": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+          "response": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+          "voterReceipt": "2e4b5aeb394f6506b4379ac78b000d84038e2feec67b651157caf642b8007582",
+          "attempts": [
+            {
+              "sendOffsetMs": 0,
+              "socketElapsedMs": 299999,
+              "outcome": "DEADLINE"
+            },
+            {
+              "sendOffsetMs": 301610,
+              "socketElapsedMs": 299997,
+              "outcome": "DEADLINE"
+            },
+            {
+              "sendOffsetMs": 818762,
+              "socketElapsedMs": 82417,
+              "outcome": "ACCEPT_ACK"
+            }
+          ]
+        },
+        "node-3": {
+          "sendToAckMs": 900375,
+          "maintenanceMs": 797885,
+          "maintenanceTransferReplies": 0,
+          "request": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+          "response": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a",
+          "voterReceipt": "9276dca3d77dfc2e9c70085d379589a245466bf3b44040b2e556a51f3e72d7a4",
+          "attempts": [
+            {
+              "sendOffsetMs": 0,
+              "socketElapsedMs": 299992,
+              "outcome": "DEADLINE"
+            },
+            {
+              "sendOffsetMs": 301264,
+              "socketElapsedMs": 300001,
+              "outcome": "DEADLINE"
+            },
+            {
+              "sendOffsetMs": 821704,
+              "socketElapsedMs": 78671,
+              "outcome": "ACCEPT_ACK"
+            }
+          ]
+        }
+      },
+      "coldResponsesVerified": true,
+      "originalPoolsClosed": true,
+      "ackAlterationsRejected": 6,
+      "maintenanceTimingAlterationsRejected": 2,
+      "physicalEventLogSha256": "1d0645a11a2ef20b26c06edd5982588659b16283b3b51b8f9ea6772c29bffdb8",
+      "processReceiptSha256": "bf77d43a0ed7c637c016b790243d28af32a10baefd1a5c676c327d54b154af59",
+      "archive": {
+        "name": "local-final-receiver-software-sha.zip",
+        "sha256": "c6a199589d42630046042cf95e75cf8401406e44ff8fdc68f46a91df36f96708",
+        "sizeBytes": 32773,
+        "members": 23,
+        "coldReceiptReplayedFromD": true
+      }
+    }
+  },
+  "fullMaximumOriginalQualified": false
+}

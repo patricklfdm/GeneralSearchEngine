@@ -624,3 +624,31 @@ ACCEPT, PROOF, APPLY and PUBLISH. It also checked the completed cut against the
 original entry and certificate. Five alterations to the paid trace were rejected.
 The complete required-four history and its downloaded resource replay were
 still pending at this observation. [Publication receipt](phase3-evidence/maximum-native-barrier-publication-48704558444.json)
+
+### FINAL receiver maintenance inside the RPC window
+
+Two local TCP replays used 148 files restored from run 44854501978 and its
+original index-10 `FINAL` requests. Both old voters started at the installed
+joint cut 9. Each receiver read its request, ran physical generation
+maintenance, forced its vote and sent the ACK. Both voters ran concurrently
+on two WSL cores with the `be533699` build and a 300-second per-attempt limit.
+
+| JVM SHA-256 mode | Old voter | First send to ACK | Inside maintenance | Successful attempt |
+| --- | --- | ---: | ---: | ---: |
+| Default | node-2 | 172.636 s | 153.911 s | 1 |
+| Default | node-3 | 170.139 s | 151.776 s | 1 |
+| Intrinsic disabled | node-2 | 901.179 s | 799.753 s | 3 |
+| Intrinsic disabled | node-3 | 900.375 s | 797.885 s | 3 |
+
+With the intrinsic disabled, the first two attempts expired at each voter.
+The measured interval from the second deadline to the third socket write was
+217.155 s for node-2 and 220.439 s for node-3. The successful third socket
+exchanges took 82.417 s and 78.671 s respectively. The trace records those
+intervals without identifying what occupied the caller between attempts.
+
+Cold reopen reproduced both ACKs in each profile, and both processes drained
+their transports and released their leases. Independent verification of each
+D-drive archive rejected six altered ACK cases and two altered timings.
+These local measurements cover the retained old-voter receiver paths. The
+full activation queue, node-6 and end-to-end publication of this maximum-size
+FINAL still require the native group. [Source, timings and archive hashes](phase3-evidence/final-receiver-maintenance-be533699.json)
