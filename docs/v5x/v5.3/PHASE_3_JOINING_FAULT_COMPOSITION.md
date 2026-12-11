@@ -116,3 +116,19 @@ process/fault histories, all-seven-profile execution, combined resource bounds,
 complete original-observation coverage and frozen S/N dependency mapping remain
 OPEN. The original composition batch changed no runtime Java, POM, workflow,
 frozen workload, Required check, paid-cloud execution or release behavior.
+
+## Local qualification on 7bcd1141
+
+Three fresh `3-ADD` JVM histories each lost one reply during a learner transfer
+from node 1 to node 4. Each finished on its first execution. For `SOURCE_OFFER`,
+`CHUNK` and `TRANSFER_COMMIT`, the original wire records show the withheld
+reply, a retransmission of the same request and delivery of the matching reply.
+Each history continued through FINAL and cold reopen.
+
+The independent verifier replayed a copy of each original bundle. It rejected
+all 42 fault mutations and 57 of the 63 ballot mutations. The six adoption
+mutations were inapplicable because the originals contained no adoption.
+The local cohort matched the source, compiled classes, toolchain and dependency
+hashes of the seed from cloud run `48751825853`. Its aggregate is `PARTIAL`.
+Hosted workflow attestation and maximum-image qualification remain open.
+[Original identities, wire events, timings and D-drive backup](phase3-evidence/local-joining-reply-loss-7bcd1141.json)

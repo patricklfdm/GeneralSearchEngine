@@ -1,0 +1,132 @@
+{
+  "schema": "gse-v53-local-joining-reply-loss-v1",
+  "context": {
+    "kind": "local",
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "run": "local-three-joining-replies-7bcd1141",
+    "attempt": "1"
+  },
+  "hostedReferenceSeedArtifact": 16504165636,
+  "hostedReferenceRun": "48751825853",
+  "commonPins": {
+    "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "familyReaderSha256": "4820d0a8e1aec2b70dd9a4630f4781e7fddaf8b8a07a7c0410befb4dc06a073c",
+  "aggregateStatus": "PARTIAL",
+  "localQualificationPassed": true,
+  "retryOfOriginals": 0,
+  "wholeHistories": 3,
+  "members": [
+    {
+      "case": "SOURCE_OFFER",
+      "caller": "node-4",
+      "donor": "node-1",
+      "originalArchiveSha256": "23c54f532c5cd6a5592b130eadb8f84f2becf5ca93c0f083f507b0f19dab57e6",
+      "requestSha256": "6acdf23e1f622425ab802ec2e6f2dc79497c186fc907b7e51372c7f307e00cc5",
+      "responseSha256": "4b47023cd06cca6cf0b2088a14437a3284bf5536ad3d18a88434da7d2cb05f7b",
+      "lost": {
+        "sent": 5120,
+        "received": 5121,
+        "offered": 5122,
+        "delivered": null
+      },
+      "recovered": {
+        "sent": 5125,
+        "received": 5126,
+        "offered": 5127,
+        "delivered": 5128
+      },
+      "rejected": 33,
+      "notApplicable": 2,
+      "executionSeconds": 920.901,
+      "verificationSeconds": 311.359
+    },
+    {
+      "case": "CHUNK",
+      "caller": "node-4",
+      "donor": "node-1",
+      "originalArchiveSha256": "21e12864b248f25cf08cffad5a7c1ff2760c2e50af2a19326ca702c458984cb9",
+      "requestSha256": "f3528bc751ee7b561bd87bd02f7c055618f27f6d35e7616691aba0d106fceff5",
+      "responseSha256": "60a70a5f18767975cc2da038df1dc58a55868b09fafea57695025fc67036765d",
+      "lost": {
+        "sent": 5124,
+        "received": 5125,
+        "offered": 5126,
+        "delivered": null
+      },
+      "recovered": {
+        "sent": 5129,
+        "received": 5130,
+        "offered": 5131,
+        "delivered": 5132
+      },
+      "rejected": 33,
+      "notApplicable": 2,
+      "executionSeconds": 1089.343,
+      "verificationSeconds": 327.119
+    },
+    {
+      "case": "TRANSFER_COMMIT",
+      "caller": "node-4",
+      "donor": "node-1",
+      "originalArchiveSha256": "5a49d8547da37b4892d092d85f686e12e6051a5716ec5942399e00615e18ec19",
+      "requestSha256": "5a3f29f6ebadb79d16a283b3636519421ec701ab9a8605766391b814a41a890d",
+      "responseSha256": "3410a24f9f7e1c3fc01e77abdedfbe85d3ea8ae0a552288cfbc7ae35a942b28c",
+      "lost": {
+        "sent": 5128,
+        "received": 5129,
+        "offered": 5130,
+        "delivered": null
+      },
+      "recovered": {
+        "sent": 5133,
+        "received": 5134,
+        "offered": 5135,
+        "delivered": 5136
+      },
+      "rejected": 33,
+      "notApplicable": 2,
+      "executionSeconds": 931.184,
+      "verificationSeconds": 304.501
+    }
+  ],
+  "negativeCounts": {
+    "faultNegativeCases": 42,
+    "ballotNegativeCases": 63,
+    "rejected": 99,
+    "notApplicable": 6
+  },
+  "candidateWitnesses": [
+    {
+      "id": "lost-source-offer",
+      "requirement": "3B-transfer",
+      "cohort": "joining-reply-loss",
+      "unit": "SOURCE_OFFER",
+      "histories": [
+        "SOURCE_OFFER"
+      ],
+      "selector": {
+        "suite": "fault",
+        "case": "missing-completion",
+        "variant": "default"
+      },
+      "condition": "always",
+      "outcome": "REJECTED",
+      "reason": "joining source loss declaration order",
+      "rawArchiveSha256": "23c54f532c5cd6a5592b130eadb8f84f2becf5ca93c0f083f507b0f19dab57e6",
+      "owningReplaySha256": "ea5b051cb40cd79c6b6fe9210cbdfad7151dbce3c4de3485f202dc81608f4955"
+    }
+  ],
+  "backup": {
+    "directory": "v53-three-joining-replies-7bcd1141",
+    "name": "originals-and-replays.zip",
+    "bytes": 128520422,
+    "files": 26,
+    "sha256": "b1db18fd522917c2ebcb89b7448c66620509f0a3f44d7e945f51cf97c564f791"
+  },
+  "workflowExecutionAttested": false,
+  "phase3Complete": false
+}
