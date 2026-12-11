@@ -31,21 +31,31 @@ def adapters():
     return {name:importlib.import_module('.'+row[0],__package__) for name,row in MEMBERS.items()}
 
 
-def inspect(index,inputs):
-    """Validate all producers before spending time on any physical replay."""
-    index,inputs=map(seeds.unlinked,(index,inputs));raw=seeds.read_bytes(index);value=seeds.plan.decode(raw)
+def declared_pins(value):
     need(type(value) is dict and set(value)=={'schema','source','members'} and value['schema']==INDEX_SCHEMA,
          'resource cohort index envelope')
     need(type(value['source']) is str and re.fullmatch('[0-9a-f]{40}',value['source']), 'resource cohort source SHA')
     need(type(value['members']) is dict and set(value['members'])==set(MEMBERS),'resource cohort complete supplemental set')
-    histories.exact_directory(inputs,MEMBERS);source=seeds.checkout_source(value['source']);modules=adapters()
-    common=None;originals={}
-    for name,adapter in modules.items():
+    common=None
+    for name in MEMBERS:
         row=value['members'][name];profile=MEMBERS[name][1]
         need(type(row) is dict and set(row)=={'profile','pins'} and row['profile']==profile,'resource cohort exact full profile: '+name)
-        reader=adapter.check_pins(row['pins']);pins={k:row['pins'][k] for k in COMMON_PINS}
+        need(type(row['pins']) is dict and all(seeds.shared.m.hash_field(row['pins'].get(k)) for k in COMMON_PINS),
+             'resource cohort invalid declared pins: '+name)
+        pins={k:row['pins'][k] for k in COMMON_PINS}
         if common is None:common=pins
         need(pins==common,'resource cohort mixed source/build/tools: '+name)
+    return common
+
+
+def inspect(index,inputs):
+    """Validate all producers before spending time on any physical replay."""
+    index,inputs=map(seeds.unlinked,(index,inputs));raw=seeds.read_bytes(index);value=seeds.plan.decode(raw)
+    common=declared_pins(value)
+    histories.exact_directory(inputs,MEMBERS);source=seeds.checkout_source(value['source']);originals={}
+    for name,adapter in adapters().items():
+        row=value['members'][name];profile=MEMBERS[name][1]
+        reader=adapter.check_pins(row['pins'])
         path=seeds.unlinked(inputs/name);member=adapter.member(path,profile,row['pins'])
         recorded,_=h.read_recorded_source(path)
         need(recorded==source and all(source['files'].get(k)==v for k,v in reader['files'].items()),

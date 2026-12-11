@@ -165,17 +165,19 @@ class HistoryCohortTest(unittest.TestCase):
         self.assertEqual(c.witnesses.prepare()[0], (self.output/'coverage-plan.json').read_bytes())
 
     def test_resource_build_mismatch_stops_before_any_original_replay(self):
-        with redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'differs from supplemental'):
+        with patch.object(c,'raw_inventory') as inventory,redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'differs from supplemental'):
             c.run(self.f.index_path,self.f.inputs,self.inputs,self.root/'resource-mismatch',
                   expected_common={k:'0'*64 for k in ('sourceSha256','buildSha256','toolchainSha256')})
+        inventory.assert_not_called()
         self.assertEqual([],self.verified);self.assertEqual([],self.aggregated)
         self.assertEqual('FAIL',c.seeds.read(self.root/'resource-mismatch/receipt.json')['status'])
 
     def test_matching_resource_source_build_tools_with_different_dependencies_rejects(self):
         seed=c.seeds.read(self.f.data['profiles']/'seed.json')
         common={k:seed[k] for k in c.seeds.COMMON_PINS};common['repositorySha256']='0'*64
-        with redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'differs from supplemental'):
+        with patch.object(c,'raw_inventory') as inventory,redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'differs from supplemental'):
             c.run(self.f.index_path,self.f.inputs,self.inputs,self.root/'resource-dependencies',expected_common=common)
+        inventory.assert_not_called()
         self.assertEqual([],self.verified);self.assertEqual([],self.aggregated)
 
     def test_missing_group_extra_group_and_partial_joining_group_refuse_before_readers(self):

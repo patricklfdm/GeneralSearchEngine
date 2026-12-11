@@ -13,6 +13,7 @@ import unittest
 from unittest.mock import patch
 from . import phase3_workflow_cohort as w
 from . import phase3_attested_cohort as admitted
+from .test_phase3_attested_maximum import write_selection_inputs
 
 
 class Phase3WorkflowCohortTest(unittest.TestCase):
@@ -48,6 +49,10 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
             name:dict(kind='github',repository=w.REPOSITORY,source=self.sha,ref=adapter.BRANCH,event='workflow_dispatch',
                       run=str(i),attempt='1',workflow=adapter.WORKFLOW)
             for i,(name,adapter) in enumerate(admitted.maximum.workflows.adapters().items(),500)}))
+        self.common=dict(sourceSha256='a'*64,buildSha256='b'*64,toolchainSha256='c'*64,repositorySha256='d'*64)
+        write_selection_inputs(self.root,self.index,w.seeds.read(self.maximum_index_path),self.common,self.root/'maximum-bundles')
+        self.resource_hash=w.h.digest((self.root/'resource-index.json').read_bytes())
+        self.supplemental_hash=w.h.digest((self.root/'resource-workflows.json').read_bytes())
         mock=patch.object(w.seeds,'checkout_source',return_value=self.source);mock.start();self.addCleanup(mock.stop)
 
     def get(self,path):
@@ -206,17 +211,17 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
         self.assertEqual(before,(self.output/'receipt.json').read_bytes())
 
     def attested(self,output,get=None,resource_failure=None,observer_failure=None,binding_failure=None,after_change=False):
-        common=dict(sourceSha256='a'*64,buildSha256='b'*64,toolchainSha256='c'*64,repositorySha256='d'*64)
+        common=self.common
         def resources(index,inputs,work,*,expected_common):
             self.assertEqual(common,expected_common);work.mkdir()
             if resource_failure:raise ValueError(resource_failure)
-            result=dict(status='PARTIAL',source=self.sha,indexSha256='f'*64,allSupplementalOriginalsReplayed=True,
+            result=dict(status='PARTIAL',source=self.sha,indexSha256=self.resource_hash,allSupplementalOriginalsReplayed=True,
                 phase3Complete=False,combinedPeakResourcesQualified=False,resourceWorkflowExecutionAttested=False,
                 historicalCapacityPrefixQualified=False)
             w.h.save(work/'receipt.json',result);return result
         def observe(index,work,get):
             if observer_failure:raise ValueError(observer_failure)
-            work.mkdir();result=dict(status='PARTIAL',workflowExecutionAttested=True,source=self.sha,indexSha256='e'*64,
+            work.mkdir();result=dict(status='PARTIAL',workflowExecutionAttested=True,source=self.sha,indexSha256=self.supplemental_hash,
                 contractsSha256='0'*64,observationsSha256='1'*64,selectedJobs=15,priorAttempts=4,
                 priorAttemptsRequireReview=True,cohorts={})
             if after_change and work.name.endswith('after'):result['observationsSha256']='2'*64
@@ -224,7 +229,7 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
         def bind(index,resource_index,inputs,bundles,work):
             if binding_failure:raise ValueError(binding_failure)
             work.mkdir();result=dict(status='PARTIAL',resourceArtifactsBound=True,phase3Complete=False,source=self.sha,
-                executionIndexSha256='e'*64,resourceIndexSha256='f'*64,commonPins=common)
+                executionIndexSha256=self.supplemental_hash,resourceIndexSha256=self.resource_hash,commonPins=common)
             w.h.save(work/'receipt.json',result);return result
         def maximum(index,zips,bundles,work,get,*,expected_common,replay_prerequisites):
             self.assertEqual(common,expected_common)
@@ -237,7 +242,7 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
             w.h.save(work/'receipt.json',result);return result
         # Owning physical replay is covered by its separate suite. This test
         # exercises actual paginated workflow observations around both replays.
-        with patch.object(admitted.resources,'inspect',return_value=dict(source=self.sha,indexSha256='f'*64,commonPins={k:v for k,v in common.items() if k!='repositorySha256'})), \
+        with patch.object(admitted.resources,'inspect',return_value=dict(source=self.sha,indexSha256=self.resource_hash,commonPins={k:v for k,v in common.items() if k!='repositorySha256'})), \
                 patch.object(admitted.resources,'run',side_effect=resources),patch.object(admitted.resources,'unchanged'), \
                 patch.object(admitted.resource_workflows,'collect',side_effect=observe), \
                 patch.object(admitted.resource_artifacts,'bind',side_effect=bind),patch.object(admitted.resource_artifacts,'unchanged'), \
@@ -351,7 +356,7 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
         self.assertFalse((self.root/'original-failed/workflow-after').exists())
 
     def test_post_observation_rechecks_original_archive_and_seed_bytes(self):
-        output=self.root/'histories';output.mkdir();(output/'seeds').mkdir();seed_inputs=self.root/'seeds';seed_inputs.mkdir()
+        output=self.root/'histories';output.mkdir();(output/'seeds').mkdir();seed_inputs=self.root/'retained-seeds';seed_inputs.mkdir()
         bundle=dict(manifestSha256='a'*64,archiveSha256='b'*64)
         for name in self.modules:(seed_inputs/name).mkdir()
         w.h.save(output/'seeds/receipt.json',dict(seeds={n:bundle for n in self.modules}))

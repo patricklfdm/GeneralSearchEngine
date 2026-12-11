@@ -70,10 +70,11 @@ existing group before rejecting that group. It does not retry a failed history.
 
 ## Validation and scope
 
-The entry first inventories every raw archive and checks workflow/context/case
-bindings, regular bounded files, hashes, duplicate JSON keys, and complete group
-membership. The existing seed gate then checks complete Git source, actual
-classes, tools, dependencies and each distinct reader set. Every owner reopens
+The entry first checks all twelve seeds against the checkout, compiled classes,
+tools, dependencies and each owning reader. When the enclosing cohort supplies
+expected pins, a mismatch stops here, before scanning any of the 500 raw archives.
+The raw inventory then checks workflow/context/case bindings, regular bounded
+files, hashes, duplicate JSON keys and complete group membership. Every owner reopens
 its original archive, runs its existing original-first physical/history/network
 checks and exact negative vectors, and verifies original producer/plan bindings.
 The owning aggregate receives a byte-for-byte copy of each locally generated

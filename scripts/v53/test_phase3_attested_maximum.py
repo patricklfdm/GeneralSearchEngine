@@ -13,12 +13,48 @@ from . import phase3_attested_cohort as c
 from . import test_maximum_resource_attested as maximum_fixture
 
 
+def workflow_index(owner, source, first_run):
+    return dict(schema=owner.INDEX_SCHEMA, source=source, cohorts={
+        name: dict(kind='github', repository=c.workflows.REPOSITORY, source=source, ref=adapter.BRANCH,
+                   event='workflow_dispatch', run=str(i), attempt='1', workflow=adapter.WORKFLOW)
+        for i,(name,adapter) in enumerate(owner.adapters().items(), first_run)})
+
+
+def write_selection_inputs(root, history, largest, pins, maximum_bundles):
+    source = history['source']
+    supplemental = workflow_index(c.resource_workflows, source, 800)
+    c.h.save(root/'resource-workflows.json', supplemental)
+    c.h.save(root/'resource-index.json', dict(schema=c.resources.INDEX_SCHEMA, source=source, members={
+        name: dict(profile=row[1], pins={k:pins[k] for k in c.resources.COMMON_PINS})
+        for name,row in c.resources.MEMBERS.items()}))
+
+    def manifest(bundle, adapter, ctx):
+        path = bundle/'manifest.json'
+        if path.exists(): return  # Keep the real packed maximum seeds when supplied by the fixture.
+        bundle.mkdir(parents=True)
+        (bundle/'bundle.tar.gz').write_bytes(b'synthetic archive for mocked readers')
+        c.h.save(path, dict(schema=adapter.SCHEMA, kind='seed', context=ctx, inventory=dict(files={
+            'producer/source.json':pins['sourceSha256'], 'producer/build.json':pins['buildSha256']})))
+
+    for name,adapter in c.seeds.adapters().items():
+        manifest(root/'seeds'/name, adapter, history['cohorts'][name])
+    for name,adapter in c.resource_workflows.adapters().items():
+        ctx = supplemental['cohorts'][name]
+        manifest(root/'resource-bundles'/name/c.resource_workflows.artifact_name(name, ctx, 'seed'), adapter, ctx)
+    for name,adapter in c.maximum.workflows.adapters().items():
+        manifest(maximum_bundles/name/'seed', adapter, largest['cohorts'][name])
+
+
 class Phase3AttestedMaximumTest(unittest.TestCase):
     def setUp(self):
         self.fixture=maximum_fixture.MaximumAttestedTest();self.fixture.setUp();self.addCleanup(self.fixture.doCleanups)
         self.root=self.fixture.root;self.sha=self.fixture.value['source'];self.calls=[];self.counter=0
         self.common={k:c.seeds.read(self.fixture.data['maximum-native']/'seed.json')[k] for k in c.seeds.COMMON_PINS}
-        self.index=self.root/'history-index.json';c.h.save(self.index,{'schema':'synthetic-history-index','source':self.sha})
+        self.index=self.root/'history-index.json';history=workflow_index(c.seeds,self.sha,600)
+        c.h.save(self.index,history)
+        write_selection_inputs(self.root,history,self.fixture.value,self.common,self.fixture.bundles)
+        self.resource_hash=c.h.digest((self.root/'resource-index.json').read_bytes())
+        self.supplemental_hash=c.h.digest((self.root/'resource-workflows.json').read_bytes())
         self.history_error=None;self.resource_error=None;self.history_change=None
         self.stack=ExitStack();self.addCleanup(self.stack.close)
         for module,name,implementation in ((c.workflows,'collect',self.observe),(c.resource_workflows,'collect',self.observe),
@@ -31,17 +67,17 @@ class Phase3AttestedMaximumTest(unittest.TestCase):
     def observe(self,index,output,get):
         output.mkdir();self.calls.append(output.name)
         value=dict(status='PARTIAL',workflowExecutionAttested=True,source=self.sha,
-            indexSha256=c.h.digest(self.index.read_bytes()) if index==self.index else 'e'*64,
+            indexSha256=c.h.digest(index.read_bytes()),
             contractsSha256='1'*64,observationsSha256='2'*64,selectedJobs=544 if index==self.index else 15,
             priorAttempts=0,priorAttemptsRequireReview=False,cohorts={})
         c.h.save(output/'receipt.json',value);return value
 
     def inspect(self,*args):
-        return dict(source=self.sha,indexSha256='f'*64,commonPins={k:self.common[k] for k in c.resources.COMMON_PINS})
+        return dict(source=self.sha,indexSha256=self.resource_hash,commonPins={k:self.common[k] for k in c.resources.COMMON_PINS})
 
     def bind(self,index,resource_index,inputs,bundles,output):
         output.mkdir();value=dict(status='PARTIAL',resourceArtifactsBound=True,phase3Complete=False,source=self.sha,
-            executionIndexSha256='e'*64,resourceIndexSha256='f'*64,commonPins=copy.deepcopy(self.common))
+            executionIndexSha256=self.supplemental_hash,resourceIndexSha256=self.resource_hash,commonPins=copy.deepcopy(self.common))
         c.h.save(output/'receipt.json',value);return value
 
     def histories(self,index,seeds,inputs,output,*,expected_common):
@@ -62,7 +98,7 @@ class Phase3AttestedMaximumTest(unittest.TestCase):
         self.assertEqual([],self.fixture.calls);self.assertEqual(self.common,expected_common)
         self.calls.append('resources');output.mkdir()
         if self.resource_error:raise ValueError(self.resource_error)
-        value=dict(status='PARTIAL',source=self.sha,indexSha256='f'*64,allSupplementalOriginalsReplayed=True,
+        value=dict(status='PARTIAL',source=self.sha,indexSha256=self.resource_hash,allSupplementalOriginalsReplayed=True,
             phase3Complete=False,combinedPeakResourcesQualified=False,resourceWorkflowExecutionAttested=False,
             historicalCapacityPrefixQualified=False)
         c.h.save(output/'receipt.json',value);return value
@@ -141,7 +177,39 @@ class Phase3AttestedMaximumTest(unittest.TestCase):
         for row in value['cohorts'].values():row['source']=value['source']
         c.h.save(self.fixture.index,value)
         with self.assertRaisesRegex(ValueError,'maximum source'):self.run_gate()
-        self.assertEqual([],self.fixture.fixture.calls);self.assertNotIn('histories',self.calls)
+        self.assertEqual([],self.fixture.fixture.calls);self.assertEqual([],self.calls)
+
+    def test_foreign_attempt_or_build_in_any_seed_is_rejected_before_collection(self):
+        paths = sorted((self.root/'seeds').glob('*/manifest.json'))
+        paths += sorted((self.root/'resource-bundles').glob('*/*/manifest.json'))
+        paths += sorted(self.fixture.bundles.glob('*/seed/manifest.json'))
+        self.assertEqual(18,len(paths))
+        with patch.object(c.resources,'inspect') as inspect:
+            for path in paths:
+                raw = path.read_bytes()
+                for mismatch in ('attempt','build'):
+                    value = c.seeds.plan.decode(raw)
+                    if mismatch == 'attempt': value['context']['attempt']='999'
+                    else: value['inventory']['files']['producer/build.json']='0'*64
+                    c.h.save(path,value)
+                    with self.subTest(path=path,mismatch=mismatch), self.assertRaisesRegex(ValueError,'attested cohort seed'):
+                        self.run_gate()
+                    self.assertEqual('FAIL',c.seeds.read(self.output/'receipt.json')['status'])
+                    path.write_bytes(raw)
+        self.assertEqual([],self.calls);self.assertEqual([],self.fixture.fixture.calls);inspect.assert_not_called()
+
+    def test_run_cannot_fill_both_history_and_supplemental_workflow_slots(self):
+        path=self.root/'resource-workflows.json';value=c.seeds.read(path)
+        value['cohorts']['required-four']['run']=c.seeds.read(self.index)['cohorts']['profiles']['run']
+        c.h.save(path,value)
+        with self.assertRaisesRegex(ValueError,'run selected for multiple workflows'):self.run_gate()
+        self.assertEqual([],self.calls);self.assertEqual([],self.fixture.fixture.calls)
+
+    def test_same_source_resource_index_replacement_after_selection_rejects_before_binding(self):
+        with patch.object(c.resources,'inspect',return_value=dict(source=self.sha,indexSha256='0'*64)), \
+                patch.object(c.resource_artifacts,'bind') as bind,self.assertRaisesRegex(ValueError,'resource index changed'):
+            self.run_gate()
+        self.assertEqual(['workflow-before'],self.calls);bind.assert_not_called()
 
     def test_prerequisite_failure_keeps_primary_error_and_prevents_maximum_readers(self):
         for field in ('history_error','resource_error'):

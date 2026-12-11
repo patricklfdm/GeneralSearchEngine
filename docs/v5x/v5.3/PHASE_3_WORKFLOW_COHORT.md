@@ -85,8 +85,14 @@ The maximum pair cannot be omitted or substituted for the five supplemental slot
 All owning workflows, exact attempts and original bundles retain their existing
 contracts; the twelve-subset catalogue and its counts are unchanged.
 
-The entry admits the large host before API calls or hashing original histories,
-observes the history and supplemental workflows, prechecks the supplemental
+After host admission, the entry checks the four local indexes for one source
+and the eighteen selected workflows for distinct run IDs. For each seed it
+checks the manifest against the selected workflow, ref, event, run and attempt,
+and compares the listed source and build hashes with the five supplemental
+members' declarations. These checks need only file metadata and small JSON
+files. A mismatch stops before the first GitHub request or archive scan.
+
+The entry then observes the history and supplemental workflows, prechecks the supplemental
 producers and binds their nine seed/raw bundles. It then observes and binds both
 maximum components and validates their preparation. All source, build, toolchain
 and dependency pins must match across the sets before any physical replay.

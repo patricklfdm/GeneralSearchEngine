@@ -133,8 +133,6 @@ def run(index, seed_inputs, inputs, output, *, expected_common=None):
         witness_bytes, witness_plan = witnesses.prepare(); observed_witnesses = []
         (output/'coverage-plan.json').write_bytes(witness_bytes)
         (output/'index.json').write_bytes(index_raw)
-        original = raw_inventory(inputs, value, modules, catalogs)
-        h.save(output/'raw-inventory.json', original)
         seed_receipt = seeds.run(index, seed_inputs, output/'seeds')
         need(seed_receipt['seedCohortVerified'] is True and seed_receipt['source'] == source_sha and
              seed_receipt['indexSha256'] == h.digest(index_raw), 'history cohort seed provenance')
@@ -142,6 +140,8 @@ def run(index, seed_inputs, inputs, output, *, expected_common=None):
             need(type(expected_common) is dict and set(expected_common) in ({'sourceSha256','buildSha256','toolchainSha256'},set(seeds.COMMON_PINS)) and
                  all(seed_receipt['commonPins'].get(k)==v for k,v in expected_common.items()),
                  'history cohort differs from supplemental source/build/tools')
+        original = raw_inventory(inputs, value, modules, catalogs)
+        h.save(output/'raw-inventory.json', original)
         receipt.update(source=source_sha, indexSha256=h.digest(index_raw),
                        cataloguesSha256=h.digest(plan.encoded(catalogs)),
                        rawInventorySha256=h.digest(plan.encoded(original)), rawArchives=len(original),

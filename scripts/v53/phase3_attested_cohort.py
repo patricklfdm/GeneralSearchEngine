@@ -17,6 +17,42 @@ histories=workflows.histories;seeds=workflows.seeds;need=seeds.need;h=seeds.h
 SCHEMA='gse-v53-phase3-attested-cohort-v4'
 
 
+def check_seed_manifest(bundle, ctx, adapter, pins):
+    """Cheap rejection using the declared inventory. Owning readers still verify the archive."""
+    seeds.bundle_archive(bundle)
+    manifest = seeds.read(bundle/'manifest.json')
+    need(type(manifest) is dict and manifest.get('schema') == adapter.SCHEMA and
+         manifest.get('kind') == 'seed' and manifest.get('context') == ctx,
+         'attested cohort seed selection differs: '+str(bundle))
+    inventory = manifest.get('inventory')
+    files = inventory.get('files') if type(inventory) is dict else None
+    need(type(files) is dict and files.get('producer/source.json') == pins['sourceSha256'] and
+         files.get('producer/build.json') == pins['buildSha256'],
+         'attested cohort seed source/build inventory differs: '+str(bundle))
+
+
+def check_selections(history, resource, supplemental, largest, seed_inputs, resource_bundles, maximum_bundles):
+    history_modules = seeds.adapters()
+    resource_modules = resource_workflows.adapters()
+    maximum_modules = maximum.workflows.adapters()
+    source = seeds.validate_index(history, history_modules)
+    pins = resources.declared_pins(resource)
+    need(resource['source'] == source, 'attested cohort resource source')
+    need(resource_workflows.validate_index(supplemental, resource_modules) == source,
+         'attested cohort supplemental workflow source')
+    need(maximum.workflows.validate_index(largest, maximum_modules) == source, 'attested cohort maximum source')
+    runs = [ctx['run'] for index in (history, supplemental, largest) for ctx in index['cohorts'].values()]
+    need(len(set(runs)) == len(runs), 'attested cohort run selected for multiple workflows')
+    for name, adapter in history_modules.items():
+        check_seed_manifest(seed_inputs/name, history['cohorts'][name], adapter, pins)
+    for name, adapter in resource_modules.items():
+        ctx = supplemental['cohorts'][name]
+        bundle = resource_bundles/name/resource_workflows.artifact_name(name, ctx, 'seed')
+        check_seed_manifest(bundle, ctx, adapter, pins)
+    for name, adapter in maximum_modules.items():
+        check_seed_manifest(maximum_bundles/name/'seed', largest['cohorts'][name], adapter, pins)
+
+
 def unchanged_originals(index,seed_inputs,inputs,output,result):
     value=seeds.read(index);modules=seeds.adapters();catalogs=seeds.plan.catalogues()
     inventory=histories.raw_inventory(inputs,value,modules,catalogs)
@@ -50,21 +86,26 @@ def run(index,seed_inputs,inputs,output,get=maximum.artifacts.github,*,resource_
     try:
         h.save(output/'capacity.json',maximum.capacity(output))
         raw=seeds.read_bytes(index);(output/'index.json').write_bytes(raw)
+        resource_raw=seeds.read_bytes(resource_index)
+        supplemental_raw=seeds.read_bytes(resource_execution_index)
+        maximum_raw=seeds.read_bytes(maximum_index)
+        check_selections(seeds.plan.decode(raw),seeds.plan.decode(resource_raw),seeds.plan.decode(supplemental_raw),
+                         seeds.plan.decode(maximum_raw),seed_inputs,resource_bundles,maximum_bundles)
         first=workflows.collect(index,output/'workflow-before',get)
-        need(first.get('status')=='PARTIAL' and first.get('workflowExecutionAttested') is True,
+        need(first.get('status')=='PARTIAL' and first.get('workflowExecutionAttested') is True and
+             first.get('indexSha256')==h.digest(raw),
              'attested cohort workflow prerequisite')
         resource_before=resources.inspect(resource_index,resource_inputs)
         need(resource_before['source']==first['source'],'attested cohort resource source')
+        need(resource_before['indexSha256']==h.digest(resource_raw),'attested cohort resource index changed')
         resource_first=resource_workflows.collect(resource_execution_index,output/'resource-workflow-before',get)
         need(resource_first.get('status')=='PARTIAL' and resource_first.get('workflowExecutionAttested') is True and
-             resource_first.get('source')==first['source'],'attested cohort supplemental workflow prerequisite')
+             resource_first.get('source')==first['source'] and resource_first.get('indexSha256')==h.digest(supplemental_raw),
+             'attested cohort supplemental workflow prerequisite')
         bound=resource_artifacts.bind(resource_execution_index,resource_index,resource_inputs,resource_bundles,output/'resource-bindings')
         need(bound.get('status')=='PARTIAL' and bound.get('resourceArtifactsBound') is True and bound.get('phase3Complete') is False and
              bound.get('source')==first['source'] and bound.get('executionIndexSha256')==resource_first['indexSha256'] and
              bound.get('resourceIndexSha256')==resource_before['indexSha256'],'attested cohort supplemental artifact binding')
-        maximum_raw=seeds.read_bytes(maximum_index);maximum_value=seeds.plan.decode(maximum_raw)
-        maximum.workflows.validate_index(maximum_value,maximum.workflows.adapters())
-        need(maximum_value['source']==first['source'],'attested cohort maximum source')
         replayed={}
         def replay_prerequisites(maximum_common):
             # The maximum seeds have already passed their own readers. The
