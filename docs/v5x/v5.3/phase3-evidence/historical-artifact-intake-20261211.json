@@ -1,0 +1,300 @@
+{
+  "families": [
+    {
+      "attempt": 1,
+      "family": "histories/profiles",
+      "firstExpiry": "2027-02-07T21:06:36Z",
+      "listed": 24,
+      "rawBundles": 7,
+      "rawBytes": 241486828,
+      "rawZips": 7,
+      "run": 42699337007,
+      "seedBytes": 35741193,
+      "seedZips": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/joining-reply-loss",
+      "firstExpiry": "2027-02-09T23:56:46Z",
+      "listed": 12,
+      "rawBundles": 3,
+      "rawBytes": 99765613,
+      "rawZips": 3,
+      "run": 43123624778,
+      "seedBytes": 35762140,
+      "seedZips": 1,
+      "source": "defd80d258845a4965fb1a51d9073f5cd8c8a409"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/remove-process",
+      "firstExpiry": "2027-02-07T22:55:50Z",
+      "listed": 159,
+      "rawBundles": 52,
+      "rawBytes": 2133114564,
+      "rawZips": 52,
+      "run": 42716178420,
+      "seedBytes": 35744844,
+      "seedZips": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/node-renames",
+      "firstExpiry": "2027-02-14T04:19:47Z",
+      "listed": 15,
+      "rawBundles": 4,
+      "rawBytes": 106012699,
+      "rawZips": 4,
+      "run": 43803439569,
+      "seedBytes": 35855054,
+      "seedZips": 1,
+      "source": "b7b378a61ca188919bb12ed04ecf7fe46f629f80"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/joining-process",
+      "firstExpiry": "2027-02-12T09:50:54Z",
+      "listed": 484,
+      "rawBundles": 360,
+      "rawBytes": 13463790805,
+      "rawZips": 120,
+      "run": 43582470815,
+      "seedBytes": 35805389,
+      "seedZips": 1,
+      "source": "a260689977679acb8582001bb00a135784ce9531"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/learner-histories",
+      "firstExpiry": "2027-02-14T07:22:05Z",
+      "listed": 9,
+      "rawBundles": 2,
+      "rawBytes": 59147331,
+      "rawZips": 2,
+      "run": 43823342145,
+      "seedBytes": 35862988,
+      "seedZips": 1,
+      "source": "571c3d69a995d6802a10e0af8528e0a4ea3945f2"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/transfer-histories",
+      "firstExpiry": "2027-02-07T22:55:51Z",
+      "listed": 9,
+      "rawBundles": 2,
+      "rawBytes": 51890553,
+      "rawZips": 2,
+      "run": 42716179974,
+      "seedBytes": 35743930,
+      "seedZips": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/round-histories",
+      "firstExpiry": "2027-02-09T23:56:59Z",
+      "listed": 24,
+      "rawBundles": 7,
+      "rawBytes": 175486797,
+      "rawZips": 7,
+      "run": 43123647228,
+      "seedBytes": 35761345,
+      "seedZips": 1,
+      "source": "defd80d258845a4965fb1a51d9073f5cd8c8a409"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/carried-data-histories",
+      "firstExpiry": "2027-02-12T09:50:53Z",
+      "listed": 39,
+      "rawBundles": 12,
+      "rawBytes": 310044277,
+      "rawZips": 12,
+      "run": 43582470403,
+      "seedBytes": 35796840,
+      "seedZips": 1,
+      "source": "a260689977679acb8582001bb00a135784ce9531"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/carried-transition-histories",
+      "firstExpiry": "2027-02-12T23:24:46Z",
+      "listed": 51,
+      "rawBundles": 16,
+      "rawBytes": 596949228,
+      "rawZips": 16,
+      "run": 43653110389,
+      "seedBytes": 35813027,
+      "seedZips": 1,
+      "source": "b23242fae2f55acee96bbdffdf3993bb82a14c2a"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/automatic-histories",
+      "firstExpiry": "2027-02-13T10:43:35Z",
+      "listed": 12,
+      "rawBundles": 3,
+      "rawBytes": 82369660,
+      "rawZips": 3,
+      "run": 43705461994,
+      "seedBytes": 35831550,
+      "seedZips": 1,
+      "source": "659377b3ea89245fb939d124a0783f5b840492b1"
+    },
+    {
+      "attempt": 1,
+      "family": "histories/joint-floor-process",
+      "firstExpiry": "2027-02-12T09:50:54Z",
+      "listed": 99,
+      "rawBundles": 32,
+      "rawBytes": 1297373254,
+      "rawZips": 32,
+      "run": 43582470481,
+      "seedBytes": 35797222,
+      "seedZips": 1,
+      "source": "a260689977679acb8582001bb00a135784ce9531"
+    },
+    {
+      "attempt": 1,
+      "family": "resources/required-four",
+      "firstExpiry": "2027-02-07T21:06:38Z",
+      "listed": 5,
+      "rawBundles": 1,
+      "rawBytes": 45718636,
+      "rawZips": 1,
+      "run": 42699339465,
+      "seedBytes": 35740019,
+      "seedZips": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de"
+    },
+    {
+      "attempt": 2,
+      "family": "resources/maximum-image",
+      "firstExpiry": "2027-02-15T06:52:24Z",
+      "listed": 5,
+      "rawBundles": 1,
+      "rawBytes": 115252482,
+      "rawZips": 1,
+      "run": 43876770063,
+      "seedBytes": 35871167,
+      "seedZips": 1,
+      "source": "60ad5a3a776ac58b7d6ae69a33ed5dac9f34babd"
+    },
+    {
+      "attempt": 1,
+      "family": "resources/capacity-completion",
+      "firstExpiry": "2027-02-07T22:55:52Z",
+      "listed": 5,
+      "rawBundles": 1,
+      "rawBytes": 613889811,
+      "rawZips": 1,
+      "run": 42716181225,
+      "seedBytes": 35744050,
+      "seedZips": 1,
+      "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de"
+    },
+    {
+      "attempt": 1,
+      "family": "resources/queue-resources",
+      "firstExpiry": "2027-02-14T12:30:13Z",
+      "listed": 9,
+      "rawBundles": 2,
+      "rawBytes": 57819756,
+      "rawZips": 2,
+      "run": 43867140745,
+      "seedBytes": 35869640,
+      "seedZips": 1,
+      "source": "60ad5a3a776ac58b7d6ae69a33ed5dac9f34babd"
+    }
+  ],
+  "listed": 961,
+  "maximumPairIncluded": false,
+  "observedAtUtc": "2026-12-11T12:37:58.515337+00:00",
+  "pages": 21,
+  "schema": "gse-v53-historical-artifact-intake-v1",
+  "catalogueSource": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "selectionIndex": "historical-workflow-observations-20261210.json",
+  "sourceCount": 8,
+  "seedZipCount": 16,
+  "originalZipCount": 265,
+  "originalBundleCount": 505,
+  "selectedZipBytes": 20022852692,
+  "earliestSelectedExpiryUtc": "2027-02-07T21:06:36Z",
+  "failedJoiningAttempt": {
+    "attempt": 1,
+    "expectedRawGroups": 120,
+    "listed": 479,
+    "missingSelectedRawGroupNames": [
+      "group-047"
+    ],
+    "run": 42716178947,
+    "source": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+    "pages": 5
+  },
+  "metadataDigest": "f920e55ce0076b5ffebd6e08df68fe720d9d64b54ea40141ba0a4fa02491682d",
+  "group047Transport": {
+    "raw": {
+      "bundles": 3,
+      "bytes": 120057972,
+      "digest": "sha256:d2b53b8bc0a7fc965d3338049a9e919b543e57b11e53b1bf7590e90b854a7b6e",
+      "expires": "2027-02-12T09:50:54Z",
+      "id": 14112650258,
+      "kind": "raw",
+      "originals": {
+        "4-add__joining_retention_done_parent_forced__halt": {
+          "archiveSha256": "780d1907dcb61b62bf741dd9eddf8cccc30d42c6fe517cef469bbdb85466e130",
+          "manifestSha256": "ccc079968d47cdcf963108977a7d0ba3a854efbd08aa164a28e8253be6c17125"
+        },
+        "4-add__joining_retention_done_renamed__halt": {
+          "archiveSha256": "a0e60f72394781e362a650b104e77baca6d00f605e0dd0b342dcb46e399bf8a3",
+          "manifestSha256": "b63086cc4afeb18a2474d08cf8ede3947487a1e2a6a14be436e815f4ce075fb0"
+        },
+        "4-add__joining_retention_done_renamed__kill": {
+          "archiveSha256": "3a37726c9cb216268c1e5667415a7fd819985d56417bd6b0aec73ed11307bc37",
+          "manifestSha256": "26c0d566eb2843d009f7de1e76c3d435b3ad08d9461e5ecaeba3708870f8a97e"
+        }
+      }
+    },
+    "seed": {
+      "bundles": 1,
+      "bytes": 35805389,
+      "digest": "sha256:854dbaddd4ca2f19b6f19ecdfe7f094e01790cd328923ed56dea20cf65880da6",
+      "expires": "2027-02-12T09:50:54Z",
+      "id": 14109041844,
+      "kind": "seed",
+      "originals": {
+        ".": {
+          "archiveSha256": "2d55fa191465fb76f9c84f9e33cf904bae73396aef63edaf774f6f39df95f05b",
+          "manifestSha256": "b69715715bc33a0ec02621670032ff47a95190303ef1bbc86af416ca48457a5e"
+        }
+      }
+    }
+  },
+  "archiveDirectory": "v53-historical-intake-20261211",
+  "archiveReadback": {
+    "files": [
+      {
+        "name": "14109041844.zip",
+        "bytes": 35805389,
+        "sha256": "854dbaddd4ca2f19b6f19ecdfe7f094e01790cd328923ed56dea20cf65880da6"
+      },
+      {
+        "name": "14112650258.zip",
+        "bytes": 120057972,
+        "sha256": "d2b53b8bc0a7fc965d3338049a9e919b543e57b11e53b1bf7590e90b854a7b6e"
+      },
+      {
+        "name": "metadata.tar.gz",
+        "bytes": 150483,
+        "sha256": "ff4ad52527a3ab757aa7b5c563c25dd49faa17116a5f5bf3642ae79da587549e"
+      }
+    ],
+    "metadataFiles": 36
+  },
+  "scope": "Exact-name API metadata for twelve historical history families and four supplemental resource families. The byte total measures retained transport ZIPs. Only the joining group 047 seed and group ZIP were downloaded and verified in this intake check.",
+  "fullCohortReplayed": false,
+  "finalSourceCohortQualified": false,
+  "phase3Complete": false
+}

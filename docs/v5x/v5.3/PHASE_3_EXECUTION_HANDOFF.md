@@ -129,6 +129,17 @@ downloads, retained failed runs and other workspace contents need additional
 space. They are per-stage admission requirements, not measured peak usage or a
 promise that concurrent unrelated work cannot fill the disk. No limit changes.
 
+On December 11, GitHub still listed all 16 seed ZIPs and 265 original ZIPs
+for the 16 historical runs selected in the December 10 review. They totalled
+20,022,852,692 bytes (18.65 GiB) across eight source commits. Joining process
+accounted for 12.57 GiB, including its seed. Its 120 original ZIPs each carry
+three separate bundles. The earliest selected expiry was February 7, 2027 at
+21:06:36 UTC. Only the group 047 ZIP and its seed were downloaded for this
+check. The two maximum workflows, extracted files and replay scratch require
+separate space. Measure the selected final-source inputs at staging time and
+check the 448 GiB reserve after staging. The historical selectors, byte counts
+and sampled transport hashes are in the [artifact intake record](phase3-evidence/historical-artifact-intake-20261211.json).
+
 ## Execution and remaining closure work
 
 After explicit authorization, push a frozen ref and verify that its remote SHA
