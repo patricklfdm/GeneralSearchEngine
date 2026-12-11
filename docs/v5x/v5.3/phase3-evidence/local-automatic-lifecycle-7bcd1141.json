@@ -1,0 +1,179 @@
+{
+  "schema": "gse-v53-local-automatic-lifecycle-v1",
+  "context": {
+    "kind": "local",
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "run": "local-automatic-7bcd1141",
+    "attempt": "1"
+  },
+  "hostedReferenceRun": "48751825853",
+  "hostedReferenceSeedArtifact": 16504165636,
+  "commonPins": {
+    "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "familyReaderSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a",
+  "groups": [
+    {
+      "case": "competition",
+      "histories": 1,
+      "observed": {
+        "branch": "single-campaign",
+        "firstCapture": "node-3"
+      },
+      "rejected": 42,
+      "notApplicable": 7,
+      "rawArchiveSha256": "b74c249b740c9a01963d3f986b34b9b5a454748f4e079da4052d4a0a4f9c6024"
+    },
+    {
+      "case": "higher-ballot-restart",
+      "histories": 1,
+      "observed": {
+        "rounds": 2,
+        "losses": [
+          "HIGHER_BALLOT"
+        ],
+        "drained": true,
+        "readyCallbacks": 2,
+        "processRestart": false
+      },
+      "rejected": 77,
+      "notApplicable": 1,
+      "rawArchiveSha256": "28ccb8436da4c688268c1ac8231aa8029334e428fce530659ceaf64fff23a111"
+    },
+    {
+      "case": "reply-revocation",
+      "histories": 48,
+      "observed": {
+        "sizes": [
+          3,
+          4,
+          5
+        ],
+        "boundaries": [
+          "cached-commit",
+          "commit",
+          "data",
+          "offer"
+        ],
+        "faults": [
+          "expiry",
+          "higher-ballot",
+          "owner-close",
+          "service-close"
+        ],
+        "refused": 144
+      },
+      "rejected": 44,
+      "notApplicable": 0,
+      "rawArchiveSha256": "1fc61abcdb31a65d0aa4f8340d84f55a5072a4b2e7e6938d417b796ab057d629"
+    }
+  ],
+  "distinctOriginalPlans": 50,
+  "originalRetries": 0,
+  "rejected": 163,
+  "notApplicable": 8,
+  "candidateWitnesses": [
+    {
+      "id": "automatic-fence",
+      "requirement": "3D-automatic",
+      "cohort": "automatic-histories",
+      "unit": "higher-ballot-restart",
+      "histories": [
+        "higher-ballot-restart/higher-ballot-restart"
+      ],
+      "selector": {
+        "suite": "current",
+        "case": "missing-fence-reply",
+        "variant": "default"
+      },
+      "condition": "always",
+      "outcome": "REJECTED",
+      "reason": "automatic restart exact fence reply",
+      "rawArchiveSha256": "28ccb8436da4c688268c1ac8231aa8029334e428fce530659ceaf64fff23a111",
+      "owningReplaySha256": "3910faa4a6a4eed6e5c82da7329a42312901654e57f0532a02a7e5c12b71eb42"
+    },
+    {
+      "id": "reply-resources",
+      "requirement": "3D-automatic",
+      "cohort": "automatic-histories",
+      "unit": "reply-revocation",
+      "histories": [
+        "reply-revocation/3-offer-expiry",
+        "reply-revocation/3-offer-service-close",
+        "reply-revocation/3-offer-owner-close",
+        "reply-revocation/3-offer-higher-ballot",
+        "reply-revocation/3-data-expiry",
+        "reply-revocation/3-data-service-close",
+        "reply-revocation/3-data-owner-close",
+        "reply-revocation/3-data-higher-ballot",
+        "reply-revocation/3-commit-expiry",
+        "reply-revocation/3-commit-service-close",
+        "reply-revocation/3-commit-owner-close",
+        "reply-revocation/3-commit-higher-ballot",
+        "reply-revocation/3-cached-commit-expiry",
+        "reply-revocation/3-cached-commit-service-close",
+        "reply-revocation/3-cached-commit-owner-close",
+        "reply-revocation/3-cached-commit-higher-ballot",
+        "reply-revocation/4-offer-expiry",
+        "reply-revocation/4-offer-service-close",
+        "reply-revocation/4-offer-owner-close",
+        "reply-revocation/4-offer-higher-ballot",
+        "reply-revocation/4-data-expiry",
+        "reply-revocation/4-data-service-close",
+        "reply-revocation/4-data-owner-close",
+        "reply-revocation/4-data-higher-ballot",
+        "reply-revocation/4-commit-expiry",
+        "reply-revocation/4-commit-service-close",
+        "reply-revocation/4-commit-owner-close",
+        "reply-revocation/4-commit-higher-ballot",
+        "reply-revocation/4-cached-commit-expiry",
+        "reply-revocation/4-cached-commit-service-close",
+        "reply-revocation/4-cached-commit-owner-close",
+        "reply-revocation/4-cached-commit-higher-ballot",
+        "reply-revocation/5-offer-expiry",
+        "reply-revocation/5-offer-service-close",
+        "reply-revocation/5-offer-owner-close",
+        "reply-revocation/5-offer-higher-ballot",
+        "reply-revocation/5-data-expiry",
+        "reply-revocation/5-data-service-close",
+        "reply-revocation/5-data-owner-close",
+        "reply-revocation/5-data-higher-ballot",
+        "reply-revocation/5-commit-expiry",
+        "reply-revocation/5-commit-service-close",
+        "reply-revocation/5-commit-owner-close",
+        "reply-revocation/5-commit-higher-ballot",
+        "reply-revocation/5-cached-commit-expiry",
+        "reply-revocation/5-cached-commit-service-close",
+        "reply-revocation/5-cached-commit-owner-close",
+        "reply-revocation/5-cached-commit-higher-ballot"
+      ],
+      "selector": {
+        "suite": "replies",
+        "case": "resource-materialized",
+        "variant": "default"
+      },
+      "condition": "always",
+      "outcome": "REJECTED",
+      "reason": "reply resources materialized reply charge",
+      "rawArchiveSha256": "1fc61abcdb31a65d0aa4f8340d84f55a5072a4b2e7e6938d417b796ab057d629",
+      "owningReplaySha256": "80df01cd4be6563155fbba6bfecb4381f2b79b0f3199803bea2be61d87e283a6"
+    }
+  ],
+  "archive": {
+    "directory": "v53-automatic-7bcd1141",
+    "name": "originals-and-replays.zip",
+    "sha256": "b3cbf63e5704a5e41820c113d1ad04a2e33043aec3c26c195730fbbdc31aa735",
+    "bytes": 119125006,
+    "entries": 23
+  },
+  "aggregateStatus": "PARTIAL",
+  "workflowExecutionAttested": false,
+  "phase3Complete": false,
+  "dDriveCompetitionReplay": {
+    "matchedReceiptSha256": "acd90a78be2061d34a3f7a49035e7d201ab2525b045ff42898285a22545be94a",
+    "byteIdentical": true
+  }
+}

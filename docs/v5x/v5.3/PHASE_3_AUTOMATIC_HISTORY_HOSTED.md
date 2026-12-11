@@ -34,16 +34,38 @@ declared component cohort can become `PASS`. That result retains
 `completeExportLifetimesQualified=false`, `allMembershipProfilesQualified=false`
 and `combinedPeakResourcesQualified=false`.
 
-The competition reader first validates the entire original, then derives its
-supported shape. Pre-grant or local-only-grant loss requires 39 negatives and seven explicit
-inapplicable mutations; superseded selection requires 104 negatives and none
-inapplicable. Restart requires 73 negatives when an unused source was pulled,
-or 72 and one explicit inapplicable mutation when none was pulled. The v2 reply matrix requires 44,
-including the [observed resource lifetimes](PHASE_3_TRANSFER_RESOURCE_LIFETIME.md).
-The aggregate therefore requires **155/156 or 220/221 exact ordered negative results**,
-with case, status and reason checked by the existing composed reader. Inapplicable
-mutations are reported separately and never counted as rejected. Unknown original
-shapes are retained and refused; operators cannot select a smaller catalogue.
+The competition reader validates the original before selecting its mutation catalogue.
+
+| Observed competition branch | Required rejections | Inapplicable mutations |
+| --- | ---: | ---: |
+| `pregrant`, `local-grant`, `incoming-fence` | 39 | 7 |
+| `discovery-only` | 38 | 7 |
+| `interleaved` | 42 | 6 |
+| `single-campaign` | 42 | 7 |
+| `superseded` | 104 | 0 |
+
+For a restart with the declared control profile, the reader requires 78 rejections
+when an unused source was pulled. With zero unused pulls it requires 77 rejections
+and records the unused-source mutation as inapplicable. The historical restart
+reader requires 73 or 72 rejections under the same respective conditions. The
+reply-revocation matrix requires 44 rejections, including checks on
+[observed resource lifetimes](PHASE_3_TRANSFER_RESOURCE_LIFETIME.md).
+The aggregate checks the ordered case, status and reason from each original.
+Unknown competition shapes fail verification, and the original remains available
+for inspection.
+
+## Local execution on the frozen Group 2 build
+
+On December 11, 2026, source `7bcd1141` completed all three local execution
+groups once. Its source, classes, toolchain and dependency digests matched the
+preparation from [native run 48751825853](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853).
+Competition followed the single-campaign branch. Higher-ballot recovery drained
+the old service and reached ready twice over two campaigns. The 48 reply cases
+recorded 144 refused attempts. Independent replay of the 50 original plans
+rejected 163 mutations and recorded eight as inapplicable. Restoring the
+competition original and seed from the D-drive backup reproduced its verifier
+receipt byte for byte. The local aggregate is `PARTIAL`. The hosted cohort and
+full Phase 3 qualification remain open. [Original digests and per-group results](phase3-evidence/local-automatic-lifecycle-7bcd1141.json)
 
 ## Invocation and retention
 
