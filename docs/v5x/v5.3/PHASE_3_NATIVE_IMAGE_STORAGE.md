@@ -80,3 +80,34 @@ content, foreign leases, intermediate release/reacquire, missing closure,
 segmented inventory without image materialization, old receipts and a failed
 original before projection. Synthetic maximum extents test validator arithmetic;
 they do not represent a large runtime execution.
+
+## Maximum images during retirement and FINAL delivery
+
+The reader at `be533699` checked 255 source-retirement captures recovered
+from run 44854501978 at `c5683b04`. It compared the backup with the original
+bootstrap plan, verified the imported and bootstrapped image contents, and
+replayed the six resource journals. Seventy captures contained seven distinct
+copies of the bootstrapped image at one voter. Each copy had its own
+APPLICATION lease and 67,108,832 bytes. All 70 captures had one nonempty
+GENERATION owner and six nonempty SOURCE owners. The run itself failed during
+delivery of the index-10 `FINAL`. [Historical job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/44854501978/job/136693708297)
+
+A separate local test restored both old voters from that run and used the
+original `FINAL` requests with the `be533699` classes. Each voter captured
+the actual files and resource sequence twice, while its writer held the
+generation being retired. Both captures on both voters showed **two nonempty
+GENERATION owners, six nonempty SOURCE owners and seven APPLICATION owners**.
+The following measurements apply to each voter individually.
+
+| Callback | Physical application bytes | Physical metadata bytes | Bytes charged to the queue |
+| --- | ---: | ---: | ---: |
+| `RETIREMENT_BORROW_PREFIX_WRITTEN` | 469,761,824 | 943,674 | 4,760 |
+| `RETIREMENT_AUTHORITY_FORCED` | 469,761,824 | 995,377 | 4,760 |
+
+Both voters acknowledged the request and reproduced their acknowledgements
+after reopening. All three local resource journals closed. At each capture
+the verifier rejected removal of an image lease and reduction of that lease
+by one byte. This establishes simultaneous physical owner counts at maximum
+image size in these receiver paths. The complete native history, its 150
+negative checks, and combined metadata and queue pressure remain separate
+acceptance requirements. [Measurements and archive receipt](phase3-evidence/maximum-image-retirement-44854501978.json)

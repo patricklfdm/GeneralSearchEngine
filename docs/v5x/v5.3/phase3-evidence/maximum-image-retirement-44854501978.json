@@ -1,0 +1,290 @@
+{
+  "schema": "gse-v53-maximum-image-retirement-observations-v1",
+  "scope": "component measurements on archived and locally restored old-voter states",
+  "readerSource": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "historical": {
+    "callbacks": 255,
+    "matchingCallbacks": 70,
+    "physicalImageCountDistribution": {
+      "5": 50,
+      "6": 135,
+      "7": 70
+    },
+    "matchesByNode": {
+      "node-1": 20,
+      "node-2": 20,
+      "node-3": 20,
+      "node-6": 10
+    },
+    "coexistingNonemptyOwners": [
+      {
+        "count": 70,
+        "first": {
+          "afterSequence": 21720,
+          "beforeSequence": 21720,
+          "captureSha256": "7877b0392962ab63aa29800c3b83fb7280513aca652c391039eb1a527b3f6312",
+          "capturedEventIndex": 28684,
+          "eventIndex": 28683,
+          "inventorySha256": "6daf536c8814f48fc2c732ef918963e7ee5e135c24be89802c76d110be9608c3",
+          "limits": {
+            "metadata": 402653184,
+            "queued": 67108864,
+            "staging": 17179869184
+          },
+          "node": "node-1",
+          "nonemptyPhysicalOwnerCounts": {
+            "APPLICATION": 7,
+            "GENERATION": 1,
+            "JOURNAL": 1,
+            "MISC": 1,
+            "SOURCE": 6
+          },
+          "physicalApplicationBytes": 469761824,
+          "physicalMetadataBytes": 368583,
+          "physicalStagingBytes": 470044367,
+          "point": "SOURCE_RETIREMENT_CREATED",
+          "resourceTraceSha256": "b1ec5fb912da8d1d28ac052d941857a0c4c38f79135d383bf5c0bf82680eb846",
+          "usage": {
+            "counts": {
+              "APPLICATION": 7,
+              "CONTROL": 12,
+              "GENERATION": 1,
+              "JOURNAL": 1,
+              "MISC": 1,
+              "SOURCE": 6
+            },
+            "leases": 28,
+            "metadata": 35982457,
+            "queued": 245506,
+            "staging": 470044367
+          }
+        }
+      }
+    ],
+    "negativeResults": {
+      "short-by-one": "storage coverage simultaneous owner extent",
+      "unowned": "storage coverage original charge owner"
+    },
+    "restoredProjectionFiles": 504,
+    "restoredCalibrationFiles": 5,
+    "eventLogSha256": "a7fed671121bf0ff490152bcd4ab63377cabd4e85ab0cc65930e36af9e1fcf41",
+    "boundariesSha256": "482a6e1eac5ebf5d79f5b70d89356220508682286563bb67b61bbf65b31b5b4b",
+    "callbacksSha256": "103a327292a4d1e2dc43c21fc23c9b6d077310abd81df1914cb62fd349cc7d65",
+    "rawInventorySha256": "ee27fe271470024d857fb09edf77c5ef7a047970869a2a1001cd18e0360e3af8",
+    "archivedFailureSha256": "13010ab9cc4d9a9bb3e438966d8025f765faabd755607cc3924e11b6f995d47d",
+    "seed": {
+      "applicationBytes": 67108832,
+      "applicationSequence": 41,
+      "bootstrapHistory": "b6487af6-90d5-4b69-999f-f51e81018123",
+      "bootstrapImageSha256": "877fe0589b116d67056effd19c13f3442a08a87cd4e7c9fdd3950feb9f7fe0fd",
+      "calibratedFiles": {
+        "calibration.image": "9be4f3de83b1bf3cc7bae4667da88c5e8442b441309263958949cb1068749f13",
+        "source-backup/gse-backup-checkpoint": "6315e4ea1c2b9829818e9c1b9ee452019c222204509383a6ce38750729bab44b",
+        "source-backup/gse-backup-manifest": "165dc19d4b5124749bf59acd241a755c662619bbc180725b039fcd269a81a43c",
+        "source-backup/gse-backup-metadata": "379496d93292737bef9a523a7bc586c0d9c4dcec97cec5136226db3d2ba3e5d2",
+        "source.image": "1b872918ced4c94242ee3d935bd71d3d00b45e5dea0d476cf79f26477641042c"
+      },
+      "extra": 51350,
+      "importedHistory": "00000000-0000-0008-0000-000000000280",
+      "importedImageSha256": "1b872918ced4c94242ee3d935bd71d3d00b45e5dea0d476cf79f26477641042c",
+      "root": "db5c70b8934acd75e718026155576c9aaa082d00ed4d41b578c1debb96db1672"
+    },
+    "source": "c5683b0437ab1a5ec16d419eaa0e7fdef4ef9f8e",
+    "run": "44854501978",
+    "attempt": 1,
+    "executionConclusion": "FAIL",
+    "fullMaximumOriginalQualified": false
+  },
+  "localReceivers": {
+    "inputInventorySha256": "c296745de20669a7e98ae01cd5d5e1614287770a6e42b5e9df7c0f007b3c08f5",
+    "localSocketTraceSha256": "5ad80cd62fe53cea4006db929c5764a643e4ca5ee8952e9329d13ad97656c7b1",
+    "ackDigests": {
+      "node-2": "20e6b650c54001fd7e48d68432f457dbd8b84488d35b190472d8c67f336de186",
+      "node-3": "76ad3153c5949f992cd6db6e3f068c37a3e896342113878b9ca5498756ec1e9a"
+    },
+    "acknowledgementMutationsRejected": 6,
+    "closedResourceTraces": 3,
+    "coldRepliesVerified": true,
+    "observations": [
+      {
+        "afterSequence": 54,
+        "beforeSequence": 54,
+        "callback": "RETIREMENT_BORROW_PREFIX_WRITTEN",
+        "counts": {
+          "APPLICATION": 7,
+          "GENERATION": 2,
+          "JOURNAL": 1,
+          "MISC": 1,
+          "SOURCE": 6
+        },
+        "hashes": {
+          "inventory": "f6076c3d22f8a456d6661016de018c9b54543f96b71944cf9ff5c03ef7fafe15",
+          "resourceTrace": "27ee3a36b913eceb4a66688279cfafee5f6bda4b4def132dcfa0f8a083989aae"
+        },
+        "negativeResults": {
+          "missing-live-owner": "storage coverage original charge owner",
+          "short-live-owner": "storage coverage simultaneous owner extent"
+        },
+        "node": "node-2",
+        "physicalApplicationBytes": 469761824,
+        "physicalBytes": 470705498,
+        "physicalMetadataBytes": 943674,
+        "physicalStagingBytes": 470427271,
+        "requestSha256": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+        "usage": {
+          "counts": {
+            "APPLICATION": 7,
+            "CONTROL": 2,
+            "GENERATION": 2,
+            "JOURNAL": 1,
+            "MISC": 1,
+            "SOURCE": 6
+          },
+          "leases": 19,
+          "metadata": 36607708,
+          "queued": 4760,
+          "staging": 470475950
+        }
+      },
+      {
+        "afterSequence": 54,
+        "beforeSequence": 54,
+        "callback": "RETIREMENT_AUTHORITY_FORCED",
+        "counts": {
+          "APPLICATION": 7,
+          "GENERATION": 2,
+          "JOURNAL": 1,
+          "MISC": 1,
+          "SOURCE": 6
+        },
+        "hashes": {
+          "inventory": "62cb5c5fd2ba9df96123bd90221735908db9d9ad3e41f5b62db5296c9ee546bb",
+          "resourceTrace": "27ee3a36b913eceb4a66688279cfafee5f6bda4b4def132dcfa0f8a083989aae"
+        },
+        "negativeResults": {
+          "missing-live-owner": "storage coverage original charge owner",
+          "short-live-owner": "storage coverage simultaneous owner extent"
+        },
+        "node": "node-2",
+        "physicalApplicationBytes": 469761824,
+        "physicalBytes": 470757201,
+        "physicalMetadataBytes": 995377,
+        "physicalStagingBytes": 470475950,
+        "requestSha256": "cd73b1782dc4f95f761b192fe478727f0e303d50a9529cede056b72ab363cb95",
+        "usage": {
+          "counts": {
+            "APPLICATION": 7,
+            "CONTROL": 2,
+            "GENERATION": 2,
+            "JOURNAL": 1,
+            "MISC": 1,
+            "SOURCE": 6
+          },
+          "leases": 19,
+          "metadata": 36607708,
+          "queued": 4760,
+          "staging": 470475950
+        }
+      },
+      {
+        "afterSequence": 54,
+        "beforeSequence": 54,
+        "callback": "RETIREMENT_BORROW_PREFIX_WRITTEN",
+        "counts": {
+          "APPLICATION": 7,
+          "GENERATION": 2,
+          "JOURNAL": 1,
+          "MISC": 1,
+          "SOURCE": 6
+        },
+        "hashes": {
+          "inventory": "8339bfc5be5a9760bc97e8acc768f5b2fa3c581b5a44e6847b404d224096f1aa",
+          "resourceTrace": "d47f1ae174cbdb31be33ebe0cda07ec39e61cad521c1c31340c3d32b849291fc"
+        },
+        "negativeResults": {
+          "missing-live-owner": "storage coverage original charge owner",
+          "short-live-owner": "storage coverage simultaneous owner extent"
+        },
+        "node": "node-3",
+        "physicalApplicationBytes": 469761824,
+        "physicalBytes": 470705498,
+        "physicalMetadataBytes": 943674,
+        "physicalStagingBytes": 470427271,
+        "requestSha256": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+        "usage": {
+          "counts": {
+            "APPLICATION": 7,
+            "CONTROL": 2,
+            "GENERATION": 2,
+            "JOURNAL": 1,
+            "MISC": 1,
+            "SOURCE": 6
+          },
+          "leases": 19,
+          "metadata": 36607708,
+          "queued": 4760,
+          "staging": 470475950
+        }
+      },
+      {
+        "afterSequence": 54,
+        "beforeSequence": 54,
+        "callback": "RETIREMENT_AUTHORITY_FORCED",
+        "counts": {
+          "APPLICATION": 7,
+          "GENERATION": 2,
+          "JOURNAL": 1,
+          "MISC": 1,
+          "SOURCE": 6
+        },
+        "hashes": {
+          "inventory": "49b1763ae441c28a69790dbb4186514830b0bfabea1c2d3db56d335fff65b647",
+          "resourceTrace": "d47f1ae174cbdb31be33ebe0cda07ec39e61cad521c1c31340c3d32b849291fc"
+        },
+        "negativeResults": {
+          "missing-live-owner": "storage coverage original charge owner",
+          "short-live-owner": "storage coverage simultaneous owner extent"
+        },
+        "node": "node-3",
+        "physicalApplicationBytes": 469761824,
+        "physicalBytes": 470757201,
+        "physicalMetadataBytes": 995377,
+        "physicalStagingBytes": 470475950,
+        "requestSha256": "757945b76506415e8018e384a028875b68231d40ccd2f956c8138dbad2f2b85a",
+        "usage": {
+          "counts": {
+            "APPLICATION": 7,
+            "CONTROL": 2,
+            "GENERATION": 2,
+            "JOURNAL": 1,
+            "MISC": 1,
+            "SOURCE": 6
+          },
+          "leases": 19,
+          "metadata": 36607708,
+          "queued": 4760,
+          "staging": 470475950
+        }
+      }
+    ],
+    "componentReceiptSha256": "880e0ecc7d3f9bd950c56a28c61b7b42164ac4fd174e2fa65ec6b3893f12938c",
+    "cpuCores": 2,
+    "jvmHeapGiB": 3,
+    "transport": "local loopback",
+    "rpcSeconds": 300,
+    "elapsedMs": 221314,
+    "readerSource": "be533699c6fc9d2866166efa4ff4c3d7b22c8622"
+  },
+  "archiveDirectory": "v53-maximum-native-48704558444-1",
+  "backup": {
+    "archive": "historical-and-local-maximum-image-extents.zip",
+    "sha256": "a96f631e4ef3a5382759b2304c0f12831d353c100b78fa80fabd71626b33caf2",
+    "members": 220,
+    "bytes": 983420,
+    "checkedOriginalChunks": true,
+    "independentReplayFromD": true
+  },
+  "combinedResourcesQualified": false,
+  "fullMaximumOriginalQualified": false,
+  "phase3Complete": false
+}
