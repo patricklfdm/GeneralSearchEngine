@@ -56,18 +56,24 @@ def raw_inventory(inputs, index, modules, catalogs):
     return result
 
 
+def checked_receipt(path, result):
+    data = seeds.read_bytes(path)
+    need(plan.decode(data) == result, 'history cohort retained reader result')
+    return data
+
+
 def retained_call(output, action):
     """Retain diagnostics, prune only our successful extraction, keep failures."""
     output.mkdir(parents=True, exist_ok=False)
     scratch = Path(tempfile.mkdtemp(prefix='scratch-', dir=output)); work = scratch/'replay'
     try:
         result = action(work)
-        need(seeds.read(work/'receipt.json') == result, 'history cohort retained reader result')
+        (output/'receipt.json').write_bytes(checked_receipt(work/'receipt.json', result))
         # Only reader diagnostics outside the extracted seed/raw trees are copied.
         # Joining groups also retain one child receipt/progress stream per original.
         for path in sorted(work.glob('*')):
             selected = [path] if path.is_file() else [path/'receipt.json', path/'progress.jsonl']
-            if path.name in ('seed', 'original', 'data'): continue
+            if path.name in ('seed', 'original', 'data', 'receipt.json'): continue
             for item in selected:
                 if item.name not in ('receipt.json', 'progress.jsonl') or not item.exists(): continue
                 seeds.unlinked(item)
@@ -75,7 +81,6 @@ def retained_call(output, action):
                 raw = h.snapshot.s.regular(item, 8*1024*1024)
                 target = output/item.relative_to(work); target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(raw)
-        need((output/'receipt.json').is_file(), 'history cohort missing retained receipt')
         shutil.rmtree(scratch)
         return result
     except BaseException as error:
@@ -88,6 +93,28 @@ def replay_group(name, adapter, seed_bundle, raw, output, key, ctx):
     if name == 'joining-process':
         return retained_call(output, lambda work: adapter.group(seed_bundle, work, key, ctx, inputs=raw))
     return retained_call(output, lambda work: adapter.verify(seed_bundle, raw, work, key, ctx))
+
+
+def check_group_receipts(directory, adapter, ctx, hashes):
+    verified = directory/'verified'
+    exact_directory(verified, [adapter.artifact_name(ctx, 'verified', key) for key in hashes])
+    for key, expected in hashes.items():
+        group = directory/'groups'/key/'receipt.json'
+        artifact = verified/adapter.artifact_name(ctx, 'verified', key)
+        exact_directory(artifact, ['receipt.json'])
+        need(h.digest(seeds.read_bytes(group)) == expected and h.digest(seeds.read_bytes(artifact/'receipt.json')) == expected,
+             'history cohort group replay receipt changed: '+directory.name+'/'+key)
+
+
+def check_replay_receipts(output, index, modules, catalogs, cohorts):
+    need(set(cohorts) == set(modules), 'history cohort incomplete replay receipts')
+    for name, adapter in modules.items():
+        row = cohorts[name]
+        hashes = row['groupReceiptSha256']
+        need(set(hashes) == set(groups(name, adapter, catalogs[name])), 'history cohort incomplete group receipts')
+        check_group_receipts(output/name, adapter, index['cohorts'][name], hashes)
+        need(h.digest(seeds.read_bytes(output/name/'aggregate/receipt.json')) == row['aggregateReceiptSha256'],
+             'history cohort aggregate replay receipt changed: '+name)
 
 
 def run(index, seed_inputs, inputs, output, *, expected_common=None):
@@ -122,22 +149,27 @@ def run(index, seed_inputs, inputs, output, *, expected_common=None):
         for name, adapter in modules.items():
             ctx = value['cohorts'][name]; selected = groups(name, adapter, catalogs[name])
             cohort_output = output/name; cohort_output.mkdir(); verified = cohort_output/'verified'; verified.mkdir()
+            group_hashes = {}
             for key, cases in selected.items():
                 receipt['active'] = dict(cohort=name, group=key, stage='original-first-replay')
                 h.save(output/'receipt.json', receipt)
                 print(json.dumps(dict(receipt['active'], completed=receipt['groupsReplayed'])), flush=True)
                 raw = inputs/name/adapter.artifact_name(ctx, 'raw', key)
+                group_output = cohort_output/'groups'/key
                 with shared.progress('phase3-original-first-replay', name+'/'+key):
-                    result = replay_group(name, adapter, seed_inputs/name, raw, cohort_output/'groups'/key, key, ctx)
+                    result = replay_group(name, adapter, seed_inputs/name, raw, group_output, key, ctx)
                 need(result.get('status') == 'PARTIAL' and result.get('phase3Complete') is False,
                      'history cohort owning verifier scope')
                 observed_witnesses.extend(witnesses.observe_group(witness_plan, name, key, result, adapter, ctx, original))
                 h.save(output/'witness-observations.json', observed_witnesses)
                 artifact = verified/adapter.artifact_name(ctx, 'verified', key); artifact.mkdir()
-                h.save(artifact/'receipt.json', result)
+                data = checked_receipt(group_output/'receipt.json', result)
+                (artifact/'receipt.json').write_bytes(data)
+                group_hashes[key] = h.digest(data)
                 receipt['groupsReplayed'] += 1
                 h.save(output/'receipt.json', receipt)
             receipt['active'] = dict(cohort=name, stage='owning-aggregate'); h.save(output/'receipt.json', receipt)
+            check_group_receipts(cohort_output, adapter, ctx, group_hashes)
             result = retained_call(cohort_output/'aggregate', lambda work: adapter.aggregate(
                 seed_inputs/name, verified, work, ctx, None, None, offline_replay=True))
             need(result.get('status') == 'PARTIAL' and result.get('offlineEvidenceOnly') is True and
@@ -145,7 +177,8 @@ def run(index, seed_inputs, inputs, output, *, expected_common=None):
                  result.get('wholeHistories', result.get('wholeOwnershipHistories')) == catalogs[name]['members'],
                  'history cohort owning aggregate scope/count')
             receipt['cohorts'][name] = dict(histories=catalogs[name]['members'], groups=len(selected),
-                aggregateReceiptSha256=shared.tc.file_hash(cohort_output/'aggregate/receipt.json'))
+                groupReceiptSha256=group_hashes,
+                aggregateReceiptSha256=h.digest(checked_receipt(cohort_output/'aggregate/receipt.json', result)))
             receipt['historiesReplayed'] += catalogs[name]['members']; h.save(output/'receipt.json', receipt)
         # Verify every original again after the final reader, including old seeds.
         need(raw_inventory(inputs, value, modules, catalogs) == original, 'history cohort originals changed during replay')
@@ -158,6 +191,7 @@ def run(index, seed_inputs, inputs, output, *, expected_common=None):
         need(plan.catalogues() == catalogs and receipt['historiesReplayed'] == sum(v['members'] for v in catalogs.values()),
              'history cohort complete unchanged catalogues')
         need(witnesses.prepare() == (witness_bytes, witness_plan), 'history cohort witness plan changed during replay')
+        check_replay_receipts(output, value, modules, catalogs, receipt['cohorts'])
         coverage = witnesses.finish(witness_plan, observed_witnesses); h.save(output/'coverage.json', coverage)
         receipt['candidateWitnesses'] = dict(path='coverage.json', sha256=shared.tc.file_hash(output/'coverage.json'),
             rejected=coverage['rejected'], notApplicable=coverage['notApplicable'], phase3Complete=False)

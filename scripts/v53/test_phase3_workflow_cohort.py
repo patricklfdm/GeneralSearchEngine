@@ -360,6 +360,22 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
         w.h.save(coverage,dict(status='PARTIAL',phase3Complete=False))
         result=dict(rawInventorySha256=w.h.digest(w.plan.encoded(inventory)),seedReceiptSha256=w.seeds.shared.tc.file_hash(output/'seeds/receipt.json'),
                     candidateWitnesses=dict(path='coverage.json',sha256=w.seeds.shared.tc.file_hash(coverage)))
+        result['cohorts'] = {}
+        catalogs = w.plan.catalogues()
+        for name, adapter in self.modules.items():
+            ctx = self.index['cohorts'][name]
+            aggregate = output/name/'aggregate/receipt.json'
+            aggregate.parent.mkdir(parents=True)
+            w.h.save(aggregate, dict(owner=name))
+            hashes = {}
+            for key in w.histories.groups(name, adapter, catalogs[name]):
+                group = output/name/'groups'/key/'receipt.json'
+                verified = output/name/'verified'/adapter.artifact_name(ctx, 'verified', key)/'receipt.json'
+                for path in (group, verified):
+                    path.parent.mkdir(parents=True)
+                    w.h.save(path, dict(owner=name, group=key))
+                hashes[key] = w.seeds.shared.tc.file_hash(group)
+            result['cohorts'][name] = dict(groupReceiptSha256=hashes, aggregateReceiptSha256=w.seeds.shared.tc.file_hash(aggregate))
         w.h.save(output/'receipt.json',result)
         with patch.object(w.histories,'raw_inventory',return_value=inventory) as raw, \
                 patch.object(w.seeds,'bundle_identity',return_value=bundle) as identity:
@@ -371,6 +387,15 @@ class Phase3WorkflowCohortTest(unittest.TestCase):
             identity.return_value=bundle
             w.h.save(coverage,dict(status='PASS',phase3Complete=True))
             with self.assertRaisesRegex(ValueError,'witness report changed'):
+                admitted.unchanged_originals(self.index_path,seed_inputs,self.root/'raw',output,result)
+            w.h.save(coverage,dict(status='PARTIAL',phase3Complete=False))
+            extra = verified.parent/'another-receipt.json'
+            extra.write_bytes(b'{}')
+            with self.assertRaisesRegex(ValueError, 'exact artifact inventory'):
+                admitted.unchanged_originals(self.index_path,seed_inputs,self.root/'raw',output,result)
+            extra.unlink()
+            with group.open('ab') as stream: stream.write(b'\n')
+            with self.assertRaisesRegex(ValueError, 'group replay receipt changed'):
                 admitted.unchanged_originals(self.index_path,seed_inputs,self.root/'raw',output,result)
 
 

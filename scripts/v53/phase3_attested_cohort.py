@@ -31,6 +31,7 @@ def unchanged_originals(index,seed_inputs,inputs,output,result):
     witnesses = result['candidateWitnesses']
     need(witnesses['path'] == 'coverage.json' and h.digest(seeds.read_bytes(output/'coverage.json')) == witnesses['sha256'],
          'attested cohort witness report changed after replay')
+    histories.check_replay_receipts(output, value, modules, catalogs, result['cohorts'])
 
 
 def run(index,seed_inputs,inputs,output,get=maximum.artifacts.github,*,resource_index,resource_inputs,resource_execution_index,resource_bundles,

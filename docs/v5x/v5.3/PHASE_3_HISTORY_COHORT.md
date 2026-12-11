@@ -76,7 +76,19 @@ membership. The existing seed gate then checks complete Git source, actual
 classes, tools, dependencies and each distinct reader set. Every owner reopens
 its original archive, runs its existing original-first physical/history/network
 checks and exact negative vectors, and verifies original producer/plan bindings.
-Only these newly generated verifier receipts enter the owning aggregate.
+The owning aggregate receives a byte-for-byte copy of each locally generated
+group receipt. Before aggregation the offline reader checks both copies against
+the hash captured when the verifier returned. Each cohort records these hashes
+by group in `groupReceiptSha256` alongside its `aggregateReceiptSha256`.
+After the last group, and again after the enclosing workflow observations, the
+reader reopens all 260 pairs and twelve aggregates. A missing, substituted or
+changed receipt fails the audit.
+
+The receipt check also ran against all 120 verifier artifacts from the historical
+360-case joining run. Group 047 matched its independently replayed receipt;
+appending a newline to a scratch copy caused the check to identify that group.
+The existing [group 047 replay record](phase3-evidence/historical-group-047-original-replay.json)
+identifies its original and published receipt.
 
 All twelve aggregate functions accept an explicit keyword-only
 `offline_replay=True` for this caller. It requires both workflow result arguments

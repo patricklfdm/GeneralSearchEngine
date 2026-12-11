@@ -144,11 +144,12 @@ class HistoryCohortTest(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             return c.run(self.f.index_path, self.f.inputs, self.inputs, self.output)
 
-    def test_all_486_original_archives_route_to_246_whole_groups_and_twelve_owners(self):
+    def test_all_500_original_archives_route_to_260_whole_groups_and_twelve_owners(self):
         before = c.raw_inventory(self.inputs, self.f.index, self.f.modules, self.catalogs)
         value = self.run_gate()
         self.assertEqual((500, 260, 566), (value['rawArchives'], value['groupsReplayed'], value['historiesReplayed']))
         self.assertEqual(260, len(self.verified)); self.assertEqual(list(self.f.modules), self.aggregated)
+        self.assertEqual(260, sum(len(v['groupReceiptSha256']) for v in value['cohorts'].values()))
         self.assertEqual('PARTIAL', value['status']); self.assertTrue(value['allDeclaredHistoriesReplayed'])
         for key in ('phase3Complete','runtimeQualified','workflowExecutionAttested',
                     'frozenScenarioCoverageQualified','combinedPeakResourcesQualified'):
@@ -231,6 +232,35 @@ class HistoryCohortTest(unittest.TestCase):
         original = self.f.index_path.read_bytes()
         self.after_verify = lambda name,key: self.f.index_path.write_bytes(original+b'\n')
         with self.assertRaisesRegex(ValueError, 'index/checkout changed'): self.run_gate()
+
+    def test_earlier_verified_copy_must_still_match_before_owning_aggregate(self):
+        name = 'profiles'
+        adapter = self.f.modules[name]
+        first, second, *_ = c.groups(name, adapter, self.catalogs[name])
+        def change(cohort, key):
+            if (cohort, key) == (name, second):
+                artifact = adapter.artifact_name(self.f.index['cohorts'][name], 'verified', first)
+                path = self.output/name/'verified'/artifact/'receipt.json'
+                value = c.seeds.read(path)
+                value['group'] = second
+                c.h.save(path, value)
+        self.after_verify = change
+        with self.assertRaisesRegex(ValueError, 'group replay receipt changed'):
+            self.run_gate()
+        self.assertNotIn(name, self.aggregated)
+        self.assertFalse(c.seeds.read(self.output/'receipt.json')['allDeclaredHistoriesReplayed'])
+
+    def test_later_group_cannot_change_earlier_retained_aggregate(self):
+        def change(cohort, key):
+            if cohort == 'joint-floor-process':
+                path = self.output/'profiles/aggregate/receipt.json'
+                value = c.seeds.read(path)
+                value['wholeHistories'] = 0
+                c.h.save(path, value)
+        self.after_verify = change
+        with self.assertRaisesRegex(ValueError, 'aggregate replay receipt changed'):
+            self.run_gate()
+        self.assertFalse(c.seeds.read(self.output/'receipt.json')['allDeclaredHistoriesReplayed'])
 
     def test_foreign_compiled_seed_is_rejected_before_original_replay(self):
         path = self.f.data['node-renames']/'producer/workspace/target/classes/test.class'
