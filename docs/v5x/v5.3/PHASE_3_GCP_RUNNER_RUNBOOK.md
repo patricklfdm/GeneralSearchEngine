@@ -1,10 +1,28 @@
-# Dedicated GCP runner: prepared, not provisioned
+# Dedicated GCP runner for Phase 3
 
 The operator selected the GCP self-hosted option on 2026-11-15. No VM, disk,
 firewall, registration token, runner service or large original was created by
 this preparation. Pricing and capacity rationale are in the
 [comparison](PHASE_3_LARGE_RUNNER_PREPARATION.md). GCP is cheaper in that fixed
 compute/disk comparison; transfer charges and runtime can change the total.
+
+## December 11 maximum-native Group 2
+
+The December 11 dispatch used commit `7bcd1141` on
+`experiment/v53-maximum-native-7bcd1141` in project `gse-research-517101`,
+zone `us-central1-a`. Run `48751825853`, attempt 1, has a 20-hour original
+history budget, 300-second RPCs and a 23-hour execution job. The VM's recorded
+deletion deadline was December 13 at 17:07:45 UTC. Recheck its lifetime receipt
+if the VM is restarted. [GitHub run](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853)
+
+The WSL service for this attempt is `gse-v53-native-retire-7bcd1141.service`.
+Its backup directory is
+`/mnt/d/GSE-research-archives/v53-maximum-native-48751825853-1`.
+Use `launch.json` and `lifetime.json` there to identify this attempt's VM and
+disks. After completion, check `off-host-verified.json` for the guest backup
+and `retired.json` for cleanup. If the VM expires while WSL is offline and
+the backup is incomplete, retain the sole work disk until recovery and
+readback are complete. Storage charges continue during that interval.
 
 ## Review before creation
 
@@ -289,14 +307,12 @@ through the API without dispatching. Do not merge all unfinished V5.3 code merel
 to register the four entries. Regenerate the execution plan from the final clean
 development source; never treat this preparation's baseline SHA as new evidence.
 
-## Execution and retirement, still pending
+## Execution and retirement procedure
 
-The two ordinary failed families now pass their targeted reruns. Register and
-execute the ordinary queue family before the large originals. Only after
-explicit permission to spend and run, bring the dedicated runner online and use the final planner's
-exact commands. The three large workflows retain their shared serialized queue;
-continuous histories and reservations stay intact. The ordinary queue-resources
-workflow does not need this VM, but its registration is still separate work.
+The ordinary queue-resources workflow uses a GitHub-hosted runner. The
+three large workflows share a serialized queue on the dedicated host so each
+history retains its reservations. For a new authorized execution, use the
+frozen planner's commands and record its own source, attempt and resource IDs.
 
 Record VM/disk IDs, source/ref, run/attempt, start/stop times, input/output sizes
 and egress estimates. Retain raw failures and replay results. Verify downloaded

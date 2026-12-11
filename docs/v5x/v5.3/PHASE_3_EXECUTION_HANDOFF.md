@@ -5,10 +5,12 @@ original rename/learner failures, the explicit qualification timing changes,
 the passing rename rerun and the subsequent learner refusal-reader correction.
 The learner follow-up now passes all six jobs at `571c3d69`, including its
 exact-attempt aggregate. The [prelaunch review](PHASE_3_PRELAUNCH_REVIEW.md)
-records the registration and SSD-quota checks. The maximum-native second group
-started on the replacement host at `072b6286`. Its backup, provider deadline
-and retained-work-disk recovery procedure are in the
-[GCP runbook](PHASE_3_GCP_RUNNER_RUNBOOK.md).
+records the registration and SSD-quota checks. On December 11 the authorized
+maximum-native Group 2 rerun started at `7bcd1141` in `gse-research-517101`.
+Its attempt, backup directory and provider deadline are recorded in the
+[GCP runbook](PHASE_3_GCP_RUNNER_RUNBOOK.md#december-11-maximum-native-group-2).
+Use the [existing run](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853)
+to check its execution and independent verification.
 
 Status: tooling implemented; final-source execution and Phase 3 remain OPEN.
 
@@ -186,12 +188,9 @@ branch, then inspect the actual Actions run. Publishing each new ref starts its
 corresponding experiment and still requires explicit authorization. Do not follow
 that push with a duplicate manual run.
 
-Queue resources and the three large workflows are manual-only: four workflows,
-15 selected jobs. They remain mandatory and pending until the workflow definitions
-are registered on the default branch; the large three also need the native host.
-This entry does not modify master, create a registration PR, change repository
-settings or weaken their manual-only guards. Do not replace their missing results
-with the fourteen available workflows.
+Queue resources and the three large workflows account for four manual workflows
+and 15 selected jobs. Each requires a registered default-branch entry. The
+three large workflows also require the dedicated native Linux host.
 
 On December 11, 2026 UTC, master `09468a31` had the four manual entries
 for queue resources, maximum native, maximum transition and maximum queue.
