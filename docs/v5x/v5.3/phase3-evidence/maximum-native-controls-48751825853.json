@@ -1,0 +1,54 @@
+{
+  "run": 48751825853,
+  "attempt": 1,
+  "originalSource": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "collectionSha256": "cf7fb09155e5ce25c39359130b11802ca4767156d1b1c171b593a7f451e774ae",
+  "execution": "offline-maximum-control-projections",
+  "formalNativeQualification": false,
+  "phase3Complete": false,
+  "publications": 34,
+  "elapsedSeconds": 1152.9,
+  "readerCommit": "10d245017aa20784b52b0386713cf53e1c7dcdfc",
+  "passedControls": {
+    "slot": {
+      "status": "PASS",
+      "deliveryReservations": 69,
+      "deliveryAttempts": 78,
+      "networkWaiters": 92,
+      "localWaiters": 11,
+      "publicationTransactions": 34,
+      "boundReservations": 172,
+      "slotResourcesQualified": true,
+      "interruptedHandlersQualified": false,
+      "wholeRuntimeResourcesQualified": false,
+      "phase3Complete": false
+    },
+    "activation": {
+      "status": "PASS",
+      "boundReservations": 287,
+      "cachedControls": 133,
+      "waiterReservations": 154,
+      "calls": 154,
+      "localCallers": 11,
+      "fastPublicationReplies": 0,
+      "durableBoundaryChecks": 77,
+      "slotChildWaiters": 103,
+      "publicationTransactions": 34,
+      "activationResourcesQualified": true,
+      "interruptedHandlersQualified": false,
+      "wholeRuntimeResourcesQualified": false,
+      "phase3Complete": false
+    }
+  },
+  "exactNegativeCases": {
+    "slot": 22,
+    "activation": 20
+  },
+  "completeInventoryCheckedBeforeAndAfter": true,
+  "archive": {
+    "name": "maximum-control-projections.zip",
+    "directory": "v53-maximum-native-48751825853-1",
+    "sha256": "3f71788d5d48f2183dfcc137a696ee4ce4aff47256be59b5755994bd247820f2",
+    "bytes": 19340
+  }
+}

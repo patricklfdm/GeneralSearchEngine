@@ -874,6 +874,16 @@ The original file inventory matched before and after the checks. The
 measurement drivers and results are in `publication-control-copy.zip` in
 the same D-drive archive as the maximum original.
 
+The corrected reader also replayed both controls on the maximum original.
+All 11 semantic entries yielded 34 certificate-selected publications. Slot
+replay checked 69 delivery reservations across 78 attempts. Activation
+replay checked 154 calls and 77 durability boundaries. Both positive
+receipts passed and all 22 slot and 20 activation mutations produced their
+expected refusal reasons. The full file inventory matched before and after
+this 1,152.9-second WSL check. The complete native qualification covers
+additional readers and negative families.
+[Maximum original control receipts and replay archive](phase3-evidence/maximum-native-controls-48751825853.json)
+
 ### Seven simultaneous image copies in the retained original
 
 Offline replay with the archived reader checked all 633 inputs to the
