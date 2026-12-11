@@ -1,0 +1,95 @@
+{
+  "schema": "gse-v53-joint-floor-historical-review-v1",
+  "scope": "historical failure review",
+  "failedVerifiers": 72,
+  "earlierRuns": {
+    "43350566525": 32,
+    "43123675932": 31,
+    "42716180666": 9
+  },
+  "failedCases": 32,
+  "reasons": {
+    "ValueError: process history unrelated rejection: child-request: connection boundary without start": 30,
+    "ValueError: retirement capture exact prefix: SOURCE_RETIREMENT_CREATED": 2,
+    "ValueError: joint floor delivered original replies": 31,
+    "ValueError: joining failure unqualified response delivery": 1,
+    "ValueError: joining failure missing caller terminal": 8
+  },
+  "earlierReplayedSource": "373da3018243f6e01f0e1b5e812b83684d845c19",
+  "laterContext": {
+    "attempt": "1",
+    "event": "push",
+    "kind": "github",
+    "ref": "refs/heads/experiment/v53-joint-floor-process",
+    "repository": "patricklfdm/GeneralSearchEngine",
+    "run": "43582470481",
+    "source": "a260689977679acb8582001bb00a135784ce9531",
+    "workflow": ".github/workflows/v53-joint-floor-process.yml"
+  },
+  "matchedJobIndexSha256": "aef886d2301e05b95dcf3e9c822e783dbaa0df654ff01e09e0e6ba4f1549ed7a",
+  "reconstructedAggregate": {
+    "verifiedArtifacts": 32,
+    "seedArtifactId": 14108937113,
+    "aggregateArtifactId": 14116321599,
+    "receiptSha256": "3ff75fb065492ccc49a4ee8925b1459e97fb087814db081e3e4bf03c87221a70",
+    "bytes": 960072,
+    "negativeResults": 1544,
+    "rejected": 1544,
+    "identicalToPublished": true
+  },
+  "physicalComparisons": [
+    {
+      "case": "3,FLOOR_COPY_CREATED,kill",
+      "earlierRawZip": 14009271446,
+      "earlierRawZipSha256": "70708892e474b114ffcd97a9ba425810675bdbdcb9da1b6a61ece15fcd0f7fc1",
+      "earlierRawArchiveSha256": "a57f0f555b506b2817a6f073b995b9ef4fc4f845585a35cdfc778a292c02e5f0",
+      "earlierReaderError": "retirement capture exact prefix: SOURCE_RETIREMENT_CREATED",
+      "correctedReaderOnEarlierBytes": {
+        "verifiedStableBarrierCut": 11,
+        "negativeResults": 49,
+        "qualificationSha256": "f89382a320c049019348de94d3630ac793e4365c2075714a876abc0c1fc80935"
+      },
+      "laterRawZip": 14111064003,
+      "laterVerifiedZip": 14114184880,
+      "laterRawArchiveSha256": "b3131d59d994232772c58f58f29dfc89afbd0f18731af40d64d4eadb238e041a",
+      "laterPublishedVerifierSha256": "597087fda644020f283740bed103911e62192ed22ad31b684f5d8445eb1ddc17",
+      "laterVerifierByteIdentical": true
+    },
+    {
+      "case": "4,FLOOR_IMAGE_FORCED,kill",
+      "earlierRawZip": 14012061046,
+      "earlierRawZipSha256": "9e20a44eb17478cbb87173eeaef2c4b7a5c57d3ecae920fd5e3a6152d50c29f5",
+      "earlierRawArchiveSha256": "34a334d0476b5c8cc743d2ff21405e781441dcdc50d32c3baaad8db96537910d",
+      "earlierReaderError": "retirement capture exact prefix: SOURCE_RETIREMENT_CREATED",
+      "correctedReaderOnEarlierBytes": {
+        "verifiedStableBarrierCut": 11,
+        "negativeResults": 46,
+        "qualificationSha256": "42eef399b07b0ba3149564a29609850057cbb1f7dea4be8915e1c44f07f2ec53"
+      },
+      "laterRawZip": 14113922392,
+      "laterVerifiedZip": 14115508620,
+      "laterRawArchiveSha256": "23a8c2b56f172cad9f185e21d61d86fa1f0f912d6b358dc9a949cdcbcb1d21b9",
+      "laterPublishedVerifierSha256": "171eb54066bcb0394c10e219d45378f5564d87ceba72cce1638e38dc79afd3d5",
+      "laterVerifierByteIdentical": true
+    }
+  ],
+  "alterationChecks": {
+    "child-request": "joint cohort exact negative vector",
+    "stable-cut": "joint cohort FINAL and stable BARRIER",
+    "lost-ledger": "joint cohort all continuous ledgers"
+  },
+  "archive": {
+    "directory": "v53-joint-floor-disposition-20261211",
+    "file": "joint-floor-43582470481-replay.zip",
+    "bytes": 200910451,
+    "sha256": "9f169411715eaaf370df60a58080686798703e3ca0d1fd51df67cd5aadfe9795",
+    "members": 137,
+    "authenticatedOriginalZips": 38,
+    "publishedVerifierCount": 32,
+    "restoredReceiptChecks": 2,
+    "failedOriginalComparisons": 2
+  },
+  "allEarlierOriginalsReplayed": false,
+  "finalSourceQualification": false,
+  "phase3Complete": false
+}

@@ -214,3 +214,8 @@ member records and their archive digests matched the published aggregate.
 The 54,000 negative checks comprised 53,084 rejections and 916 recorded
 as inapplicable. Physical replay of the histories on the final source
 remains open. [Successful joining run](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/43582470815)
+
+The [joint-floor review](PHASE_3_PROCESS_JOINT_HOSTED.md#historical-reader-failures)
+accounts for another 72 verifier failures after successful original jobs. Its
+per-job correspondence identifies the later verifier for each case and preserves
+the original failures under their own run and source.

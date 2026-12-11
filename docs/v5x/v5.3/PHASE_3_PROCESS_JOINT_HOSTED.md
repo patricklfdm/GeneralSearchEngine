@@ -90,3 +90,39 @@ Final-source execution, the remaining transient resource and fault axes, and
 phase-wide admission remain required. Rollback removes this optional workflow,
 adapter and scheduling references while retaining the local cohort gate and
 all original evidence. No production rollback is needed.
+
+## Historical reader failures
+
+Three runs produced 72 verifier failures after their corresponding original
+jobs succeeded. All 32 joint-floor cases were affected at least once.
+
+| Failed run | Verifiers | Recorded failure |
+| --- | ---: | --- |
+| [42716180666](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/42716180666) | 9 | Eight missing caller-terminal observations and one response-delivery mismatch. |
+| [43123675932](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/43123675932) | 31 | The reader rejected the shape of the recorded joint-floor replies. |
+| [43350566525](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/43350566525) | 32 | Thirty child-request mutations gave a different rejection reason. Two originals failed during comparison of the source-retirement prefix. |
+
+The later run at `a2606899` covers all 32 cases. Rebuilding its aggregate
+from its original seed and all 32 published verifier receipts reproduced the
+published aggregate byte for byte, including all 1,544 rejected mutations.
+For the 30 child-request failures, the corresponding later receipt records
+the network rejection `connection boundary without start`. Each comparison
+retains the original failed job, source and log digest alongside the later
+verifier job and raw archive digest.
+[Later workflow](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/43582470481)
+
+For the two retirement-prefix failures, a local replay restored the original
+GitHub ZIPs from the backup. The `373da301` reader failed on both with
+`retirement capture exact prefix: SOURCE_RETIREMENT_CREATED` while checking
+maintenance during campaign installation. The `a2606899` reader verified
+the **same archived inputs** through FINAL and the stable barrier at cut 11.
+It rejected all 49 mutations for `3,FLOOR_COPY_CREATED,kill` and all 46 for
+`4,FLOOR_IMAGE_FORCED,kill`. The input inventories matched before and after
+verification. This reproduces a reader defect on those two originals.
+
+Separately, replaying those two cases from the later run's own raw ZIPs and
+seed reproduced both published verifier receipts byte for byte. For the other
+70 earlier failures, this review establishes the correspondence between the
+failed job and the later result for that case. Final-source qualification
+still requires the complete cohort.
+[Sources, artifact IDs, checks and backup digest](phase3-evidence/historical-joint-floor-replay-43582470481.json)
