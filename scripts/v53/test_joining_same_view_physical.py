@@ -40,6 +40,8 @@ class JoiningSameViewPhysicalTest(unittest.TestCase):
         group,models,current,endpoints=self.copies();before=copy.deepcopy(group)
         with patch.object(e.disk,'current',side_effect=current),patch.object(e.t.confirmation,'endpoints',side_effect=endpoints):
             result=e.covering_floor(group['node-2'],{n:group[n] for n in ('node-1','node-2')},'node-2')
+            record=e.floor_record(group['node-2'],{n:group[n] for n in ('node-1','node-2')},'node-2')
+        self.assertEqual(result['floor-copies/floor.gsr'],record)
         floor=e.f.decode(result['floor-copies/floor.gsr'],'records','FLOOR')
         self.assertEqual(models['node-2']['capsule']['cut'],floor['cut'])
         self.assertEqual(['node-1','node-2'],[v['voter'] for v in floor['sources']])

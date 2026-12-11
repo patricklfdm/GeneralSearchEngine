@@ -19,8 +19,8 @@ p,c,init,s,f,disk,need,sha=profile.p,profile.c,profile.init,profile.s,profile.f,
 t,PEERS,peers,learner,future=c.t,c.PEERS,c.peers,c.learner,c.future
 
 
-def covering_floor(files,copies,node):
-    """Derive local FLOOR bytes from already derived original generations."""
+def floor_record(files,copies,node,*,stored=None):
+    """Derive the FLOOR record, optionally retaining its original member bytes for installation."""
     own_prefix,own,packet=disk.current(files);cap=packet['capsule']
     need(node in copies and disk.current(copies[node])[1]==own and
          copies[node][own_prefix+'generation.gsr']==files[own_prefix+'generation.gsr'],
@@ -28,7 +28,7 @@ def covering_floor(files,copies,node):
     need(not any(n=='floor-copies' or n.startswith('floor-copies/') for n in files),'joining same-view preceding floor not released')
     s.catalog.majority(cap['cut']['view'],sorted(copies))
     identities=s.catalog.identities(f.decode(packet['objects'][cap['catalog']],'records','CATALOG')['identities'])
-    refs=[];stored={}
+    refs=[]
     for peer,original in sorted(copies.items()):
         prefix,members,other=disk.current(original);candidate=other['capsule']
         need(original['root.gsr']==files['root.gsr'] and candidate['root']==cap['root'] and
@@ -39,9 +39,16 @@ def covering_floor(files,copies,node):
         need(available.get(cap['cut']['index'])==disk.anchor(cap),'joining same-view exact covering ancestor')
         raw=original[prefix+'generation.gsr'];digest=sha(raw)
         refs.append(dict(voter=peer,generation=digest,catalog=candidate['catalog'],snapshot=candidate['application']))
-        stored['floor-copies/'+digest]=None
-        stored.update({'floor-copies/'+digest+'/'+n:v for n,v in dict(members,**{'generation.gsr':raw}).items()})
-    raw=f.encode('records','FLOOR',dict(root=cap['root'],node=node,cut=cap['cut'],sources=refs))
+        if stored is not None:
+            stored['floor-copies/'+digest]=None
+            stored.update({'floor-copies/'+digest+'/'+n:v for n,v in dict(members,**{'generation.gsr':raw}).items()})
+    return f.encode('records','FLOOR',dict(root=cap['root'],node=node,cut=cap['cut'],sources=refs))
+
+
+def covering_floor(files,copies,node):
+    """Derive local FLOOR bytes from already derived original generations."""
+    stored={}
+    raw=floor_record(files,copies,node,stored=stored)
     return dict(files,**{'floor-copies':None,'floor-copies/proposal.gsr':raw,'floor-copies/floor.gsr':raw},**stored)
 
 

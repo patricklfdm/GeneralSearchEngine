@@ -884,6 +884,24 @@ this 1,152.9-second WSL check. The complete native qualification covers
 additional readers and negative families.
 [Maximum original control receipts and replay archive](phase3-evidence/maximum-native-controls-48751825853.json)
 
+The next offline replay completed the original byte inventory, then hit
+`MemoryError` while loading several complete voter directories for a
+maintenance floor. The verifier now hashes every file in each segmented owner
+tree and reads the selected generation on demand. It derives the same FLOOR
+record for the maintenance check. Installation still constructs the complete
+set of copies. Peer and future ledger replay use checked views when retaining
+multiple observations.
+
+At joint cut 9, the original directories of nodes 1, 2, 3 and 6 contain
+134 files totaling 1,008,174,066 bytes. Under the same 768 MiB address-space
+limit, the eager reader raised `MemoryError` and the corrected reader passed
+with peak RSS of 226,564 KiB. Substituting node 3's directory for node 2's
+failed the identity check. Removing two voters failed the majority check.
+This experiment covers the cut-9 floor only. The D-drive archive contains
+the earlier full-replay traceback, both readers' measurements, the input
+directory list and the replay scripts in `maximum-maintenance-floor.zip` (SHA-256
+`9eb98d3a3f23c085941ff62605d1cb7224cbe2e601c21a0ace2bf5ed9b7297f3`).
+
 ### Seven simultaneous image copies in the retained original
 
 Offline replay with the archived reader checked all 633 inputs to the

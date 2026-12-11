@@ -25,6 +25,22 @@ class PhysicalSnapshotTest(unittest.TestCase):
         (self.root/'nested/image').write_bytes(b'ab'*p.BLOCK+b'end')
         return {'nested':None,'empty':None,'small':b'original','nested/image':b'ab'*p.BLOCK+b'end'}
 
+    def test_segmented_maintenance_pins_all_files_with_the_existing_owner_limits(self):
+        expected=self.original()
+        segmented=SimpleNamespace(bootstrap_source=policy.BACKUP,wire_layout=policy.SEGMENTED)
+        def legacy(root):
+            self.assertEqual(self.root,root)
+            return expected
+        self.assertIs(expected,p.maintenance_inventory(self.root,SimpleNamespace(),legacy))
+        with self.assertRaisesRegex(ValueError,'segmented wire requires backup'):
+            p.maintenance_inventory(self.root,SimpleNamespace(wire_layout=policy.SEGMENTED),legacy)
+        view=p.maintenance_inventory(self.root,segmented,legacy)
+        self.assertEqual(p.Limits(p.TOTAL_BYTES,p.MEMBERS,p.DEPTH),view.limits)
+        self.assertEqual(expected,view)
+        (self.root/'nested/image').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'physical snapshot'):
+            view.check_unchanged()
+
     def test_read_equality_and_deepcopy_preserve_the_original_without_retaining_bytes(self):
         expected = self.original(); actual = p.Snapshot(self.root)
         self.assertEqual(expected, actual); self.assertEqual(actual, expected)

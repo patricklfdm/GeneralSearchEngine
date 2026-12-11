@@ -14,6 +14,7 @@ import tempfile
 
 from . import joining_same_view_authority as authority
 from . import old_owner_lifetimes as cold_owners
+from . import physical_snapshot
 
 a=authority
 f,disk,need,sha=a.f,a.disk,a.need,a.sha
@@ -209,12 +210,14 @@ class Replay:
             self.initialize(node,derived);self.compare(node,disk.inventory(self.root/'before-network'/node),'before-network')
         actions=[]
         initialized=self.initialization_point()
-        actions.append((initialized,'initialize',(self.model.joining,disk.inventory(self.root/'joining-originals-native/replica'))))
+        initial=physical_snapshot.maintenance_inventory(self.root/'joining-originals-native/replica',self.model,disk.inventory)
+        actions.append((initialized,'initialize',(self.model.joining,initial)))
         for (index,node),points in self.base.phases.items():actions.append((points['PUBLICATION_BEFORE_RETURN'],'phase',(index,node)))
         for own in self.base.windows:
             if own['start']<0:continue
             if self.events[own['start']]['event'] in ('INSTALL_BEFORE_RETURN','ADOPTION_INSTALL_BEFORE_RETURN'):
-                actions.append((own['start'],'compare',(own['node'],disk.inventory(self.root/own['path']),'generation')))
+                files=physical_snapshot.maintenance_inventory(self.root/own['path'],self.model,disk.inventory)
+                actions.append((own['start'],'compare',(own['node'],files,'generation')))
         for node,scope in self.lifetimes():
             found=[i for i,v in enumerate(self.events) if v.get('node')==node and v.get('scope')==scope and v['event']==RESEAL[-1]]
             need(len(found)==1,'joining future exact reopen count');actions.append((found[0],'reopen',(node,scope,found[0])))

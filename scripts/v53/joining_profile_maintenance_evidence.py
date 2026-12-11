@@ -12,7 +12,8 @@ import tempfile
 
 from . import joining_profile_control_evidence as control
 from . import joining_maintenance_evidence as maintenance
-from .joining_same_view_physical import covering_floor
+from . import physical_snapshot
+from .joining_same_view_physical import floor_record
 from .joining_profile_evidence import PROFILES, topology
 
 m=maintenance
@@ -49,8 +50,10 @@ class Replay(m.Replay):
         # Shared physical derivation verifies both majorities, actual identities,
         # exact local bytes and each remote's covering ancestry. A joiner is not
         # an additional voter requirement when the old voters satisfy both sides.
-        local=disk.inventory(self.root/own['path'])
-        covering_floor(local,{node:disk.inventory(self.root/v['path']) for node,v in copies.items()},own['node'])
+        def original(window):
+            return physical_snapshot.maintenance_inventory(self.root/window['path'],self.model,disk.inventory)
+
+        floor_record(original(own),{node:original(window) for node,window in copies.items()},own['node'])
 
     def acquired(self,own,lower,start):
         copies,used=super().acquired(own,lower,start)

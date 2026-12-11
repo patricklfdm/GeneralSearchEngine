@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 from . import joining_maintenance_evidence as maintenance
+from . import physical_snapshot
 
 m=maintenance; c=m.c; e=m.e; n=m.n; f=m.f; disk=m.disk; need=m.need; sha=m.sha
 init=c.init; t=init.transition; peers=init.peers; FILE=init.PEERS
@@ -108,8 +109,10 @@ class Replay(m.Replay):
         return copies
 
     def files(self,own):
-        if own['path'] not in self.files_cache:self.files_cache[own['path']]=disk.inventory(self.root/own['path'])
-        return self.files_cache[own['path']]
+        path=own['path']
+        if path not in self.files_cache:
+            self.files_cache[path]=physical_snapshot.maintenance_inventory(self.root/path,self.model,disk.inventory)
+        return self.files_cache[path]
 
     def compare(self,node,raw,label):
         need(self.state.get(node)==raw,'joining peer exact original ledger: '+label+': '+node);self.comparisons+=1

@@ -2,15 +2,32 @@
 from contextlib import ExitStack
 import copy
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from . import joining_peer_evidence as p
+from . import bootstrap_replay_contract as policy
 from .test_peer_confirmation_evidence import fixture
 
 
 class JoiningPeerEvidenceTest(unittest.TestCase):
+    def test_segmented_peer_cache_pins_an_owner_instead_of_retaining_image_bytes(self):
+        with TemporaryDirectory() as temp:
+            reader=p.Replay.__new__(p.Replay)
+            reader.root=Path(temp);reader.files_cache={}
+            reader.model=SimpleNamespace(bootstrap_source=policy.BACKUP,wire_layout=policy.SEGMENTED)
+            path=reader.root/'published-9'/'node-2'
+            path.mkdir(parents=True);(path/'retention.gsr').write_bytes(b'original')
+            own={'path':'published-9/node-2'}
+            view=reader.files(own)
+            self.assertIs(reader.files(own),view)
+            self.assertEqual(b'original',view['retention.gsr'])
+            (path/'retention.gsr').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'physical snapshot file changed'):
+                reader.files(own)['retention.gsr']
+
     def ledger(self):
         state,_=fixture();before=p.peers.frame(state);plan=copy.deepcopy(state['plan'])
         future=copy.deepcopy(plan['peers'][2]['possible'][0]);future['cut']['index']=3

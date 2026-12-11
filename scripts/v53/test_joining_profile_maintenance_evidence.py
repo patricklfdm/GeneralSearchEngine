@@ -1,5 +1,6 @@
 """Conditional profile boundaries; these do not replace native profile runs."""
 import copy
+from collections import UserDict
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -7,6 +8,7 @@ from unittest.mock import patch
 
 from . import joining_profile_maintenance_evidence as p
 from . import joining_same_view_physical as physical
+from . import bootstrap_replay_contract as policy
 from . import test_joining_retirement_replay as fixtures
 
 
@@ -28,7 +30,7 @@ class ProfileMaintenanceTest(unittest.TestCase):
                for node in (*old,joining)}
         def current(value):
             return 'generations/a/',{'promise.gsr':value['generations/a/promise.gsr']},packet
-        reader=p.Replay.__new__(p.Replay);reader.root=Path('/original')
+        reader=p.Replay.__new__(p.Replay);reader.root=Path('/original');reader.model=SimpleNamespace()
         owners={node:dict(node=node,path=node) for node in files}
         return reader,owners,files,packet,current
 
@@ -37,6 +39,23 @@ class ProfileMaintenanceTest(unittest.TestCase):
         with patch.object(p.disk,'inventory',side_effect=lambda path:files[path.name]),patch.object(p.disk,'current',side_effect=current), \
              patch.object(physical.t.confirmation,'endpoints',return_value={packet['capsule']['cut']['index']:p.disk.anchor(packet['capsule'])}):
             reader.governing({node:owners[node] for node in names},owners['node-1'])
+
+    def test_segmented_floor_checks_separate_originals_without_copying_unselected_bytes(self):
+        reader,owners,files,packet,current=self.governing('5-REPLACE')
+        reader.model=SimpleNamespace(bootstrap_source=policy.BACKUP,wire_layout=policy.SEGMENTED)
+        class Owner(UserDict):
+            def __getitem__(self,key):
+                if key=='unselected.image':raise AssertionError('unused image materialized')
+                return super().__getitem__(key)
+        voters=('node-1','node-2','node-3','node-6')
+        def snapshot(path):
+            return Owner(files[path.name],**{'unselected.image':b'already hashed'})
+        with patch.object(p.physical_snapshot,'Snapshot',side_effect=snapshot) as load, \
+                patch.object(p.disk,'inventory',side_effect=AssertionError('eager inventory')), \
+                patch.object(p.disk,'current',side_effect=current), \
+                patch.object(physical.t.confirmation,'endpoints',return_value={packet['capsule']['cut']['index']:p.disk.anchor(packet['capsule'])}):
+            reader.governing({node:owners[node] for node in voters},owners['node-1'])
+        self.assertCountEqual(['node-1',*voters],[call.args[0].name for call in load.call_args_list])
 
     def test_all_profiles_require_both_majorities_not_an_unconditional_joining_vote(self):
         for profile in p.PROFILES:

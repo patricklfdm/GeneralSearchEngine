@@ -206,6 +206,18 @@ def members(files, prefix, *, exclude=()):
             if name.startswith(prefix) and name.removeprefix(prefix) not in exclude}
 
 
+def maintenance_inventory(root, model, legacy):
+    """Verify the whole owner tree without retaining its images for segmented replay."""
+    from . import bootstrap_replay_contract as policy
+    layout = policy.check_layout(getattr(model, 'bootstrap_source', policy.EMPTY),
+                                 getattr(model, 'wire_layout', policy.JSON))
+    if layout == policy.SEGMENTED:
+        # These readers historically used journal_application_evidence.inventory:
+        # keep its per-file, total, depth and member limits.
+        return Snapshot(root)
+    return legacy(root)
+
+
 def from_model(root, model):
     from . import bootstrap_replay_contract as policy
     source = getattr(model, 'bootstrap_source', policy.EMPTY)
