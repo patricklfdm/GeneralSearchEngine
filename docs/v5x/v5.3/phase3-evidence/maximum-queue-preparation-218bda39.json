@@ -1,0 +1,59 @@
+{
+  "schema": "gse-v53-maximum-resource-preparation-review-v1",
+  "source": "218bda39759c86f78a04938e28d88c1bf3d3eb9c",
+  "commonPins": {
+    "sourceSha256": "6f0eadbd1294d0bab7bd07fd282867bb105ab6859741997a44584ad56fea409d",
+    "buildSha256": "538c179ee4d94c993360c221d650d187dbaf0d1130f3be778d25672b0765adc3",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "gitFiles": 5700,
+  "native": {
+    "context": {
+      "kind": "github",
+      "repository": "patricklfdm/GeneralSearchEngine",
+      "source": "218bda39759c86f78a04938e28d88c1bf3d3eb9c",
+      "ref": "refs/heads/experiment/v53-maximum-native-218bda39759c",
+      "event": "workflow_dispatch",
+      "run": "48672911572",
+      "attempt": "1",
+      "workflow": ".github/workflows/v53-maximum-native-resources.yml"
+    },
+    "artifact": {
+      "archiveSha256": "49f648feb3f529f8a2d7eaa17b66fabf00cbfaac968b24fd0061c711b2bb8145",
+      "artifactId": 16468801518,
+      "manifestSha256": "95f192295d0ddcfba27a113413d3303d7d72ba69bcaa178a040b621847e3bceb",
+      "zipBytes": 35987171,
+      "zipSha256": "c334301a1ca510f3731ac37b9e63c626f74b4013993a0bf6367972b3f0ab4d9b"
+    },
+    "preparation": {
+      "reportSha256": "3939a69d0b80737fb509644532c16af348f37be64028e2c897d4878d82924d0a",
+      "tests": 10,
+      "execution": {
+        "elapsedSeconds": 31.548,
+        "exit": 0
+      }
+    }
+  },
+  "queue": {
+    "context": "local",
+    "profile": "maximum-application-joint-queue-final-segmented",
+    "seedArchiveSha256": "4a08221fc4bb01fe14e6fe33ebad7cf01338a4e381c03d86b54bf4c186c27a08",
+    "readerSha256": "2fdcf2a09a9dabb274059e55c1de780f8d34f2b24a101b3bcf034fba64b8da48",
+    "preparation": {
+      "reportSha256": "ace262e07199755504237f7a8474133ab7a57232f03ecbb9b3b24b8ee1966709",
+      "tests": 10,
+      "execution": {
+        "exit": 0,
+        "elapsedSeconds": 22.885
+      }
+    },
+    "execution": false
+  },
+  "reviewArchive": {
+    "name": "preparation-crosscheck.zip",
+    "sha256": "4c223ea56604a30154b552e14d1f99bdb4f4ca149784730e3667146c250ea31a",
+    "bytes": 35945154
+  },
+  "phase3Complete": false
+}

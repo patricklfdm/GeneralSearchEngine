@@ -102,3 +102,12 @@ Independent replay admitted the original and rejected all 17 mutations for this
 profile. The [local execution record](phase3-evidence/segmented-queue-072b6286-local.json)
 contains the storage observations, rejection reasons and verified archive digest.
 The separate maximum profile still requires a native run and 20 mutations.
+
+At source `218bda39`, the maximum queue preparation rebuilt the classes on
+WSL using archived dependencies and passed ten preparation tests. After an
+archive round trip, the queue reader verified the class inventory and the audit
+matched all 5,700 source files to Git. The source, compiled classes, toolchain and dependency
+digests matched the native seed from [run 48672911572, attempt 1](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48672911572/attempts/1).
+The [preparation record](phase3-evidence/maximum-queue-preparation-218bda39.json)
+identifies both seed archives for this comparison. Maximum queue execution and
+physical replay remain open.
