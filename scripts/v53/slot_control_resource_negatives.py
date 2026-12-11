@@ -8,6 +8,7 @@ from pathlib import Path
 from . import slot_control_resources as r
 from . import native_resource_evidence as native
 from .floor_resource_negatives import recount
+from .publication_resource_negatives import copy_publication_inputs
 
 NEGATIVES = {
     'delivery-short':'slot resources original delivery extent',
@@ -105,7 +106,7 @@ def mutate(data, name):
 def replay(data,progress=None):
     original=r.replay(*data);results=[]
     for name,reason in NEGATIVES.items():
-        changed=copy.deepcopy(data);mutate(changed,name)
+        changed=copy_publication_inputs(data);mutate(changed,name)
         try:r.replay(*changed)
         except ValueError as error:r.need(str(error)==reason,'slot resources unrelated negative: '+name+': '+str(error))
         else:raise ValueError('slot resources accepted negative: '+name)

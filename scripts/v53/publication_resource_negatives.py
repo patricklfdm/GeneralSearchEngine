@@ -1,9 +1,29 @@
 """Original-first, capture-only rejection qualification; no new native execution."""
+import copy
 import json
 from pathlib import Path
 import shutil
 import tempfile
 from . import publication_resource_evidence as r
+from .capture_objects import Files
+
+
+def copy_publication_inputs(data):
+    """Copy one control mutation's inputs, validating shared file pools at both ends."""
+    memo = {}
+    pools = set()
+    for transaction in data[-1]:
+        for row in transaction:
+            files = row.get('files')
+            if type(files) is Files:
+                memo[id(files)] = files
+                pools.add(files.pool)
+    for pool in pools:
+        pool.check_unchanged()
+    changed = copy.deepcopy(data, memo)
+    for pool in pools:
+        pool.check_unchanged()
+    return changed
 
 NEGATIVES = {
     'incomplete-index':'complete index', 'index-path':'ordered index', 'capture-digest':'capture digest',

@@ -855,6 +855,25 @@ maps only. The formal native gate measures a separate child across the
 whole physical replay and its 150 evidence mutations.
 [Scoped measurements and original artifact identity](phase3-evidence/maximum-publication-memory-48751825853.json)
 
+The slot and activation rejection tests also use these publication captures.
+One mutation copies the mutable events, journal, boundaries and transactions.
+For segmented captures, every file view references the same immutable object
+pool. The copy now verifies each participating pool before and after cloning
+the mutable inputs. Verification includes every object's identity and bytes.
+The original file views retain their per-read checks.
+
+On the 374 file views in the archived 34 publications, one such copy used
+12,160 object hashes over 25,169,016,788 bytes in the original reader.
+The two complete passes over all 601 objects used 1,202 hashes over
+144,046,040 bytes. On WSL, the copy took 29.702 s and 1.080 s respectively.
+These timings cover preparation of a single mutation. They exclude loading
+the captures, running a rejection check and the rest of physical replay.
+On the smaller segmented-backup original, both positive control receipts
+and all 42 individual rejection reasons matched the previous full replay.
+The original file inventory matched before and after the checks. The
+measurement drivers and results are in `publication-control-copy.zip` in
+the same D-drive archive as the maximum original.
+
 ### Seven simultaneous image copies in the retained original
 
 Offline replay with the archived reader checked all 633 inputs to the

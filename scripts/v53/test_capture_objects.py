@@ -28,6 +28,42 @@ class CaptureObjectsTest(unittest.TestCase):
         digest=hashlib.sha256(raw).hexdigest();(self.root/digest).write_bytes(raw)
         return c.Pool(self.root,**OPTIONS),digest
 
+    def test_control_mutation_checks_each_shared_pool_and_preserves_mutable_aliases(self):
+        pool, digest = self.pool()
+        with tempfile.TemporaryDirectory() as other:
+            other_root = Path(other)
+            (other_root/digest).write_bytes(b'original')
+            other_pool = c.Pool(other_root, **OPTIONS)
+            rows = [{'files': pool.view({str(i): digest})} for i in range(8)]
+            rows.append({'files': other_pool.view({'file': digest})})
+            legacy = {'file': b'legacy'}
+            rows.append({'files': legacy})
+            with patch.object(pool, 'check_unchanged', wraps=pool.check_unchanged) as first, \
+                 patch.object(other_pool, 'check_unchanged', wraps=other_pool.check_unchanged) as second:
+                alias, transactions = negatives.copy_publication_inputs((legacy, [rows]))
+            self.assertEqual((2, 2), (first.call_count, second.call_count))
+            for old, new in zip(rows[:-1], transactions[0][:-1]):
+                self.assertIsNot(old, new)
+                self.assertIs(old['files'], new['files'])
+            self.assertIs(alias, transactions[0][-1]['files'])
+            alias.clear()
+            transactions[0].pop()
+            self.assertEqual({'file': b'legacy'}, legacy)
+            self.assertEqual(10, len(rows))
+
+    def test_control_mutation_rechecks_original_bytes_after_copy(self):
+        pool, digest = self.pool()
+        path = self.root/digest
+        class ChangeDuringCopy:
+            def __deepcopy__(self, memo):
+                path.write_bytes(b'modified')
+                return None
+        rows = [[{'files': pool.view({'file': digest})}]]
+        with self.assertRaisesRegex(ValueError, 'physical snapshot (file|content) changed'):
+            negatives.copy_publication_inputs((ChangeDuringCopy(), rows))
+        with self.assertRaisesRegex(ValueError, 'physical snapshot (file|content) changed'):
+            negatives.copy_publication_inputs((rows,))
+
     def test_shared_prefixes_are_deferred_readonly_and_exact(self):
         pool,digest=self.pool();view=pool.view({'directory':None,'directory/file':digest})
         self.assertEqual({'directory':None,'directory/file':b'original'},view)
