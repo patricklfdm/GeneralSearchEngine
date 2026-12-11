@@ -225,3 +225,22 @@ The [joint-floor review](PHASE_3_PROCESS_JOINT_HOSTED.md#historical-reader-failu
 accounts for another 72 verifier failures after successful original jobs. Its
 per-job correspondence identifies the later verifier for each case and preserves
 the original failures under their own run and source.
+
+The remaining 38 verifier failures span 17 runs. Each published failure
+receipt matches its job log's exception and its original case and attempt.
+They correspond to 24 distinct later verifiers in six families. The review
+matched each later verifier to the original artifact bytes and producer
+receipt, then checked its qualification fields with the reader from its
+own commit. Five families also published aggregates containing those member
+receipts. Required-four published its result directly from the verify job.
+[Cases, run IDs, sources and archive digest](phase3-evidence/historical-verifier-dispositions-20261211.json)
+
+Four failures carried the same `competition` label. The later successful
+hosted verifier observed a single campaign. To check the other schedules,
+the review replayed all four failed originals with both their historical
+readers and reader `7fa401ab`. Each historical reader reproduced its logged
+exception. The corrected reader admitted the local-grant, discovery-only,
+interleaved and single-campaign histories with 161 rejected mutations and
+27 inapplicable mutations in total. The D-drive archive retains those four
+original ZIPs. The other 34 failures have later same-case evidence in this
+review. Their earlier originals retain their historical outcomes.

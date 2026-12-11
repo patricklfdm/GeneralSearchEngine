@@ -1,0 +1,164 @@
+{
+  "archive": {
+    "bytes": 102877652,
+    "detailedReviewSha256": "fedf8bfc4da06aa21353848794b0f1f2731207c3b8d96c9a996fc1bdf47bb5fc",
+    "directory": "v53-verifier-dispositions-20261211",
+    "name": "reader-dispositions.zip",
+    "sha256": "1d5089ae7e3ce628f13e54bd27aedd8ca0b16d3b877d9419f51bb1121defeca6",
+    "verifiedMembers": 176
+  },
+  "distinctLaterVerificationReceipts": 24,
+  "earlierCompetitionExecution": "Original-first physical/network/lifecycle replay and applicable negatives. No producer reruns.",
+  "earlierCompetitionOriginalReplays": [
+    {
+      "branch": "local-grant",
+      "earlierNativePlanSha256": "6a66fe5b8d03a1bbd70aad8ee494cce207f0ff0b91f753491fd3b26fb67d9ee5",
+      "earlierRawRun": "run-2e508a9d-8ccb-4796-9c52-23acf3ee4cbb",
+      "failedJob": 130886318823,
+      "failedReason": "ValueError: competing activation bootstrap first remote majority",
+      "failedRun": 43123668648,
+      "notApplicable": 7,
+      "oldSource": "defd80d258845a4965fb1a51d9073f5cd8c8a409",
+      "originalZipId": 13903210615,
+      "originalZipSha256": "e1fac6c0fe5ec60b8e80305a5f010ac77c0c78c17504292ee3fef4986dd1095e",
+      "producerReceiptSha256": "9949c080d962971c4d71085f034894198d79a81d69adfb7730d73206494504e3",
+      "qualificationSha256": "7c0de930b365c1d9952e7c7de2d2eae93bd967847e5791ad56c63cf1ede286b6",
+      "rawArchiveSha256": "d897639b3ef34cf1d95b5ffeaf30c2932efd03672cd7bed0e69409aaf7b7807d",
+      "readerSource": "7fa401abc5a5fe0d08879d956e090d41d7ad2b0b",
+      "rejected": 39,
+      "seconds": 11.052
+    },
+    {
+      "branch": "discovery-only",
+      "earlierNativePlanSha256": "407dedf2f19ed33623846c882f9a38858c4fabba30a4d24a0181f9e1ebaed312",
+      "earlierRawRun": "run-596eb3a9-e853-46d1-93ee-208d7953eebc",
+      "failedJob": 131643241129,
+      "failedReason": "ValueError: restart network unclassified exchange",
+      "failedRun": 43350565615,
+      "notApplicable": 7,
+      "oldSource": "373da3018243f6e01f0e1b5e812b83684d845c19",
+      "originalZipId": 14004420414,
+      "originalZipSha256": "670619a6cef23e8550f0e4b1714cc89b47e6cc7f2506d16f242a89de6bce89e3",
+      "producerReceiptSha256": "bac90df675580da782d3bb4a1c3b48d25e390157f3df8d288eca4fac3ed1d31c",
+      "qualificationSha256": "5f82b5bb1f0b2c64ae6031ab6e1c1c00ff3e8b7c0563ea40cbe5579969aa0b91",
+      "rawArchiveSha256": "1420693b735fb3bab2825c909b2622d4b21bc2772e4c9d534ef79b95233df1cc",
+      "readerSource": "7fa401abc5a5fe0d08879d956e090d41d7ad2b0b",
+      "rejected": 38,
+      "seconds": 5.002
+    },
+    {
+      "branch": "interleaved",
+      "earlierNativePlanSha256": "e26327192a76b8cc7816ea5e530a68fb183ce550c9927784d43188a1ff7d0bb0",
+      "earlierRawRun": "run-d0c5c11c-69e9-4124-a54f-7a1365e4d138",
+      "failedJob": 132411765257,
+      "failedReason": "ValueError: competing prefix later grant needs continuation replay",
+      "failedRun": 43582470309,
+      "notApplicable": 6,
+      "oldSource": "a260689977679acb8582001bb00a135784ce9531",
+      "originalZipId": 14107999218,
+      "originalZipSha256": "305e304c17e7f77a9cef7d36a2f7310ad0aae51d0c8f2fa40675d1f9e8844fbe",
+      "producerReceiptSha256": "c3cb9c925e0c79d03fb5fc71ea6089a69c522868b85366f76851ae8ec3956438",
+      "qualificationSha256": "d4b4c8dc8f092ea1c4290259dfc03d6bce091de724e7d233058165d5e4bfb8ae",
+      "rawArchiveSha256": "b64532f2bda44f05c2e58dc350ed5211820c8c7767032e6668502d51c8428c90",
+      "readerSource": "7fa401abc5a5fe0d08879d956e090d41d7ad2b0b",
+      "rejected": 42,
+      "seconds": 6.739
+    },
+    {
+      "branch": "single-campaign",
+      "earlierNativePlanSha256": "0665b0e9866d8b6007e6dd0f7fc0a006ca02d09eb3d81e28b753c9dd56ff7413",
+      "earlierRawRun": "run-1e39b8aa-735b-4950-99d0-6d46d21b4a72",
+      "failedJob": 132744453584,
+      "failedReason": "ValueError: automatic unsupported original competition shape; preserve evidence",
+      "failedRun": 43691550635,
+      "notApplicable": 7,
+      "oldSource": "9444e4d2b7cf3622c46c1d0ee7b698f6bfd13a60",
+      "originalZipId": 14152807471,
+      "originalZipSha256": "7eba13a54b0af5110067ebc2706ed863d7a07903d53a8942d28a49ae4ef6a7c7",
+      "producerReceiptSha256": "664716d98df501061990cfc65dcd9fab245cd177830cddb358e6bbd1b5105117",
+      "qualificationSha256": "0f862c8cc9787199e528b94d2aa71a4d70d201b5499aa1d92883b81cd7ba4bc8",
+      "rawArchiveSha256": "4bc190972709b8b231d400ac2f51eb4b828c1aa540a5927017608c45cc6e88a9",
+      "readerSource": "7fa401abc5a5fe0d08879d956e090d41d7ad2b0b",
+      "rejected": 42,
+      "seconds": 5.15
+    }
+  ],
+  "earlierRuns": 17,
+  "failedVerifierJobs": 38,
+  "families": {
+    "automatic-histories": {
+      "earlierRuns": [
+        42716179899,
+        43123668648,
+        43350565615,
+        43582470309,
+        43691550635
+      ],
+      "failedVerifiers": 5,
+      "laterRun": 43705461994,
+      "laterSource": "659377b3ea89245fb939d124a0783f5b840492b1",
+      "laterVerifierReceipts": 2
+    },
+    "carried-transition-histories": {
+      "earlierRuns": [
+        42716180316,
+        43123661360,
+        43350566407,
+        43582470562
+      ],
+      "failedVerifiers": 16,
+      "laterRun": 43653110389,
+      "laterSource": "b23242fae2f55acee96bbdffdf3993bb82a14c2a",
+      "laterVerifierReceipts": 12
+    },
+    "joining-reply-loss": {
+      "earlierRuns": [
+        42716178511
+      ],
+      "failedVerifiers": 3,
+      "laterRun": 43123624778,
+      "laterSource": "defd80d258845a4965fb1a51d9073f5cd8c8a409",
+      "laterVerifierReceipts": 3
+    },
+    "learner-histories": {
+      "earlierRuns": [
+        43803439571
+      ],
+      "failedVerifiers": 1,
+      "laterRun": 43823342145,
+      "laterSource": "571c3d69a995d6802a10e0af8528e0a4ea3945f2",
+      "laterVerifierReceipts": 1
+    },
+    "profiles": {
+      "earlierRuns": [
+        42418110516,
+        42463390918,
+        42470755638,
+        42556901240,
+        42573542558
+      ],
+      "failedVerifiers": 12,
+      "laterRun": 42699337007,
+      "laterSource": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "laterVerifierReceipts": 5
+    },
+    "required-four": {
+      "earlierRuns": [
+        42463390938
+      ],
+      "failedVerifiers": 1,
+      "laterRun": 42699339465,
+      "laterSource": "5217a5569ee457f29e01dbfee8d0ae95ee7d15de",
+      "laterVerifierReceipts": 1
+    }
+  },
+  "finalSourceExecutionQualified": false,
+  "historicalFailureReceipts": 38,
+  "laterAggregateReceipts": 5,
+  "laterReceiptChecks": "Result checks executed from the original successful revision for each case. Raw transport and producer receipt hashes matched.",
+  "originalTransportBytes": 859176012,
+  "otherFailedOriginalsPhysicallyReplayedByThisReview": 0,
+  "phase3Complete": false,
+  "priorFailuresResolved": false,
+  "schema": "gse-v53-historical-verification-disposition-v1"
+}
