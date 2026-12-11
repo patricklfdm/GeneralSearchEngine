@@ -902,6 +902,16 @@ the earlier full-replay traceback, both readers' measurements, the input
 directory list and the replay scripts in `maximum-maintenance-floor.zip` (SHA-256
 `9eb98d3a3f23c085941ff62605d1cb7224cbe2e601c21a0ace2bf5ed9b7297f3`).
 
+The complete maintenance reader at `9cba0266` then replayed all six owners
+in 393.24 seconds. It bound 53 network floors and three direct floors to 182
+complete copies, checked 49 retired generations and associated 3,017
+retirement events with their floor lifetimes. The 31,824,826,057-byte original
+inventory matched before and after replay. The offline receipt and the
+4,792-test verifier log are in `maximum-maintenance-replay.zip` (SHA-256
+`c751a6b2a6ef8c3cbd4b15f56db09233730236d173b5e2cae98c1d0aa8a6d468`).
+The encompassing resource qualification still requires its complete physical
+replay and all 150 evidence negatives.
+
 ### Seven simultaneous image copies in the retained original
 
 Offline replay with the archived reader checked all 633 inputs to the
