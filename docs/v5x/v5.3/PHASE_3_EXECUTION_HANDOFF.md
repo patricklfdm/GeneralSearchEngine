@@ -152,6 +152,13 @@ concurrently. The frozen offline history entry visits one group at a time.
 Use timings on the proposed replay host to size that stage. The hosted sum
 does not measure wall time on that host.
 
+One timed WSL replay of Joining group 047 at its original commit `a2606899`
+took 2 h 05 min 57 s. The corresponding GitHub verification step took
+3 h 55 min 25 s. Both used the same seed and three original histories. The
+local verifier reproduced the published receipt byte for byte, including 441
+rejections and nine inapplicable cases. This comparison covers one group.
+[Original inputs, step and replay receipt](phase3-evidence/historical-group-047-original-replay.json)
+
 ## Execution and remaining closure work
 
 After explicit authorization, push a frozen ref and verify that its remote SHA

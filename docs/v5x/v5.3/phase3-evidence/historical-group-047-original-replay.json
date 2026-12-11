@@ -1,0 +1,72 @@
+{
+  "schema": "gse-v53-historical-joining-group-replay-v1",
+  "context": {
+    "attempt": "1",
+    "event": "push",
+    "kind": "github",
+    "ref": "refs/heads/experiment/v53-joining-process",
+    "repository": "patricklfdm/GeneralSearchEngine",
+    "run": "43582470815",
+    "source": "a260689977679acb8582001bb00a135784ce9531",
+    "workflow": ".github/workflows/v53-joining-process.yml"
+  },
+  "shard": "group-047",
+  "cases": [
+    {
+      "case": "4-ADD,JOINING_RETENTION_DONE_RENAMED,halt",
+      "producerReceiptSha256": "d1dc29717ceb7b5843b03d5784fd4714dfe18d64049efc5631dd4e29774a0df6",
+      "originalPlanSha256": "17ea41b0d37e294a71b5f89f3ed456336a2d2f2609f9c4f0247faf421ffa6f5b",
+      "rawArchiveSha256": "a0e60f72394781e362a650b104e77baca6d00f605e0dd0b342dcb46e399bf8a3",
+      "negativeCases": 150,
+      "rejected": 147,
+      "notApplicable": 3
+    },
+    {
+      "case": "4-ADD,JOINING_RETENTION_DONE_RENAMED,kill",
+      "producerReceiptSha256": "9229e984503d16778e6fcd7b0dc1a61ecc4e84ee46eac7015a8d03da2f4c7314",
+      "originalPlanSha256": "fa81e99ec59f28b8b56868da707a6a0bac7bf51aed26d107f86b138a6f10ed8b",
+      "rawArchiveSha256": "3a37726c9cb216268c1e5667415a7fd819985d56417bd6b0aec73ed11307bc37",
+      "negativeCases": 150,
+      "rejected": 147,
+      "notApplicable": 3
+    },
+    {
+      "case": "4-ADD,JOINING_RETENTION_DONE_PARENT_FORCED,halt",
+      "producerReceiptSha256": "b54eb3b97ce4629d00a9df018c92ca8ca6100b51376a5aca3120be7926904ff5",
+      "originalPlanSha256": "0f850aaf3c4f553c494c0cd8f788f362dd0ab106b7473b229eddbd9b3018d8d7",
+      "rawArchiveSha256": "780d1907dcb61b62bf741dd9eddf8cccc30d42c6fe517cef469bbdb85466e130",
+      "negativeCases": 150,
+      "rejected": 147,
+      "notApplicable": 3
+    }
+  ],
+  "seedZip": 14109041844,
+  "rawZip": 14112650258,
+  "publishedVerifier": 14127295265,
+  "verifierReceiptSha256": "19c2905f82f6591beb9c9acc27ba2357e0147277dd4fe47ddfe081b5d2213f21",
+  "aggregateReceiptSha256": "5b821a617fa95543e9c70bd2c48e5c24f0ba321859fa9536797f73f955ba82e1",
+  "originalJobStep": {
+    "family": "joining-process",
+    "run": 43582470815,
+    "attempt": 1,
+    "job": 132468315382,
+    "group": "group-047",
+    "step": 6,
+    "name": "Independently replay all three downloaded originals and exact negatives",
+    "start": "2026-11-14T14:50:34Z",
+    "end": "2026-11-14T18:45:59Z",
+    "seconds": 14125
+  },
+  "localReplaySeconds": 7556.981,
+  "localEnvironment": "WSL",
+  "identicalVerifierBytes": true,
+  "workflowReexecuted": false,
+  "phase3Complete": false,
+  "backup": {
+    "directory": "v53-historical-intake-20261211",
+    "name": "group-047-original-first-replay.zip",
+    "files": 12,
+    "bytes": 55497,
+    "sha256": "b9782ed3043b9caafb8e26012755ce58a3d2fb1d7e0c4cb3e8b1c6dcccd74643"
+  }
+}
