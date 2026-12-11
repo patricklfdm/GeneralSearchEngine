@@ -172,6 +172,16 @@ This entry does not modify master, create a registration PR, change repository
 settings or weaken their manual-only guards. Do not replace their missing results
 with the fourteen available workflows.
 
+On December 11, 2026 UTC, master `09468a31` had the four manual entries
+for queue resources, maximum native, maximum transition and maximum queue.
+The other fourteen workflows each had an existing experimental trigger branch
+whose observed tip was an ancestor of candidate `be533699`. The candidate's
+dedicated dispatch ref was absent. For this layout, recheck the refs before
+launch. For an authorized push-triggered member, verify the observed tip is
+an ancestor of the frozen source and use an ordinary fast-forward push.
+The creation-only commands above apply to absent refs. Confirm the run SHA
+and attempt before recording a member. [Dated ref and workflow audit](phase3-evidence/group2-local-readiness-be533699.json)
+
 Keep the selected ref fixed throughout the cohort. Provision the large runner
 before dispatching its three workflows. Retain explicit run/attempt IDs, original
 artifact ZIPs and all earlier failed or cancelled attempts. Independent groups

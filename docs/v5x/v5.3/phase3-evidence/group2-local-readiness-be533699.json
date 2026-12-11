@@ -1,0 +1,140 @@
+{
+  "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "scope": "local segmented replacement and retained first BARRIER PUBLISH; dispatch inventory as observed",
+  "offlineRestore": {
+    "archive": "group2-offline-be533699.zip",
+    "bytes": 273079313,
+    "sha256": "f02ad9cfb5fa5d25a177b87eaaf65ffe224b0374705bc0c429bd59ee5ffa9aca",
+    "tree": "8b09ef1bf1f28756bcfbe269dcaf172b82e70a45",
+    "trackedFiles": 5706,
+    "classes": {
+      "target/classes": 399,
+      "general-search-engine-replication/target/classes": 653,
+      "general-search-engine-replication/target/test-classes": 1081
+    },
+    "passedEntryTests": 7,
+    "interfaces": [
+      "lo"
+    ],
+    "receiptSha256": "f13ccb01a7806d04083c10c17701b61a441526825f963a6999d740835c434fa2"
+  },
+  "ordinaryBackup": {
+    "scope": "required-four-backup-observed-ownership",
+    "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+    "profile": "5-REPLACE-required-four-backup-segmented",
+    "sourcePins": {
+      "buildSha256": "e0546a839f4e8a9458a88fdc239d8e04c3a9c0b3ab44e31589c5119b72cab30c",
+      "readerSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a",
+      "sourceSha256": "4c3a79349a27f31c80986c2904c6b62caea8765412bd938c1f04c1708d6d95c6",
+      "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970"
+    },
+    "rawPath": "workspace/general-search-engine-replication/target/v53-native-dispatch/run-26eebc88-49fa-406b-ae87-153d276144b2",
+    "nativeJUnit": {
+      "className": "io.github.patricklfdm.generalsearch.replication.V53BackupJoiningQualification",
+      "errors": 0,
+      "failures": 0,
+      "method": "verifiedBackupCompletesReplacementFinalAndStableBarrier",
+      "retries": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "mavenSeconds": 1376.402,
+    "rawFiles": 7032,
+    "rawBytes": 126706257,
+    "rawInventorySha256": "9484c20d07e9e3652b514c7300f56f47f5e9bd6bb22f3c141173e3dee168c121",
+    "negativesByFamily": {
+      "accounting": 15,
+      "activation-control": 20,
+      "bootstrap-source": 1,
+      "export-allocations": 18,
+      "files": 13,
+      "handoff": 19,
+      "joining-close": 12,
+      "network-close": 12,
+      "slot-control": 22,
+      "voting-control": 16,
+      "wire-layout": 1
+    },
+    "retries": 0,
+    "producerReceiptSha256": "00ea89e3b71d166f3edae5a721527f50bfa5c85a233b32fd71e31f8c50069ec6",
+    "verificationReceiptSha256": "f4d10dafb6c0d5bc95e4a1883e4ec3231b1d908185009289681b961e2de1ebf5",
+    "producerArchive": {
+      "name": "producer.tar.gz",
+      "bytes": 52719699,
+      "sha256": "57fbff2dd5264368955ef8baca806e420eeab3d00983537cb546ab525dae784f",
+      "verifiedEntries": 17036
+    },
+    "verificationArchive": {
+      "name": "verification.tar.gz",
+      "bytes": 48975,
+      "sha256": "0920c3989c51757b32618deb3a1cf4b0fa8cbab0ecec2a2d536817bf8875e59b",
+      "verifiedEntries": 3
+    },
+    "fullNativeMaximumQualified": false,
+    "phase3Complete": false,
+    "archiveDirectory": "v53-small-backup-be533699-20261210",
+    "verifiedOriginalFirst": true,
+    "originalPreserved": true
+  },
+  "retainedPublication": {
+    "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+    "priorRun": "48672911572",
+    "inputInventorySha256": "7802a9991ad19f44cca5606c7f6052df09f82548f0501e5583212795f1d2528b",
+    "requestSha256": "6397e8dc2273c906076a408f1452c7530ee3becafcdd034759e56d7361fc1af8",
+    "scope": "one node-1 to node-2 PUBLISH on retained applied-1 with four original intents and a cold reopen",
+    "localCpuIds": [
+      8,
+      10
+    ],
+    "rpcSeconds": 300,
+    "maxAttempts": 3,
+    "roundHours": 20,
+    "sha256IntrinsicEnabled": false,
+    "bytesHashedPerCpuTrial": 536870912,
+    "localCpuSeconds": {
+      "fast": 0.276982226,
+      "slow": 2.430977385
+    },
+    "priorVmDefaultCpuSeconds": 1.9774676605,
+    "trialDigest": "b1ef2080b7d65133586bd09a53db3aa0839754e9e256e7958f953604ebcc5783",
+    "attempts": 3,
+    "retries": [
+      "DEADLINE",
+      "DEADLINE"
+    ],
+    "sendToAckMs": 735723,
+    "coverageToRetiredMs": 38343,
+    "sendOffsetMs": [
+      0,
+      300006,
+      600007
+    ],
+    "readOffsetMs": [
+      1,
+      300006,
+      600008
+    ],
+    "ackSha256": "76eb9778f695004b0e5b8ee98983029f36f1b1098485a9b46136179baddd0dca",
+    "coldMatches": true,
+    "terminalLeases": 0,
+    "logSha256": "cc1a95bf6cf23b0c7ae13ef5d082c54c1921e25dd9fa6f977fa9b7ea432f7d3f"
+  },
+  "dispatchReview": {
+    "observedAt": "2026-12-11T02:03:55.359259+00:00",
+    "master": "09468a31ce1bfaffcaa2c6f7ce74179952a79e3a",
+    "registeredManual": 4,
+    "existingFastForwards": 14,
+    "sourceRef": "experiment/v53-maximum-native-be533699c6fc",
+    "sourceRefPublished": false,
+    "workflowCount": 18,
+    "selectedJobs": 565
+  },
+  "diagnosticArchive": {
+    "file": "v53-maximum-native-48672911572-1/group2-local-readiness-be533699.zip",
+    "sha256": "9641f1121ce22d2c8d776981e0af90032247d352fc330b1262918ed2a78e08c9",
+    "bytes": 23351
+  },
+  "paidRunStartedForThisSource": false,
+  "fullMaximumOriginalQualified": false,
+  "phase3Complete": false
+}

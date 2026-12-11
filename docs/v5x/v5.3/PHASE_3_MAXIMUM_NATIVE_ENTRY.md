@@ -588,3 +588,23 @@ In both replays the receiver reproduced the same wire ACK on cold reopen and
 all owners released their leases. The timings cover one observation per version. A complete
 corrected-source Group 2 capture and independent replay are still pending.
 [Physical inputs, timings and backup receipts](phase3-evidence/covered-publication-48672911572.json)
+
+A third local replay used the frozen `be533699` build and disabled the JVM's
+SHA-256 intrinsic. Hashing 512 MiB took 2.431 CPU seconds in this mode,
+compared with 0.277 locally with the intrinsic and 1.977 on the previous
+paid VM under its default settings. These measurements compare digest throughput.
+The replay restored the same three voters, checked all four recorded retention
+responses, then sent the original node-2 `PUBLISH`. The first two attempts
+reached their 300-second deadlines. The leader received the exact ACK on
+attempt three, 735.723 seconds after its first send. Validated coverage through
+retirement took 38.343 seconds. A cold reopen reproduced the ACK and all
+owners released their leases. This exercises the first BARRIER publication
+in isolation. Full-group timing still requires the native round.
+
+The same frozen build also completed the ordinary-size five-member replacement
+from a verified segmented backup, with 30-second RPCs. The original published
+`FINAL` at index 10 and the stable `BARRIER` at index 11, then cold-reopened
+the stable voter. Independent replay verified the original and rejected all
+149 evidence mutations. The archived build kit was restored with only loopback
+available. All 2,133 compiled files matched and seven maximum-entry tests passed.
+[Timing, physical evidence and offline recovery](phase3-evidence/group2-local-readiness-be533699.json)
