@@ -719,3 +719,20 @@ and the unchanged original of the failed run `48704558444/1`. At the
 11:32 UTC observation on December 11, the full replacement history and its
 independent replay were still pending.
 [Frame hashes, event ordinals and archive digest](phase3-evidence/maximum-native-reserve-48751825853.json)
+
+The same original reported SEAL at 13,837 seconds. During a 60.002-second
+interval after that marker, Linux counted 57.70 GiB of reads through the
+JVM's system calls. The guest work device completed zero block reads and
+44.78 MiB of writes. JVM CPU time increased by 53.62 user seconds and
+13.41 system seconds across its threads. These counters distinguish logical
+reads from storage traffic for this interval. Attribution to an image, voter,
+or individual force operation requires a separate observation.
+
+At 13:16 UTC on December 11 the guest event stream contained 24,152 complete
+records and had yet to reach the joined FINAL. The diagnostic for that point
+reconstructs the index-10 ACCEPT, voter-specific ACK and PROOF from the
+original entry and voter identities. It also checks the certificate and
+published cut on completion. On the failed maximum original it found only
+node-6's ACK. On the completed empty-application control it found all three
+peer ACKs and the published cut. The dated counters, control identities and
+backup hash are in the [observation record](phase3-evidence/maximum-native-sealed-io-48751825853.json).

@@ -1,0 +1,85 @@
+{
+  "schema": "gse-v53-maximum-native-progress-observation-v1",
+  "status": "OBSERVED",
+  "run": 48751825853,
+  "attempt": 1,
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "seedManifestSha256": "1efd54ce57d59fd263cb8ed144d7ddbb17af2769d446ba3dc5692ff0d6fde0bc",
+  "stageMarker": "v53JoiningIntentStage=sealed elapsedSeconds=13837",
+  "sample": {
+    "startUtc": "2026-12-11T13:11:17.761543+00:00",
+    "endUtc": "2026-12-11T13:12:17.763398+00:00",
+    "clockTicksPerSecond": 100,
+    "processId": 4380,
+    "processStartTicks": 35718,
+    "device": "8:16",
+    "elapsedSeconds": 60.001851551,
+    "jvm": {
+      "userTicks": 5362,
+      "systemTicks": 1341,
+      "rchar": 61955412593,
+      "wchar": 51750612,
+      "syscr": 925223,
+      "syscw": 73,
+      "read_bytes": 0,
+      "write_bytes": 35020800
+    },
+    "workDevice": {
+      "reads": 0,
+      "sectorsRead": 0,
+      "readMillis": 0,
+      "writes": 216,
+      "sectorsWritten": 91712,
+      "writeMillis": 477,
+      "busyMillis": 90,
+      "flushes": 7,
+      "flushMillis": 0
+    },
+    "rawSha256": "dd710ae521c30ca506dc7022ab016d4404e3e0a558dd41c7bc3a452007daf3ac"
+  },
+  "eventPrefix": {
+    "utc": "2026-12-11T13:16:44.366695+00:00",
+    "bytes": 7682417,
+    "sha256": "c0ec28f51f5f19e6ccc5bb4e36f333773407298c606bba7a76eeb87a7af211dd",
+    "completeRecords": 24152,
+    "finalObserved": false
+  },
+  "correlationControls": {
+    "historicalFailure": {
+      "eventsSha256": "a7fed671121bf0ff490152bcd4ab63377cabd4e85ab0cc65930e36af9e1fcf41",
+      "totalEvents": 34164,
+      "acksReceived": {
+        "node-6": 1
+      },
+      "finalSlotComplete": false
+    },
+    "completedEmptyControl": {
+      "eventsSha256": "7ddac6b3f367d1178f1d526c0ab443f2214378f9d99c7c57425809858a042067",
+      "totalEvents": 39102,
+      "acksReceived": {
+        "node-3": 1,
+        "node-6": 1,
+        "node-2": 1
+      },
+      "finalSlotComplete": true
+    }
+  },
+  "additionalMutations": [
+    "entry-index",
+    "ACCEPT-record",
+    "ACCEPT-ballot",
+    "PROOF-record",
+    "published-entry",
+    "published-certificate",
+    "same-wrong-response-at-both-ends"
+  ],
+  "archive": {
+    "path": "v53-maximum-native-48751825853-1/sealed-jvm-io-and-final-binding.zip",
+    "bytes": 14647,
+    "sha256": "67a131e6cb46574192b4050338ede37e3226394de1842e5e329fc780aac4d857"
+  },
+  "nodeSpecificIoMeasured": false,
+  "individualForceLatencyMeasured": false,
+  "originalHistoryQualified": false,
+  "phase3Complete": false
+}
