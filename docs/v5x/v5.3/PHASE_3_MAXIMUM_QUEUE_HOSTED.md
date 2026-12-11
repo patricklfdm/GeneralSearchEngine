@@ -40,7 +40,10 @@ archives and missing/incorrect negative outcomes cannot qualify.
 
 Prepare runs on `ubuntu-24.04`. Execute and verify use
 `[self-hosted, Linux, X64, gse-v53-large-evidence]`, serialized with the existing
-maximum-transition/native workflows. No suitable host is currently available.
+maximum-transition/native workflows. A previous job's host admission applies
+only to that job. For example, runner 26 accepted the maximum native original
+at `be533699`; the queue workflow has its own workspace checks at execute
+and verify time. [Native run 48704558444](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48704558444)
 The existing shared capacity checker is reused without relaxing its limits:
 
 | Admission point | Minimum free disk |

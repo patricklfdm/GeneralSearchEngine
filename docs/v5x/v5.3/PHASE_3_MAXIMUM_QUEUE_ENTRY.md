@@ -118,3 +118,14 @@ recovered, FINAL and BARRIER published, and close returned the queue to zero.
 The original ran once in 858 seconds. After restoring the archive from D, a
 fresh process reproduced the complete verifier receipt, including all 17
 rejections. [Small-profile execution and backup digests](phase3-evidence/segmented-queue-218bda39-local.json)
+
+At `be533699`, the hosted native preparation and an independent local queue
+preparation matched on all 5,706 Git files, compiled classes, toolchain and
+dependencies. The local original held seven sends with 62,141,613 bytes
+queued. After the eighth send was refused, the same request recovered.
+The original published FINAL at index 6 and BARRIER at index 7. Close returned
+the queue to zero. The peak over the whole history was 62,142,358 bytes.
+Replay from the D-drive archive reproduced the verifier receipt byte for byte,
+including 17 rejected mutations. This run covers the small segmented profile.
+The maximum-image queue still requires its dedicated original and replay.
+[Frozen inputs and replay receipts](phase3-evidence/queue-source-be533699.json)

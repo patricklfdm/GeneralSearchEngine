@@ -1,0 +1,99 @@
+{
+  "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "profile": "joint-queue-final-64mib-segmented",
+  "nativeSeed": {
+    "context": {
+      "kind": "github",
+      "repository": "patricklfdm/GeneralSearchEngine",
+      "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+      "ref": "refs/heads/experiment/v53-maximum-native-be533699c6fc",
+      "event": "workflow_dispatch",
+      "run": "48704558444",
+      "attempt": "1",
+      "workflow": ".github/workflows/v53-maximum-native-resources.yml"
+    },
+    "artifact": {
+      "archiveSha256": "5c08a1a31cccd772de46ccb183fe064dfd20016292b58c15492a0f63e059fb50",
+      "artifactId": 16483560208,
+      "manifestSha256": "00ab0b1b4f7ae554b39e9614cc5d208c68b3e5af98267fdc9a00d28f0f047b5f",
+      "zipBytes": 36004101,
+      "zipSha256": "748942f53fe41b99d983e091140b57ad0ba0dc1983a152ee63d68334bd2af175"
+    },
+    "gitFiles": 5706,
+    "preparation": {
+      "reportSha256": "3d49ba1afd1eede8d5e0345bad90d450ebd9b6eaea7963343e02241265db6649",
+      "tests": 10,
+      "execution": {
+        "elapsedSeconds": 27.232,
+        "exit": 0
+      }
+    }
+  },
+  "commonPins": {
+    "sourceSha256": "4c3a79349a27f31c80986c2904c6b62caea8765412bd938c1f04c1708d6d95c6",
+    "buildSha256": "e0546a839f4e8a9458a88fdc239d8e04c3a9c0b3ab44e31589c5119b72cab30c",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "queueSeed": {
+    "sha256": "6a056218bf9fb17285350335521cfceadfd0b4ce683198d03516e7d8620f7077",
+    "readerSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a",
+    "preparation": {
+      "reportSha256": "811ca9b87a84895b42cc7a5291f8a35d29db27ec9396228208242c515a72e73c",
+      "tests": 10,
+      "execution": {
+        "exit": 0,
+        "elapsedSeconds": 20.569
+      }
+    }
+  },
+  "preparationArchive": {
+    "directory": "v53-maximum-native-48704558444-1",
+    "name": "preparation-crosscheck.zip",
+    "bytes": 35968327,
+    "sha256": "9e220bbd5cdcb92a1cb0baab70f692a01ad1c704440ecc43152d5d17f433fdc4"
+  },
+  "localOriginal": {
+    "scope": "joint-queue-completion-component-only",
+    "status": "PASS",
+    "execution": {
+      "elapsedSeconds": 736.36,
+      "exit": 0
+    },
+    "retries": 0,
+    "nativeJUnit": {
+      "className": "io.github.patricklfdm.generalsearch.replication.V53QueueCompletionQualification",
+      "errors": 0,
+      "failures": 0,
+      "method": "segmentedQueuePressureCompletesSameNativeHistory",
+      "retries": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "producerReceiptSha256": "9bd2041735bb517491effa9d4ac6f7e8b373aed73b985ce04e93b62a9bc49e9f",
+    "rawInventorySha256": "d415694c6a1e0b3c40a61a1c989aa068bf9784cc8e3fada2e52ffaa7f0676e07",
+    "maximumQueuedBytes": 62142358,
+    "queuedBytesAtEighthSendRefusal": 62141613,
+    "capacityRefusals": 1,
+    "wireLayout": "SEGMENTED_BACKUP",
+    "nativeFinalCompleted": true,
+    "evidenceNegatives": 17,
+    "storageEvents": [
+      "SEVEN_SENDS_HELD",
+      "EIGHTH_SEND_REFUSED"
+    ],
+    "archive": {
+      "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+      "archive": "segmented-queue-original.tar.gz",
+      "sha256": "0625c7fa7620e00b8516e32a5c4516d53306f8b4ef8b5572b691bf4db75dc0d5",
+      "archiveBytes": 31713762,
+      "replayReceiptSha256": "1ff20ff8ff144164b031382b800175b055f0b501c0644ed77cb57ae9ce695e8a",
+      "freshProcess": true,
+      "negatives": 17,
+      "profile": "joint-queue-final-64mib-segmented",
+      "directory": "v53-segmented-queue-be533699-20261210"
+    }
+  },
+  "fullMaximumQueueQualified": false,
+  "phase3Complete": false
+}
