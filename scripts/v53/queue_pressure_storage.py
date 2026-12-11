@@ -5,6 +5,7 @@ its installed joint authority; producer hashes cannot authorize other files.
 """
 from pathlib import Path
 from . import publication_resource_evidence as publication
+from . import replica_storage_coverage as coverage
 
 need=publication.need
 DIRECTORY='queue-storage-captures'
@@ -41,28 +42,40 @@ def load(root,original,*,rehearsal=False):
         files=publication.native.c.inventory(root/name)
         need(files==original,'queue storage differs from original joint authority')
         copies[name]=describe(files)
-    return dict(points=index['points'],copies=copies,original=describe(original),storage=publication.baseline(original))
+    installed=describe(original)
+    extents={path:dict(directory=True) if body is None else dict(bytes=len(body),sha256=installed['files'][path])
+             for path,body in original.items()}
+    return dict(points=index['points'],copies=copies,original=installed,storage=publication.baseline(original),
+                installedExtents=extents)
 
 
-def replay(value,markers,trace,*,rehearsal=False):
+def replay(value,markers,trace,*,states,rehearsal=False):
     expected=names(rehearsal)
-    need(type(value) is dict and set(value)=={'points','copies','original','storage'} and
+    need(type(value) is dict and set(value)=={'points','copies','original','storage','installedExtents'} and
          type(value['points']) is list and len(value['points'])==2 and set(value['copies'])==set(expected),
          'queue storage complete captures')
     observations=[]
+    previous_end=-1
     for name,point in zip(expected,value['points']):
         need(type(point) is dict and set(point)=={'event','node','eventIndex','beforeSequence','afterSequence','files'} and
              point['event']==name and point['node']=='node-1','queue storage original owner')
         marker=markers[name];before=point['beforeSequence'];after=point['afterSequence']
         need(all(type(point[k]) is int for k in ('eventIndex','beforeSequence','afterSequence')) and
              before==marker['sequence'] and point['eventIndex']==marker['eventIndex'] and
-             0<=before<=after<len(trace['changes']),'queue storage exact resource interval')
+             0<=before<=after<len(trace['changes']) and previous_end<=before,'queue storage exact resource interval')
+        previous_end=after
         actual=value['copies'][name]
         need(actual==value['original'] and point['files']==file_rows(actual['files']),'queue storage original inventory')
         # CONTROL/WAITER callbacks may run while files are copied. Storage may
         # not change at any resource transition in the original interval.
         for row in trace['changes'][before:after+1]:
             need(publication.usage(row['usage'])==value['storage'],'queue storage original reservations')
+        # The joint installation has released the pre-grant floor. Every file
+        # must still belong to its own live lease when this snapshot starts.
+        coverage.compare(value['installedExtents'],states[before],{})
+        for row in trace['changes'][before+1:after+1]:
+            need(all(charge['unit'] in ('CONTROL','WAITER') for charge in row['removed']+row['added']),
+                 'queue storage ownership changed during capture')
         original=value['original']
         observations.append(dict(event=name,node='node-1',eventIndex=point['eventIndex'],beforeSequence=before,afterSequence=after,
             inventorySha256=publication.sha(publication.f.canonical(original['files'])),
@@ -91,4 +104,8 @@ def check_result(value,*,image_bytes=None):
              0<row['queuedBytes']<=64*publication.MIB,'queue storage result observation')
         if image_bytes is not None:
             need(row['physicalApplicationBytes']==row['imageCopies']*image_bytes,'queue storage maximum original images')
-    need(value['points'][0]['inventorySha256']==value['points'][1]['inventorySha256'], 'queue storage result original inventory')
+    held,refused=value['points']
+    need(all(held[k]==refused[k] for k in ('inventorySha256','physicalBytes','physicalApplicationBytes','imageCopies',
+                                            'reservedMetadataBytes','reservedStagingBytes')), 'queue storage result original inventory')
+    need(held['afterSequence']<=refused['beforeSequence'] and held['eventIndex']<=refused['eventIndex'],
+         'queue storage result capture order')

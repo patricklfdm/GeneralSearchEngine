@@ -143,20 +143,16 @@ def replay(value,*,rehearsal=False,multi_chunk_rehearsal=False,wire_layout=histo
         need(trace['metadataLimit']==384*t.MIB and trace['stagingLimit']==maximum.resources.LIMITS[maximum.resources.DEFAULT],
              'queue completion default resource limits')
     need(trace['queueLimit']==64*t.MIB,'queue completion frozen queue')
-    accounting=t.replay(trace);states=[];state={}
-    for row in trace['changes']:
-        for charge in row['removed']:del state[t.key(charge)]
-        for charge in row['added']:state[t.key(charge)]=charge
-        states.append(dict(state))
+    accounting=t.replay(trace)
     points=receipt['points']
     expected_points=[name.replace('EIGHTH_SEND_REFUSED','EIGHTH_SEND_DELIVERED') if rehearsal else name for name in POINTS]
     need([p['event'] for p in points]==expected_points,'queue completion complete milestones')
-    previous=-1;event_index=-1
+    previous=0;event_index=0
     for point in points:
         at=point['sequence'];index=point['eventIndex']
-        need(set(point)=={'event','sequence','queued','eventIndex'} and type(at) is int and previous<=at<len(states) and
+        need(set(point)=={'event','sequence','queued','eventIndex'} and type(at) is int and previous<=at<len(trace['changes']) and
              type(index) is int and event_index<=index<=len(events) and
-             point['queued']==trace['changes'][at]['usage']['queued'],'queue completion checkpoint binding')
+             type(point['queued']) is int and point['queued']==trace['changes'][at]['usage']['queued'],'queue completion checkpoint binding')
         previous=at;event_index=index
     markers=dict(zip(expected_points,points));start=markers['JOINT_BEFORE_PRESSURE']['eventIndex'];end=markers['FINAL_BEGIN']['eventIndex']
     installed=[i for i,v in enumerate(events) if v.get('event')=='CONTINUOUS_INSTALLED' and v.get('ordinal')==2]
@@ -207,6 +203,15 @@ def replay(value,*,rehearsal=False,multi_chunk_rehearsal=False,wire_layout=histo
         need(len(failures)==2 and {v['reason'] for v in failures}=={'CAPACITY','IO'} and
              all(v['request']==failed_hash for v in failures) and
              any(v['direction']=='INBOUND' and v['node']=='node-1' and v['reason']=='CAPACITY' for v in failures),'queue completion classified refusal')
+    # The full journal was validated above. Keep lease maps for only the three
+    # observations that need individual owners.
+    checkpoints={markers[name]['sequence'] for name in ('JOINT_BEFORE_PRESSURE',*pressure_storage.names(rehearsal))}
+    states={};state={}
+    for row in trace['changes']:
+        for charge in row['removed']:del state[t.key(charge)]
+        for charge in row['added']:state[t.key(charge)]=charge
+        if row['sequence'] in checkpoints:
+            states[row['sequence']]=dict(state)
     baseline={k:v for k,v in states[markers['JOINT_BEFORE_PRESSURE']['sequence']].items() if k[1].startswith('source-export-')}
     need(len(baseline)==2,'queue completion original live exports')
     sizes={frames[answers[session[5]]][2] for session in sessions.values()}
@@ -222,9 +227,9 @@ def replay(value,*,rehearsal=False,multi_chunk_rehearsal=False,wire_layout=histo
              'queue completion six original exports')
         if rehearsal:need(point['queued']+size<=64*t.MIB,'queue completion rehearsal below bound')
         else:queue.byte_refusal(trace['changes'][point['sequence']]['usage'],size)
-    need(markers['PRESSURE_DRAINED']['queued']<t.MIB and markers['CLOSED']['queued']==0 and not states[-1],
+    need(markers['PRESSURE_DRAINED']['queued']<t.MIB and markers['CLOSED']['queued']==0 and accounting['closed'],
          'queue completion drained and closed')
-    storage=pressure_storage.replay(value.get('storagePressure'),markers,trace,rehearsal=rehearsal)
+    storage=pressure_storage.replay(value.get('storagePressure'),markers,trace,states=states,rehearsal=rehearsal)
     result=dict(status='PASS',scope='multi-chunk-completion-rehearsal' if multi_chunk_rehearsal else 'small-image-completion-rehearsal' if rehearsal else 'joint-queue-completion-component-only',sessions=4,capacityRefusals=0 if rehearsal else 1,
                 nativeFinalCompleted=True,queuePressureQualified=not rehearsal,maximumQueuedBytes=accounting['maximumObservedReservations']['queued'],
                 phase3Complete=False,combinedMaximumQualified=False,pressureStorage=storage)

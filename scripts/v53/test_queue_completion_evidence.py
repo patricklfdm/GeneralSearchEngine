@@ -27,6 +27,15 @@ class QueueCompletionEvidenceTest(unittest.TestCase):
     def test_empty_closed_resources_do_not_replace_actual_completion_boundaries(self):
         with self.assertRaisesRegex(ValueError,'^queue completion complete milestones$'):q.replay(self.value())
 
+    def test_checkpoints_require_nonnegative_indices_and_integer_byte_counts(self):
+        for field,invalid in (('sequence',-1),('eventIndex',-1),('queued',False)):
+            value=self.value()
+            points=[dict(event=name,sequence=0,eventIndex=0,queued=0) for name in q.POINTS]
+            points[0][field]=invalid
+            value['receipt']['points']=points
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'^queue completion checkpoint binding$'):
+                q.replay(value)
+
     def test_historical_v1_receipt_cannot_claim_new_storage_capture_qualification(self):
         value=self.value();value['receipt']['schema']='gse-v53-queue-completion-v1'
         with self.assertRaisesRegex(ValueError,'^queue completion scope$'):q.replay(value)

@@ -24,8 +24,11 @@ authorize another snapshot. Identical image contents in different locations
 count as separate physical copies.
 
 Storage reservations are derived from these original files using the existing
-publication resource rules. Every trace transition during each copy must agree,
-including intermediate transitions when the endpoint counters happen to match.
+publication resource rules. At each snapshot the reader reconstructs the live
+leases from the complete journal and maps every physical file to its owner.
+Each owner must cover its own files, including separate copies with identical
+contents. The reader rejects storage additions and removals during the copy,
+including transfers reversed before the copy ends.
 CONTROL and WAITER callbacks may change; they cannot hide storage growth. The
 result retains physical bytes, physical application bytes, image copies,
 metadata/staging reservations and the queued bytes at each exact checkpoint.
@@ -54,9 +57,7 @@ The two snapshots use the existing bounded original archive; pressure cannot
 be completed by extending its deadline.
 
 The [maximum-image entry](PHASE_3_MAXIMUM_QUEUE_ENTRY.md) still requires native
-Linux and its published disk/memory checks. The operator has no qualifying
-machine currently and will arrange one after development. This batch does not
-dispatch a workflow or bypass the environment gate. Full maximum execution,
+Linux and its published disk/memory checks. Full maximum queue execution,
 combined-resource coverage and final-source admission remain open.
 
 ## Development evidence
@@ -74,7 +75,17 @@ Both checkpoints show four physical images (83,468 bytes), 274,346 total physica
 bytes, 35,820,334 reserved metadata bytes and 139,973 reserved staging bytes. Its
 685,231-byte queue observation is a rehearsal, not aggregate-byte refusal.
 
-The related Python suite passes 196 tests; 30 optimized checks and 19 contract
-tests also pass (test groups overlap). The corrected full-pressure 17-negative
-gate and maximum-image 20-negative gate have not executed. All five Phase 3
-closure gaps remain open.
+The development suite passed 196 tests, with 30 optimized checks and 19 contract
+tests in overlapping groups. The later
+[segmented original at `be533699`](phase3-evidence/queue-source-be533699.json)
+completed the full-pressure gate and all 17 negative cases.
+
+A December 11 replay of that original reproduced an ownership error in the
+reader. Changing six journal entries for a generation image to another owner
+preserved every byte count and passed the previous reader. The corrected reader
+rejects that change at the missing owner. On the untouched journal it reproduces
+the archived original result and all 17 rejection results. At sequences 3237 and
+3240, node 1 held four image files totaling 16,919,968 bytes within 17,110,866
+physical bytes, with 62,141,613 bytes queued at each checkpoint. This replay
+covers the segmented component. The maximum-image queue requires its own
+continuous history and 20 rejection checks.
