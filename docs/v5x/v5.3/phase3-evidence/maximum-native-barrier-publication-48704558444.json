@@ -1,0 +1,63 @@
+{
+  "run": 48704558444,
+  "attempt": 1,
+  "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "observedAtUtc": "2026-12-11T05:32:18.515212+00:00",
+  "previousFailedRun": 48672911572,
+  "scope": "first BARRIER at index 1 in the original native maximum history",
+  "slot": {
+    "entry": "cab0de46c7350dff65598632a1a8ea5ec7206963c6452396d4a3cf8e00936d43",
+    "certificate": "9cd7c78fb758abaa602861e183fd045bfbb5bdc798bce011c43ca6fc4d35a15c",
+    "completion": "005cf286c05672ed6cd1c8791587754149256bacdde9649984fa8ad05d2a74de",
+    "scopeRows": [
+      543,
+      2442
+    ]
+  },
+  "publishExchanges": {
+    "node-2": {
+      "request": "c8d1328ad7eda02cdc0008772cdc27dcb2a8235883b2ff2f20c4424e8572e5e3",
+      "response": "eb446efc4f5a1e1f420be92affa5671be27c128bcbc2c33e5a16df72e0a5ab36",
+      "rowOrdinals": [
+        2171,
+        2199,
+        2204,
+        2205
+      ],
+      "sends": 3
+    },
+    "node-3": {
+      "request": "865c64a8619e2ab33a3b99af5663e3db9cc0eb4e365eb539ced7d64277a945ac",
+      "response": "1e12374b8f7e7a992f6881322aa6b6810f7b54b7962bcf073c700de3fafacaf8",
+      "rowOrdinals": [
+        2300,
+        2322,
+        2326,
+        2327
+      ],
+      "sends": 3
+    }
+  },
+  "elapsedSecondsFromHarnessStart": {
+    "initial-barrier-start": 2222,
+    "initial-barrier-complete": 7966
+  },
+  "archive": {
+    "file": "first-barrier-publication.zip",
+    "sha256": "ea431636577983da37d5821711252058b6fa712fc41d4fc20e7093bf6a3ba09e",
+    "inputBytes": 785580,
+    "inputSha256": "ec2ff90ae10c9681d4f11690f7a60c521e08ef8e9761f0b16bd01b79fd6ae166",
+    "completePrefixRows": 2461,
+    "sourceKitSha256": "f02ad9cfb5fa5d25a177b87eaaf65ffe224b0374705bc0c429bd59ee5ffa9aca",
+    "offlineReplay": "both-voters-and-completion-replayed"
+  },
+  "rejectedAlterations": {
+    "node2-response-digest": "peer response",
+    "node3-request-connection": "peer request",
+    "node3-leader-ack-missing": "missing two PUBLISH replies",
+    "local-completion-missing": "slot completion",
+    "local-completion-digest": "frame digest"
+  },
+  "fullGroupQualified": false,
+  "phase3Complete": false
+}

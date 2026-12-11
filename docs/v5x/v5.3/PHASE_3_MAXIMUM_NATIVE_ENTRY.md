@@ -608,3 +608,19 @@ the stable voter. Independent replay verified the original and rejected all
 149 evidence mutations. The archived build kit was restored with only loopback
 available. All 2,133 compiled files matched and seven maximum-entry tests passed.
 [Timing, physical evidence and offline recovery](phase3-evidence/group2-local-readiness-be533699.json)
+
+### First BARRIER on the replacement host
+
+In run 48704558444, attempt 1 at `be533699`, node 1 received a
+`PUBLISH_ACK` from both node 2 and node 3 for the BARRIER at index 1.
+Each acknowledgement arrived on the third send to that voter. The leader
+then recorded `ROUND_SLOT_COMPLETE` at event 2442. The harness marked
+the start and completion at elapsed seconds 2222 and 7966, an interval
+of 1 h 35 min 44 s including activation. [GitHub job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48704558444/job/149712762600)
+
+Offline replay of the archived prefix matched each request, peer receive,
+peer response and leader receive on the corresponding TCP connection across
+ACCEPT, PROOF, APPLY and PUBLISH. It also checked the completed cut against the
+original entry and certificate. Five alterations to the paid trace were rejected.
+The complete required-four history and its downloaded resource replay were
+still pending at this observation. [Publication receipt](phase3-evidence/maximum-native-barrier-publication-48704558444.json)
