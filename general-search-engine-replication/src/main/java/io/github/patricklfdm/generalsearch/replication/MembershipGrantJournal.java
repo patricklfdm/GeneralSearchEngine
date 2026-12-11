@@ -2556,17 +2556,42 @@ final class MembershipGrantJournal implements AutoCloseable {
         }catch(IOException|RuntimeException|Error error){failed=true;throw error;}
     }
     private void retireCoveredApplication()throws IOException {
-        applicationTransactionIdle();var original=pendingAccept.active();verifyCoveredVote(original);
+        applicationTransactionIdle();var original=pendingAccept.active();var coverage=coveredRetirementGuard(original);
         pendingAccept.checkCoveredCandidate(original);
         require(!replayFiles.present(),"covered application has unexpected replay scratch");
         MembershipGenerationFiles.Guard guard=()->{
-            checkOwner();verifyCoveredVote(original);
+            coverage.check();
             require(pendingAccept.active()==null || Arrays.equals(pendingAccept.active().bytes(),original.bytes()),"covered vote changed during retirement");
         };
         cut.at("PUBLICATION_COVERAGE_VALIDATED");guard.check();
         appliedEnd.retireCovered(current.capsule,current.images(),current.publishedParent(),current.publishedAncestors(),original,identity,guard,cut);
         pendingAccept.clearCovered(original,guard,cut);replayFiles.releaseCompletion();
         cut.at("PUBLICATION_RETIRED");checkOwner();
+    }
+
+    /** The native proof checked by verifyCoveredVote depends on these two original
+     * generations and the durable grants. checkOwner walks both physical inventories
+     * and checks the root, writer and grant journal on each side of every cleanup cut.
+     * Pin their identities so even a reentrant replacement cannot change the proof.
+     * An external verifier or an in-progress retirement has separate evidence to replay. */
+    private MembershipGenerationFiles.Guard coveredRetirementGuard(MembershipPendingAccept.Vote vote)throws IOException {
+        verifyCoveredVote(vote);
+        if(!ownedHistory || !Thread.holdsLock(this) || retirement!=null && retirement.pending())
+            return ()->{checkOwner();verifyCoveredVote(vote);};
+        var published=current;
+        var predecessor=inactive;
+        var inventory=predecessor.pinCompleteInventory();
+        // Each append, replacement or torn-prefix advance installs a new byte array.
+        byte[] grants=journal,tail=tornBasis;
+        Object grantKey=fileKey;
+        return ()->{
+            checkOwner();
+            require(Thread.holdsLock(this) && current==published && inactive==predecessor
+                    && (retirement==null || !retirement.pending()) && grantKey.equals(fileKey)
+                    && journal==grants && tornBasis==tail,
+                    "covered generation or grants changed during retirement");
+            inventory.check();
+        };
     }
 
     private Object key() throws IOException {

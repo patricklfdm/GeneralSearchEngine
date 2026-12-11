@@ -40,6 +40,15 @@ final class MembershipGenerationFiles implements AutoCloseable {
     }
     boolean pending(){return pending!=null;}
     String slot(){return slot;}
+    /** Bind the already verified predecessor to this exact inventory. The journal checks
+     * the physical files, including every image, before calling this guard. */
+    Guard pinCompleteInventory() {
+        require(exists && !pending() && files.containsKey(MembershipCurrentGeneration.MANIFEST),"complete inactive generation required");
+        Object originalDirectory=pathKey;
+        var originals=Map.copyOf(files);
+        return ()->require(exists && !pending() && originalDirectory.equals(pathKey) && originals.equals(files),
+                "covered predecessor inventory changed");
+    }
     boolean incompleteOrSelected(String selected,long currentIndex) throws IOException {
         if(!exists)return false;
         if(!files.containsKey(MembershipCurrentGeneration.MANIFEST))return true;

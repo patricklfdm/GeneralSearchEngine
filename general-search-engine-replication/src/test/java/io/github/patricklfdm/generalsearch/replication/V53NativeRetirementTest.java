@@ -4,12 +4,71 @@ import java.nio.file.*;
 import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.*;
 import static io.github.patricklfdm.generalsearch.replication.MembershipFormat.*;
 import static io.github.patricklfdm.generalsearch.admission.OfflineApplication.*;
 
 class V53NativeRetirementTest {
     @TempDir Path temp;
+    private static Path predecessorImage(Path node)throws java.io.IOException {
+        var selector=decode(Files.readAllBytes(node.resolve("selector.gsr")),"records","SELECTOR");
+        String slot=(String)selector.value().get("generation");
+        Path prior=node.resolve("generations").resolve(slot.equals("a")?"b":"a");
+        try(var images=Files.newDirectoryStream(prior,"*.image")){return images.iterator().next();}
+    }
+    @ParameterizedTest
+    @ValueSource(strings={"image-bytes","image-inode","selector"})
+    void changedPublicationAuthorityAtFirstDeleteLeavesCoveredFilesAndVote(String damage)throws Exception {
+        var f=new V53BootstrapPublicationTest.Fixture(Files.createDirectory(temp.resolve("group")),
+                Files.createDirectory(temp.resolve("records")),3,false);
+        f.ownedHistory=true;f.nativeApplication=true;f.campaign(1);
+        var target=f.request.targets().getFirst();
+        Path node=target.replicaDirectory(),end=node.resolve("applied-end");
+        var before=new TreeSet<String>();
+        f.observer=(voter,operation,event)->{
+            if(!voter.equals(target) || !operation.equals("publish-1") || !event.equals("COVERED_END_BEFORE_DELETE"))return;
+            try(var members=Files.list(end)){members.forEach(p->before.add(p.getFileName().toString()));}
+            Path file=damage.equals("selector")?node.resolve("selector.gsr"):predecessorImage(node);
+            byte[] bytes=Files.readAllBytes(file);
+            if(damage.equals("image-inode")) {
+                Path replacement=Files.write(temp.resolve("replacement"),bytes);
+                Files.move(replacement,file,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
+            }else{bytes[bytes.length-1]^=1;Files.write(file,bytes);}
+        };
+        assertThrows(IllegalArgumentException.class,()->f.publishOnce(1,false));
+        assertTrue(before.contains("plan.json"));
+        try(var members=Files.list(end)){
+            assertEquals(before,new TreeSet<>(members.map(p->p.getFileName().toString()).toList()));
+        }
+        assertNotNull(MembershipPendingAccept.decode(Files.readAllBytes(node.resolve(MembershipPendingAccept.FILE))));
+        assertEquals(0,f.resources.usage().leases());
+    }
+    @Test void coldOwnerRechecksPredecessorAfterInterruptedCoveredCleanup()throws Exception {
+        var f=new V53BootstrapPublicationTest.Fixture(Files.createDirectory(temp.resolve("group")),
+                Files.createDirectory(temp.resolve("records")),3,false);
+        f.ownedHistory=true;f.nativeApplication=true;f.campaign(1);
+        var target=f.request.targets().getFirst();
+        Path node=target.replicaDirectory();
+        f.observer=(voter,operation,event)->{
+            if(voter.equals(target) && operation.equals("publish-1") && event.equals("COVERED_END_FILE_DELETED"))
+                throw new V53NativeApplicationTest.Stop();
+        };
+        assertThrows(V53NativeApplicationTest.Stop.class,()->f.publishOnce(1,false));
+        Path image=predecessorImage(node);
+        byte[] original=Files.readAllBytes(image),changed=original.clone();changed[changed.length-1]^=1;
+        Files.write(image,changed);
+        assertThrows(IllegalArgumentException.class,()->f.open(target,"cold-damaged"));
+        assertTrue(Files.exists(node.resolve("applied-end/plan.json")));
+        assertNotNull(MembershipPendingAccept.decode(Files.readAllBytes(node.resolve(MembershipPendingAccept.FILE))));
+        Files.write(image,original);
+        try(var owner=f.open(target,"cold-recovered")){
+            assertTrue(owner.currentCertificate().isEmpty());assertEquals(1L,publishedIndex(node));
+            assertFalse(Files.exists(node.resolve("applied-end")));
+        }
+        assertEquals(0,f.resources.usage().leases());
+    }
     static long publishedIndex(Path directory)throws Exception {
         var selector=decode(Files.readAllBytes(directory.resolve("selector.gsr")),"records","SELECTOR");
         var generation=decode(Files.readAllBytes(directory.resolve("generations/"+selector.value().get("generation")+"/generation.gsr")),"records","GENERATION");

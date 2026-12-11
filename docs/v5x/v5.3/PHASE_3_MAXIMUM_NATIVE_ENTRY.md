@@ -563,3 +563,28 @@ binds each acknowledgment to the requesting leader socket, the opposite peer
 socket and the response digest. This resolves the missing-reply observation
 from run 48611461841 for this BARRIER. Maximum qualification requires the
 complete original and its independent replay. [Run 48672911572](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48672911572)
+
+### First BARRIER publication
+
+Run 48672911572 ended after 1 h 54 min 52 s in the native test. Node 2 read
+all three requests for the same `PUBLISH`. It forced the new selector, then
+finished clearing the covered vote just as node 1 exhausted its third RPC
+attempt. The leader received no `PUBLISH_ACK`. The failed original, guest
+database and resource retirement receipt were verified off-host.
+
+During native publication the journal now validates coverage once, then pins
+the exact published generation, predecessor inventory and durable grants for
+the lifetime of that cleanup. Every deletion boundary still checks the writer,
+selector, inode identities and file contents. Reopening the journal reconstructs
+the proof from storage. Regression tests exercise an altered image, an identical
+image on a replacement inode, an altered selector, and interrupted cleanup with
+a damaged predecessor on cold open.
+
+Two sequential local TCP replays started from fresh copies of the same hosted
+`applied-1` snapshot and the same four recorded retention requests. The interval
+from validated coverage to completed retirement fell from 80.116 s to 7.265 s.
+Time from sending `PUBLISH` to receiving its ACK fell from 194.390 s to 125.411 s.
+In both replays the receiver reproduced the same wire ACK on cold reopen and
+all owners released their leases. The timings cover one observation per version. A complete
+corrected-source Group 2 capture and independent replay are still pending.
+[Physical inputs, timings and backup receipts](phase3-evidence/covered-publication-48672911572.json)

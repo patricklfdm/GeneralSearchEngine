@@ -1,0 +1,123 @@
+{
+  "scope": "First BARRIER publication on the retained applied-1 maximum image",
+  "hosted": {
+    "run": "48672911572",
+    "attempt": 1,
+    "source": "218bda39759c86f78a04938e28d88c1bf3d3eb9c",
+    "group": 2,
+    "status": "FAIL",
+    "error": "membership exchange deadline",
+    "testSeconds": 6892.199,
+    "rpcSeconds": 300,
+    "originalBudgetHours": 20,
+    "requestSha256": "6397e8dc2273c906076a408f1452c7530ee3becafcdd034759e56d7361fc1af8",
+    "node2SendReadDeadlineRows": [
+      [
+        2094,
+        2096,
+        2105
+      ],
+      [
+        2110,
+        2112,
+        2154
+      ],
+      [
+        2157,
+        2161,
+        2184
+      ]
+    ],
+    "sendOffsetSeconds": [
+      0.0,
+      345.773,
+      689.171
+    ],
+    "readOffsetSeconds": [
+      22.282,
+      370.17,
+      712.073
+    ],
+    "coverageValidatedRow": 2156,
+    "retiredRow": 2185,
+    "ackBeforeReturnRow": 2205,
+    "ackReceived": false,
+    "eventCount": 2217,
+    "reviewedPrefixBytes": 702840,
+    "artifactId": 16475598719,
+    "artifactSha256": "0da5e4611927ace52f50118b0286d38d5adc3e2d14224638bdaf53c5d6cde0d2",
+    "diagnosticSha256": {
+      "junit.xml": "aeb89d99364c7f1b0cefb9d87c4e1204426cb8270022835ea6d23bb33a7c508f",
+      "events.json": "7a2d6ed1f587c242dd55c9c07dea46eb22f03c1cd6fb05defc8fd2cc82ca1dbf",
+      "diagnostics.jsonl": "46adcd97aad466c0a54d504b9acec58c35f819da8839aca0f44423f8df7e9010",
+      "receipt.json": "61fed3e356812dea1e7aa7628986a71a2ae6935680fed0c84e82f874c8b5f264",
+      "maven.log": "48a880def666b3a3df2089e7f476c971ef78436fc43c8e94c05b6cc3abf27fa4"
+    },
+    "backupBytes": 125394944,
+    "backupSha256": "63e76fd877ea80a18726b93fa8ab816a3f4523dd1ab0d3555a94282ca3dc2206",
+    "resourceCleanup": "PASS"
+  },
+  "local": {
+    "environment": "WSL private loopback, CPUs 8 and 10, Temurin 21.0.12, SHA-256 intrinsics enabled",
+    "restoredSnapshotFiles": 126,
+    "restoredNodeOwners": [
+      "node-1",
+      "node-2",
+      "node-3"
+    ],
+    "inventorySha256": "7802a9991ad19f44cca5606c7f6052df09f82548f0501e5583212795f1d2528b",
+    "authenticIntentReplies": [
+      {
+        "request": "6e733785780172214bc79e1a9080bc96a1beab073adb71564f9076aee51f61c7",
+        "reply": "1d6ec64932fc8097b94cbfbbc86a9cdc40af87f20706efde2d0e04bad4730a8b"
+      },
+      {
+        "request": "6551a9d451b9808a19f3ae99b9f21e193e9654423db8b998db612168a69d1ff0",
+        "reply": "387ee48c6fad62636ce953ae682377571744dfb1c970719aae1a31098e6a98a0"
+      },
+      {
+        "request": "5400b7f6da4200d3c2e242f09d8466d5e03220e2c065833dd0d78b083563e481",
+        "reply": "3d0f98e7764e85cc3721cff004b4a360be0de148107f8bfde2a67228c2b32699"
+      },
+      {
+        "request": "369d7bf77d579294035a0930c4dbec253630eb67e0bb9f0c8225bd854718cba6",
+        "reply": "ce6ffee0d265a551f9685551f9c2ad1d8a8bbb20d84209eb93abd9c3019c38af"
+      }
+    ],
+    "runOrder": [
+      "baseline",
+      "fixed"
+    ],
+    "baseline": {
+      "sendToAckMs": 194390,
+      "coverageValidatedToRetiredMs": 80116,
+      "attempts": 1,
+      "ackSha256": "76eb9778f695004b0e5b8ee98983029f36f1b1098485a9b46136179baddd0dca",
+      "coldAckMatches": true,
+      "terminalLeases": 0,
+      "logSha256": "81898c2518cae3c2c95bcf25b959b77a13263f3e5f08b9b95692b6cccd82321f"
+    },
+    "fixed": {
+      "sendToAckMs": 125411,
+      "coverageValidatedToRetiredMs": 7265,
+      "attempts": 1,
+      "ackSha256": "76eb9778f695004b0e5b8ee98983029f36f1b1098485a9b46136179baddd0dca",
+      "coldAckMatches": true,
+      "terminalLeases": 0,
+      "logSha256": "434681f55fe2b1bc7af401a73adf2e8e4fb6347a8569a5dd4aec2495be453485"
+    },
+    "fullGroupQualified": false,
+    "archive": {
+      "directory": "v53-maximum-native-48672911572-1",
+      "file": "publish-covered-replay-48672911572.zip",
+      "bytes": 369451,
+      "sha256": "f97cd0342f585cc324b8d13970a64303cb4c709be2aebb8b676424ea548a331f",
+      "members": 51
+    },
+    "nativeRetirementTests": {
+      "succeeded": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}
