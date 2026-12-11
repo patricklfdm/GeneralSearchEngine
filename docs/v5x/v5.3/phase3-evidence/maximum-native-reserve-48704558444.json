@@ -1,0 +1,146 @@
+{
+  "run": "48704558444",
+  "attempt": 1,
+  "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "profile": "maximum native required-four",
+  "status": "FAIL",
+  "phase3Complete": false,
+  "junitSeconds": 12501,
+  "roundLimitSeconds": 72000,
+  "rpcTimeoutSeconds": 300,
+  "slots": {
+    "1": {
+      "kind": "BARRIER",
+      "entry": "cab0de46c7350dff65598632a1a8ea5ec7206963c6452396d4a3cf8e00936d43",
+      "beginRow": 543
+    },
+    "2": {
+      "kind": "RESERVE",
+      "entry": "cace6519c60e089ad958016815549551e7a764c80a9089168337964566268103",
+      "beginRow": 2790
+    }
+  },
+  "publishRequest": "f7c76cae41db40a5dcfa9ad3818fb059274a058c985c5d5362975e1c04c103b6",
+  "sendRows": [
+    4246,
+    4262,
+    4282
+  ],
+  "receiveRows": [
+    4248,
+    4264,
+    4286
+  ],
+  "deadlineRows": [
+    4257,
+    4281,
+    4305
+  ],
+  "validatedRow": 4306,
+  "beforeReturnRow": 4387,
+  "publishAckObserved": false,
+  "reverseReplies": {
+    "SOURCE_OFFER": 4,
+    "CHUNK": 4,
+    "TRANSFER_COMMIT": 4
+  },
+  "checkpointOriginals": [
+    {
+      "voter": "node-1",
+      "cutIndex": 2,
+      "statement": "f4d8c64c9fcf89d88c9dba0bec86a30b9bafac106b6bd050e3b3396a4aacd07d",
+      "bytes": 512,
+      "sha256": "f8e2985356a6d86da04dd66b861e7a91a5bf1a9fb478a8fbeeb871ff4892b637"
+    },
+    {
+      "voter": "node-3",
+      "cutIndex": 2,
+      "statement": "f4d8c64c9fcf89d88c9dba0bec86a30b9bafac106b6bd050e3b3396a4aacd07d",
+      "bytes": 512,
+      "sha256": "962072c27175798688162ee1d7d6063995e7be6a4663b5e5b47798e8dd9bff98"
+    },
+    {
+      "voter": "node-3",
+      "cutIndex": 2,
+      "statement": "93c39c560ec6cd2b793c771f8d332074381b03f6659247c014c50175d9efbc88",
+      "bytes": 512,
+      "sha256": "9bac92d52b6eda079947635e1c81e1086caa03b27c465b74d36750914e4d6e27"
+    },
+    {
+      "voter": "node-1",
+      "cutIndex": 2,
+      "statement": "93c39c560ec6cd2b793c771f8d332074381b03f6659247c014c50175d9efbc88",
+      "bytes": 512,
+      "sha256": "9140ecfe1e11eb7ec6e2b2667f8dcd635aaafc53636c7b54ca324578fffa9bbb"
+    }
+  ],
+  "timedObservations": [
+    {
+      "event": "BEFORE_REQUEST_WRITE",
+      "node": "node-1",
+      "elapsedSeconds": 0.0
+    },
+    {
+      "event": "AFTER_REQUEST_READ",
+      "node": "node-2",
+      "elapsedSeconds": 22.721
+    },
+    {
+      "event": "BEFORE_REQUEST_WRITE",
+      "node": "node-1",
+      "elapsedSeconds": 344.344
+    },
+    {
+      "event": "AFTER_REQUEST_READ",
+      "node": "node-2",
+      "elapsedSeconds": 369.175
+    },
+    {
+      "event": "BEFORE_REQUEST_WRITE",
+      "node": "node-1",
+      "elapsedSeconds": 720.874
+    },
+    {
+      "event": "AFTER_REQUEST_READ",
+      "node": "node-2",
+      "elapsedSeconds": 761.093
+    },
+    {
+      "event": "HANDLER_FAILED",
+      "node": "node-2",
+      "elapsedSeconds": 1043.176
+    },
+    {
+      "event": "HANDLER_FAILED",
+      "node": "node-2",
+      "elapsedSeconds": 1043.176
+    },
+    {
+      "event": "HANDLER_FAILED",
+      "node": "node-2",
+      "elapsedSeconds": 1043.176
+    }
+  ],
+  "originalEvidence": {
+    "events.json": "9ecc250fa7823396298d10ed9767c4b8b8f6b1cb34cf85e6ecb07c66bd9d7737",
+    "calls.json": "c590516f06a121a70579c492491902d3b827855500fa068bf0ae056b247a6146",
+    "failures.json": "fb1a8367bd18b65698b4df896ac67de4d672aeecdf2e81577fdaeeb1930d31e1",
+    "segment-0000.jsonl": "b7346e65b4b30afdc00e35ffccc8c236e07e210610da235cd1419f26d798f300"
+  },
+  "rawArtifact": {
+    "archiveSha256": "b92ec748468d701e890a0c04c16cebebab5364e11a2d4037fdf90dafb047e177",
+    "artifactId": 16494686235,
+    "manifestSha256": "d2909408751db22dc5ccccccd04f36f89930c4bd5d948abc31e847cf82228c9b",
+    "zipBytes": 33647820,
+    "zipSha256": "9d34d254d8d8cd551d8623ec7a948952344b9aa304bdc996e6e353e5e14af3b1"
+  },
+  "verifiedRetirement": {
+    "archiveSha256": "46d193433548b2dce08a21e43b240d4773e38616f5972af1e62b67f0df9624c1",
+    "attempt": 1,
+    "bytes": 127381504,
+    "cleanup": "PASS",
+    "files": 18916,
+    "run": "48704558444",
+    "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622"
+  }
+}

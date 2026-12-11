@@ -652,3 +652,21 @@ D-drive archive rejected six altered ACK cases and two altered timings.
 These local measurements cover the retained old-voter receiver paths. The
 full activation queue, node-6 and end-to-end publication of this maximum-size
 FINAL still require the native group. [Source, timings and archive hashes](phase3-evidence/final-receiver-maintenance-be533699.json)
+
+### Group two stopped during RESERVE publication
+
+Run `48704558444/1` completed the first BARRIER. For the second entry,
+`RESERVE`, node-1 sent the same PUBLISH to node-2 on three connections.
+Node-2 read all three. During the pending publication it received four
+original checkpoint acknowledgements from node-1 and node-3 for two
+statements ending at cut 2. All twelve reverse transfer exchanges completed.
+The leader recorded its third RPC deadline at event 4305. Node-2 reached
+`PUBLICATION_VALIDATED` at event 4306, with no PUBLISH_ACK observed at the
+leader. The original test failed after 12,501 seconds under its 20-hour
+allowance. [Original GitHub job](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48704558444/job/149712762600)
+
+The archived GitHub raw bundle and the separately backed-up guest files
+matched for the event stream, wire segment, calls and failures. The
+retirement receipt records a verified backup and successful cleanup. The
+required-four original and its acceptance replay remain open.
+[Original frame hashes, event ordinals and retirement receipt](phase3-evidence/maximum-native-reserve-48704558444.json)
