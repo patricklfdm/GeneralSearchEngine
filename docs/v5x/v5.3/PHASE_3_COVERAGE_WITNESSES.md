@@ -146,3 +146,12 @@ coverage checks pass; no runtime, plan selector or frozen limit changed.
 The [carried DATA v2 integration receipt](phase3-evidence/carried-process-cohort.json)
 records the current expanded catalogue checks. Earlier development receipts
 retain their original smaller catalogue and are not rewritten as new execution.
+
+One local ordinary `3-ADD` execution on `be533699` completed FINAL and cold
+recovery. Its independent replay rejected 19 alterations and recorded two as
+inapplicable. Of the three registered selectors for this profile, removal of
+the persisted ballot force was rejected. The original contained neither an
+adoption transaction nor its promise append, so both adoption selectors were
+inapplicable. The verified D-drive archive includes the original seed, raw
+bundle and replay receipt. The complete cohort still needs its other
+originals and hosted workflow observations. [Local execution receipt](phase3-evidence/ordinary-3-add-witness-be533699.json)

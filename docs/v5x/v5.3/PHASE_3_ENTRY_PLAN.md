@@ -153,7 +153,7 @@ charged. This scoped correction does not close the five qualification gaps.
 | --- | --- | --- |
 | component-cohorts | Twelve source-bound catalogues and their independent readers | Complete current-source original histories, exact negatives and undeleted failures |
 | combined-resources | Native accounting/custody readers, simultaneous nonempty owner counts, source refusal/recovery, learner cold pressure, capacity continuation and supplementary entries | Feasible combined byte pressure and admitted completion, with actual same-owner lifetime/physical evidence and final-source executions |
-| frozen-coverage | Twenty-two source-derived candidate witnesses and exact negative selectors | Actual original-derived applicability and outcomes; no inferred coverage from counts or labels |
+| frozen-coverage | [24 candidate witnesses](phase3-coverage-witnesses.json) across 12 obligations, including four whose applicability depends on the original | The owning readers must determine applicability from each original and check the selected outcome and reason. The complete cohort records all 24 results in `coverage.json`. |
 | cohort-admission | Seed reconciliation, whole-history replay and exact-attempt workflow observation | One complete matching source/build/tool/reader set, all originals, resource prerequisites and failed-attempt review |
 | final-source-execution | Whole-history workflow partitions and portable replay | Authorized execution of every required history on the final source, followed by independent downloaded replay and requirement-by-requirement audit |
 

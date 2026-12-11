@@ -1,0 +1,100 @@
+{
+  "scope": "one local ordinary profile",
+  "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+  "profile": "3-ADD",
+  "context": {
+    "kind": "local",
+    "source": "be533699c6fc9d2866166efa4ff4c3d7b22c8622",
+    "run": "local-profile-be533699",
+    "attempt": "1"
+  },
+  "phase3Complete": false,
+  "hostedWorkflowAttested": false,
+  "declaredOriginals": 1,
+  "referenceRun": "48704558444",
+  "commonPins": {
+    "sourceSha256": "4c3a79349a27f31c80986c2904c6b62caea8765412bd938c1f04c1708d6d95c6",
+    "buildSha256": "e0546a839f4e8a9458a88fdc239d8e04c3a9c0b3ab44e31589c5119b72cab30c",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970",
+    "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99"
+  },
+  "readerSha256": "4820d0a8e1aec2b70dd9a4630f4781e7fddaf8b8a07a7c0410befb4dc06a073c",
+  "planSha256": "79ad64b7d67d915f6e8d8517d75231f00efa3b4748bd8c3ac9ba5cbedf8b5143",
+  "timings": {
+    "prepare": 34.302,
+    "execute": 1126.819,
+    "replay": 234.883
+  },
+  "seedArchiveSha256": "732ec1806d3e6c63d2f55dafd190e0e4318d7943c671b2e1d36f3ff0deeb5ef4",
+  "rawArchiveSha256": "83418120d9e19d8bf66df20047bf86bd592a7437c813079f79f39c016380063a",
+  "replayReceiptSha256": "5d9e3737e3a227fba96d6ebe15419a597a7bef8c67913201d07d3325bf815bca",
+  "status": "PASS",
+  "negativeCounts": {
+    "REJECTED": 19,
+    "NOT_APPLICABLE": 2
+  },
+  "observations": [
+    {
+      "id": "activation-ballot",
+      "requirement": "3A-activation",
+      "cohort": "profiles",
+      "unit": "3-ADD",
+      "histories": [
+        "3-ADD"
+      ],
+      "selector": {
+        "suite": "ballot",
+        "case": "force-missing",
+        "variant": "default"
+      },
+      "condition": "always",
+      "outcome": "REJECTED",
+      "reason": "joining ballot exact allocator force order",
+      "rawArchiveSha256": "83418120d9e19d8bf66df20047bf86bd592a7437c813079f79f39c016380063a",
+      "owningReplaySha256": "59f9a16f9ceb2ce00b07eeef8659349e8b5ab7a01fe91170e9262cafb124e5b4"
+    },
+    {
+      "id": "activation-adoption",
+      "requirement": "3A-activation",
+      "cohort": "profiles",
+      "unit": "3-ADD",
+      "histories": [
+        "3-ADD"
+      ],
+      "selector": {
+        "suite": "ballot",
+        "case": "adoption-fence-missing",
+        "variant": "default"
+      },
+      "condition": "original-adoption-transaction",
+      "outcome": "NOT_APPLICABLE",
+      "reason": "no original adoption transaction",
+      "rawArchiveSha256": "83418120d9e19d8bf66df20047bf86bd592a7437c813079f79f39c016380063a",
+      "owningReplaySha256": "59f9a16f9ceb2ce00b07eeef8659349e8b5ab7a01fe91170e9262cafb124e5b4"
+    },
+    {
+      "id": "profile-selector-applicability",
+      "requirement": "3E-coverage",
+      "cohort": "profiles",
+      "unit": "3-ADD",
+      "histories": [
+        "3-ADD"
+      ],
+      "selector": {
+        "suite": "ballot",
+        "case": "adoption-promise-missing",
+        "variant": "default"
+      },
+      "condition": "original-adoption-transaction",
+      "outcome": "NOT_APPLICABLE",
+      "reason": "no original adoption promise append",
+      "rawArchiveSha256": "83418120d9e19d8bf66df20047bf86bd592a7437c813079f79f39c016380063a",
+      "owningReplaySha256": "59f9a16f9ceb2ce00b07eeef8659349e8b5ab7a01fe91170e9262cafb124e5b4"
+    }
+  ],
+  "backup": {
+    "archivePath": "/mnt/d/GSE-research-archives/v53-3-add-witness-be533699/original-and-replay.zip",
+    "bytes": 69791241,
+    "sha256": "59cd2d74b5551f54c515adf0f7334d586044cfd5075b7680f38a6ae340c1d010"
+  }
+}
