@@ -163,5 +163,96 @@
     "tests": 45,
     "status": "PASS",
     "logSha256": "80bff0ac5e1b1b83fbd71822d925b8bb98e2afa6633e2f6ca37aea8a64f18c3b"
+  },
+  "localReplacement": {
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "execution": "local-WSL2-isolated-loopback",
+    "profile": "5-REPLACE-required-four",
+    "bootstrapSource": "EMPTY",
+    "rawRun": "run-17b97b8c-7240-4842-a8cc-085f0e7301ec",
+    "sourcePins": {
+      "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+      "readerSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a",
+      "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+      "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970"
+    },
+    "mavenSeconds": 1526.039,
+    "retries": 0,
+    "selections": [
+      {
+        "cut": 9,
+        "selection": "5a94e24f20c2db75f2f1b92250a089cc5fb67fc4b2bd76f9a4107704b73d303a",
+        "voters": [
+          "node-1",
+          "node-2",
+          "node-3",
+          "node-6"
+        ]
+      },
+      {
+        "cut": 10,
+        "selection": "0078aef132a28fd022b04e2d7d2161c6f5fd1a1d66377727c88cedec772904cf",
+        "voters": [
+          "node-1",
+          "node-2",
+          "node-6"
+        ]
+      }
+    ],
+    "stableCut": 11,
+    "coldReopened": true,
+    "rawFiles": 7020,
+    "rawBytes": 126166746,
+    "rawInventorySha256": "546b3c5f9faf6edd715264b8fbd35a3486d7a51d33cd819a422df4e50604db94",
+    "negativesByFamily": {
+      "accounting": 15,
+      "activation-control": 20,
+      "export-allocations": 18,
+      "files": 13,
+      "handoff": 19,
+      "joining-close": 12,
+      "network-close": 12,
+      "slot-control": 22,
+      "voting-control": 16
+    },
+    "producerReceiptSha256": "4817b985648f92e35f60aed90138fff5439eb14aaab832f5e7ef23de61a575a5",
+    "verificationReceiptSha256": "bff4717540d2171d96be7d115feb57b9a48773ad2fd70a7b9a831d683583db1c",
+    "archiveDirectory": "v53-required-four-empty-7bcd1141-20261211",
+    "producerArchive": {
+      "name": "producer.tar.gz",
+      "bytes": 52194981,
+      "sha256": "14535967889665fed5edc67e840aa4ba284a6e64470eeb4a4f0f267f703c9e35",
+      "verifiedEntries": 17014
+    },
+    "verificationArchive": {
+      "name": "verification.tar.gz",
+      "bytes": 48530,
+      "sha256": "136d0193ce1b3cbb722747064ba1425873512e559eef854d5713bb38b998d6b1",
+      "verifiedEntries": 3
+    },
+    "workflowExecutionAttested": false,
+    "maximumNativeQualified": false,
+    "phase3Complete": false
+  },
+  "metadataRegressions": {
+    "status": "PASS",
+    "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+    "scope": "local-ancestry-and-promised-source-regressions",
+    "classInventoryMatchesFrozenSeed": true,
+    "classInventorySha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "suites": {
+      "V53PromisedSourceTest": {
+        "cases": 10,
+        "seconds": 131.457,
+        "reportSha256": "f80dc50d5394ddf0851cbaed78cdabad66fa43fe0d709abb4c9788e31c6eeb5d"
+      },
+      "V53RetainedAncestryTest": {
+        "cases": 11,
+        "seconds": 379.897,
+        "reportSha256": "8fb9c73b9516a861a9652e3ccf8323ae6f566854f69773da15e5f20ad0d9129a"
+      }
+    },
+    "archive": "metadata-regressions.tar.gz",
+    "archiveSha256": "8ff27e97affe220e6a5aff38b7d876ba430b77858b0595c3132199a887b35fcd"
   }
 }

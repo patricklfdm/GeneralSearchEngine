@@ -692,3 +692,13 @@ The final runtime passed 33 Java tests across six suites, including publication
 capacity, checkpoint exports, crash/reopen and mutation of a bound image.
 The maximum-native workflow, run and execution-plan contracts passed 45 tests.
 The complete maximum-size cloud history on that commit remains outstanding.
+
+On the same frozen commit, a local five-voter replacement starting with an
+empty application completed on its first execution. Four voters installed
+the joint configuration at cut 9. The run published FINAL at cut 10 and
+reopened the stable configuration at cut 11 after the barrier. An independent
+reader checked the 7,020 original files and rejected all 147 prescribed
+mutations across nine families. The producer and verifier archives were read
+back from the D drive. Two additional suites covering retained ancestry and
+promised sources passed 21 tests against the same compiled classes.
+[Run, quorum selections and archive hashes](phase3-evidence/maximum-reserve-publication-replay.json)
