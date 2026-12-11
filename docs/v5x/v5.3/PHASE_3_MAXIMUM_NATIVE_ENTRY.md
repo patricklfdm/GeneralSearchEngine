@@ -802,3 +802,21 @@ or substituting a different cut in a consistently rehashed cold generation
 caused rejection. The hosted workflow still requires the complete original
 artifact and its independent 150-case negative verification.
 [Original test, selectors, image hashes and offline recovery receipts](phase3-evidence/maximum-native-stable-cold-48751825853.json)
+
+### Complete original available for independent replay
+
+The original job succeeded on attempt 1 of [run 48751825853](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853).
+Its raw artifact contains 7,044 history files in 1,234 directories, totalling
+31,824,826,057 bytes. The D-drive backup occupies 83,976,300 bytes as a ZIP,
+including the producer workspace and receipts. An offline restore checked the
+GitHub ZIP digest, the inner archive digest, every transported file and directory,
+and the separately recorded collection inventory. The frozen reader restored
+the 1,024 documents at sequence 41 from the source backup and verified the
+new bootstrap history against the image recovered after cold reopen. Substituting
+the source image digest for the bootstrap image digest was rejected.
+
+The archive directory `v53-maximum-native-48751825853-1` contains the seed ZIP,
+raw ZIP, GitHub metadata (`artifact-api.json`), the restore driver
+(`restore_raw.py`) and its output (`offline-intake.json`). The hosted verifier
+separately checks physical ownership, the 150 evidence mutations and reader
+memory. [Offline transport and image receipt](phase3-evidence/maximum-native-raw-48751825853.json)
