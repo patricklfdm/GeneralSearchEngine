@@ -34,6 +34,8 @@ jobs:
           persist-credentials: false
       - name: Set up pinned tools
         uses: ./.github/actions/v53-process-setup
+      - name: Check native reader startup
+        run: python -B -m unittest scripts.v53.test_maximum_reader_cli.MaximumReaderCliTest.test_native_reader
       - name: Prepare immutable maximum-image source
         run: python -B -m scripts.v53.maximum_native_hosted prepare --output target/v53-maximum-native-hosted/${{ github.run_id }}-${{ github.run_attempt }}/prepare
       - name: Retain seed

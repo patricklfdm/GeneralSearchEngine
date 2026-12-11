@@ -5,12 +5,15 @@ original rename/learner failures, the explicit qualification timing changes,
 the passing rename rerun and the subsequent learner refusal-reader correction.
 The learner follow-up now passes all six jobs at `571c3d69`, including its
 exact-attempt aggregate. The [prelaunch review](PHASE_3_PRELAUNCH_REVIEW.md)
-records the registration and SSD-quota checks. On December 11 the authorized
-maximum-native Group 2 rerun started at `7bcd1141` in `gse-research-517101`.
-Its attempt, backup directory and provider deadline are recorded in the
-[GCP runbook](PHASE_3_GCP_RUNNER_RUNBOOK.md#december-11-maximum-native-group-2).
-Use the [existing run](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853)
-to check its execution and independent verification.
+records the registration and SSD-quota checks.
+
+On December 11 the maximum-native Group 2 original at `7bcd1141` completed
+FINAL, BARRIER and cold reopen. Its [hosted replay](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/48751825853/job/150234507970)
+failed while opening the pins file, before the first physical check.
+The full original and guest backup are retained on D and the dedicated VM
+and disks were retired. The native and queue workflows now exercise their
+own reader entry point on the hosted preparation runner before building the
+seed or scheduling the large original. See the [original and replay record](PHASE_3_MAXIMUM_NATIVE_ENTRY.md#complete-original-available-for-independent-replay).
 
 Status: tooling implemented; final-source execution and Phase 3 remain OPEN.
 
