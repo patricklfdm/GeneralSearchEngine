@@ -1,0 +1,77 @@
+{
+  "schema": "gse-v53-local-capacity-231-review-v1",
+  "status": "PASS",
+  "profile": "capacity-231",
+  "scope": "conditional-prefix-storage-continuation",
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "pins": {
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "readerSha256": "5116f2ba0b1a50e5b5f76508656bd966a79a9ccc6cf66c0b206ae512b8f60c8a",
+    "sourceSha256": "cfa728460bdbfa00460254f5032e9287524da063d1d5ba55f3cadb245f7ca36c",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970"
+  },
+  "hostedSeedRun": 48751825853,
+  "hostedSeedArtifactId": 16504165636,
+  "originalJunit": {
+    "className": "io.github.patricklfdm.generalsearch.replication.V53PublicationCapacityTest",
+    "errors": 0,
+    "failures": 0,
+    "method": "lastAdmittedChangeCompletesAcrossReopenedOwnersThenRefusesNewMembershipAndPublishesData",
+    "retries": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "rawFiles": 3101,
+  "rawBytes": 1964253723,
+  "rawInventorySha256": "279a848c31737abb6cc9aeb8d8fab8f6707d4ebb6f788f70dfbb1a1dd00bcbfe",
+  "producerReceiptSha256": "dc2f7d664323890234e8ae0d293c3afb097b2e7d7ea67062ce18260f926a635d",
+  "verificationReceiptSha256": "ddb8b7a6a13cb78b3676977a846df0d54b9718fa63288c74310e1cbeae59f5be",
+  "timings": {
+    "capture": {
+      "exit": 0,
+      "elapsedSeconds": 1122.716
+    },
+    "replay": {
+      "exit": 0,
+      "elapsedSeconds": 1725.866
+    }
+  },
+  "negativeCases": 16,
+  "resourceNegatives": 18,
+  "observations": {
+    "slots": 5,
+    "owners": 3,
+    "campaigns": 2,
+    "callObservations": 93,
+    "ownedObservations": 54
+  },
+  "capacityBoundaryQualified": true,
+  "historicalPrefixQualified": false,
+  "combinedResourcesQualified": false,
+  "phase3Complete": false,
+  "producerArchive": {
+    "name": "producer.tar.gz",
+    "bytes": 692165883,
+    "sha256": "ebca1134e024bc7851769ee3d219893cf309247bdfdfd78a9d8150e99960c017",
+    "verifiedEntries": 12613
+  },
+  "verificationArchive": {
+    "name": "verification.tar.gz",
+    "bytes": 6576,
+    "sha256": "a06fed4a74496c927dca513c37b9213c73422397cf9e2bf797a96a799727114c",
+    "verifiedEntries": 12
+  },
+  "JUnitSeconds": 1084.495,
+  "portableReplay": "PASS",
+  "backupDirectory": "v53-capacity-231-7bcd1141-20261211",
+  "storageOwnerLifetimes": 163,
+  "storageReleaseChanges": 1326,
+  "publicationBoundaries": 165,
+  "sourceRepositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99",
+  "setupFailure": {
+    "mavenExit": 1,
+    "stage": "offline-plugin-resolution-before-JUnit",
+    "logSha256": "e8f10832c61ac90df6cff38aee556bfaec9f23514b35b2b75b7f606ebcf3b7f9"
+  },
+  "hostedWorkloadExecuted": false
+}

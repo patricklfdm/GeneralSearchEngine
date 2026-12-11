@@ -4,7 +4,26 @@ Phase 3 and combined-resource qualification remain **OPEN**. This is a
 conditional-prefix storage continuation, not an execution of the historical
 membership changes or their learner operations.
 
-## Current local full-boundary result
+## December 11 full-boundary execution
+
+The local `capacity-231` history used the source and offline dependencies from
+GitHub preparation artifact `16504165636` at `7bcd1141`. The compiled classes,
+toolchain and reader matched that preparation. From the sealed prefix of
+membership operation 231, the three owners completed the change, refused
+the next RESERVE before submission even after reopen, then published and read
+DATA at application sequence 42.
+
+The single JUnit execution took 1,084.495 s. An independent process replayed
+all five slots and 163 storage-owner lifetimes. It rejected all sixteen
+physical mutations and eighteen resource or close mutations, and accepted a
+relocated copy of the original. The first local Maven invocation had stopped
+before JUnit because its offline mirror ID differed from the downloaded
+repository metadata. Both the setup failure and the completed execution are
+retained. This run covers the continuation from the sealed prefix; the earlier
+230 changes and the maximum-image TCP replacement have separate evidence.
+[Source pins, outcomes and verified D-drive archives](phase3-evidence/capacity-231-7bcd1141.json)
+
+## Earlier local full-boundary result
 
 The complete version-4 `capacity-231` original now passes local recorded-source
 admission, not just the short smoke. One unretried execution on `ed6e4378` took
