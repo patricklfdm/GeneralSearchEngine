@@ -1,6 +1,11 @@
 # Queue resource histories: opt-in parallel execution
 
-Status: **entry implemented; hosted execution and final-source admission pending**.
+Status: **both ordinary histories passed on GitHub at `60ad5a3a`. Final-source admission is open.**
+
+[Run 43867140745, attempt 1](https://github.com/patricklfdm/GeneralSearchEngine/actions/runs/43867140745/attempts/1)
+completed all six jobs successfully on `60ad5a3a776ac58b7d6ae69a33ed5dac9f34babd`,
+including both downloaded replays and the aggregate. That run predates the
+storage-owner and held-buffer validation changes.
 
 The [manual workflow](../../../.github/workflows/v53-queue-resources.yml) exposes
 the two existing source-bound queue qualifications as separate whole histories.
@@ -72,9 +77,8 @@ result strings or local synthetic transport contexts into GitHub execution
 attestation. Independent component peaks must not be added together to claim a
 combined byte maximum.
 
-The [development index](phase3-evidence/queue-hosted-development.json) distinguishes
-synthetic transport/orchestration checks, a local isolated SOURCE execution and
-pending full joint/hosted execution. Historical failures remain retained.
+The [original development index](phase3-evidence/queue-hosted-development.json)
+records the transport checks and the first local isolated SOURCE execution.
 
 The local development transport check completed in 92.295 seconds: preparation
 29.696 seconds, original execution 46.811 seconds, and downloaded original-first
@@ -89,3 +93,21 @@ This was an explicitly local development context and source snapshot; it is not
 a GitHub workflow result, a final-source cohort or execution of the full joint
 experiment. The raw producer, seed, archives, downloaded replay and rejected
 aggregate remain under `target/v53-queue-hosted/local-original/`.
+
+## Local replay with the corrected reader
+
+On December 11, both native JUnit histories ran once from a clean checkout of
+`01ea0be3ff3445d82ef1a509cb0551ca8aee2ef4`. They shared a frozen build and
+used separate workspaces. The isolated SOURCE history recorded 49 attempts
+across six sessions, including one capacity refusal and a successful identical
+retry. In the joint REMOVE history, seven sends occupied the queue and the eighth
+was refused. Both storage observations belonged to `node-1`, with 62,141,613
+queue bytes charged at each event. The history subsequently completed FINAL
+and the stable BARRIER.
+
+Separate verifier processes replayed the original bundles and rejected all
+eight SOURCE and fifteen joint mutations for their expected reasons. Restoring
+the seed and both originals from the D-drive backup reproduced both verifier
+receipts byte for byte. The [local evidence index](phase3-evidence/local-queue-pair-01ea0be3.json)
+records the build, archive and receipt hashes. The maximum-image run and
+final-source hosted cohort have separate acceptance requirements.

@@ -1,0 +1,130 @@
+{
+  "archive": {
+    "bytes": 94201899,
+    "files": 29,
+    "name": "local-queue-originals.zip",
+    "relativeToResearchArchives": "v53-queue-pair-01ea0be3-mv98xhda/local-queue-originals.zip",
+    "sha256": "2585e6696457a73f87ad606a6e93bc40b42505a5aeb08ee0504bf08c8619a559"
+  },
+  "cases": {
+    "queue-completion": {
+      "junit": {
+        "className": "io.github.patricklfdm.generalsearch.replication.V53QueueCompletionQualification",
+        "errors": 0,
+        "failures": 0,
+        "method": "admittedRemoveFinishesAfterRealJointQueuePressure",
+        "retries": 0,
+        "skipped": 0,
+        "tests": 1
+      },
+      "mavenElapsedSeconds": 700.468,
+      "negativeCases": 15,
+      "original": {
+        "capacityRefusals": 1,
+        "combinedMaximumQualified": false,
+        "maximumQueuedBytes": 62142358,
+        "nativeFinalCompleted": true,
+        "phase3Complete": false,
+        "pressureStorage": {
+          "combinedMaximumQualified": false,
+          "phase3Complete": false,
+          "points": [
+            {
+              "afterSequence": 3237,
+              "beforeSequence": 3237,
+              "event": "SEVEN_SENDS_HELD",
+              "eventIndex": 4216,
+              "imageCopies": 4,
+              "inventorySha256": "dc9f6f64a06444d7e3a1e2b248e1eee0f4873281dd66e453cc07a0c2b826fb29",
+              "node": "node-1",
+              "physicalApplicationBytes": 16919968,
+              "physicalBytes": 17110866,
+              "queuedBytes": 62141613,
+              "reservedMetadataBytes": 35820352,
+              "reservedStagingBytes": 16976477
+            },
+            {
+              "afterSequence": 3240,
+              "beforeSequence": 3240,
+              "event": "EIGHTH_SEND_REFUSED",
+              "eventIndex": 4220,
+              "imageCopies": 4,
+              "inventorySha256": "dc9f6f64a06444d7e3a1e2b248e1eee0f4873281dd66e453cc07a0c2b826fb29",
+              "node": "node-1",
+              "physicalApplicationBytes": 16919968,
+              "physicalBytes": 17110866,
+              "queuedBytes": 62141613,
+              "reservedMetadataBytes": 35820352,
+              "reservedStagingBytes": 16976477
+            }
+          ],
+          "sameOwnerStorageObserved": true,
+          "schema": "gse-v53-queue-pressure-storage-v1",
+          "status": "PASS"
+        },
+        "queuePressureQualified": true,
+        "scope": "joint-queue-completion-component-only",
+        "sessions": 4,
+        "status": "PASS"
+      },
+      "originalReplayElapsedSeconds": 46.247,
+      "producerReceiptSha256": "52213a1b3d0018cfa1abb73b8286c5520e16f0eb03bdad195b7e60964bab9cb3",
+      "profile": "joint-queue-final-64mib",
+      "rawArchiveSha256": "92f6ba0ffbd7542b5562db6a2b72bd1e41328d7efe5cc9c6ed11f3129fe989bc",
+      "rawInventorySha256": "3f6b823a4446deef2d936ef69c6b40acdf627d1374e43ddacd93682a5bcc8196",
+      "replayReceiptSha256": "223758bd117a45d1bccb7c7bf9229eecb27ab87276315dfe70343e08f17e3263",
+      "restoredVerifierByteIdentical": true
+    },
+    "source-queue": {
+      "junit": {
+        "className": "io.github.patricklfdm.generalsearch.replication.V53SourceQueueQualification",
+        "errors": 0,
+        "failures": 0,
+        "method": "cachedOriginalChunksRefuseSendThenReleaseAndRetry",
+        "retries": 0,
+        "skipped": 0,
+        "tests": 1
+      },
+      "mavenElapsedSeconds": 46.024,
+      "negativeCases": 8,
+      "original": {
+        "attempts": 49,
+        "capacityRefusals": 1,
+        "combinedResources": false,
+        "maximumQueuedBytes": 61771102,
+        "phase3Complete": false,
+        "queueLimit": 67108864,
+        "recoveredIdenticalRetries": 1,
+        "sessions": 6,
+        "status": "PASS"
+      },
+      "originalReplayElapsedSeconds": 8.837,
+      "producerReceiptSha256": "76ee00c874d39732fef4cbe68db4c4d7ce4e32983363d86674c47e707e77a3eb",
+      "profile": "source-queue-64mib",
+      "rawArchiveSha256": "7b0359b65d06eaa3f961d74abe6cde529d0f259198672a2aea6613c39fefad55",
+      "rawInventorySha256": "777e7e0fa93060c96667fde236236dbdc58a9425ef12d7286ce93886335e7db4",
+      "replayReceiptSha256": "5dcd6448f809e80028016c2932fbda9c56eabca46edba76d1fdddd7a2c316011",
+      "restoredVerifierByteIdentical": true
+    }
+  },
+  "combinedPeakResourcesQualified": false,
+  "context": {
+    "attempt": "1",
+    "kind": "local",
+    "run": "local-queue-01ea0be3",
+    "source": "01ea0be3ff3445d82ef1a509cb0551ca8aee2ef4"
+  },
+  "localOriginalsAndReplaysPassed": true,
+  "maximumImageQueueQualified": false,
+  "phase3Complete": false,
+  "pins": {
+    "buildSha256": "af597adcd08b63a814bceb212660558e548133611a04d67ea99038986d3c18b0",
+    "readerSha256": "fe69b9807555378965b2e79b76cce023e58fde8ae1c52c5e809e1e3c79e32212",
+    "sourceSha256": "ea9e6450587ff370c982ae78a19bf3bb041da8c75b0ba600b6d9b5337bb8bb02",
+    "toolchainSha256": "80cd4062896d01b822816972b545588e7f404945bce71e37d273382e4d5d0970"
+  },
+  "repositorySha256": "df9c1f88b7513ee56db0836faa9fe274a91beb5585715d3acefb6c287f3e5f99",
+  "schema": "gse-v53-local-queue-evidence-index-v1",
+  "seedArchiveSha256": "cfd9e1db41634c6f583e9a9474645fdd334c8230944d23b69adaeba8cfdf4e23",
+  "workflowExecutionAttested": false
+}
