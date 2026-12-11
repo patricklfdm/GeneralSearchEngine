@@ -224,9 +224,16 @@ def original(root, profile, progress=None, *, resource_transitions=False, contro
         for row in rounds:
             for node in native.VOTERS: plans[node,row['index']] = row['recorded'][node],row['published'][node]
     elif profile in ('5-REPLACE','5-REPLACE-required-four'):
+        # Each physical path still counts separately. Only equal immutable payloads
+        # share memory across the independently derived publication plans.
+        payloads = {}
+
+        def retain(files):
+            return {path: payloads.setdefault(raw, raw) for path, raw in files.items()}
+
         def observer(node,index,before,after):
             need((node,index) not in plans, 'publication resources duplicate derivation')
-            plans[node,index] = before,after
+            plans[node,index] = retain(before), retain(after)
         if profile == '5-REPLACE':
             from . import joint_ledger_evidence as joint
             receipt = joint.validate(root,progress,publication_observer=observer)

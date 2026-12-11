@@ -115,6 +115,32 @@ class PublicationResourceEvidenceTest(unittest.TestCase):
             with patch.object(physical,'validate',side_effect=derive),self.assertRaisesRegex(ValueError,reason):
                 r.original(self.root,'5-REPLACE-required-four')
 
+    def test_repeated_publications_retain_paths_without_accumulating_identical_image_bytes(self):
+        from . import required_four_physical as physical
+
+        extent = 128 * 1024
+
+        def original(root, *, publication_observer, **options):
+            for index in range(1, 35):
+                def state(label):
+                    # Separately read copies have different Python identities.
+                    return {'generations': None, 'old.image': b'x' * extent,
+                            'new.image': label * extent, 'ledger': bytes([index])}
+                publication_observer('node-1', index, state(b'x'), state(b'y'))
+            return {'scope': 'independent physical precondition'}
+
+        with patch.object(physical, 'validate', side_effect=original):
+            _, plans = r.original(self.root, '5-REPLACE-required-four',
+                                  bootstrap_source=r.source_policy.BACKUP, wire_layout=r.source_policy.SEGMENTED)
+        buffers = {id(data): len(data) for pair in plans.values() for files in pair
+                   for name, data in files.items() if name.endswith('.image')}
+        self.assertEqual(2 * extent, sum(buffers.values()))
+        self.assertEqual(34, len(plans))
+        for (_, index), (before, after) in plans.items():
+            self.assertEqual({'generations': None, 'old.image': b'x' * extent, 'new.image': b'x' * extent,
+                              'ledger': bytes([index])}, before)
+            self.assertEqual(dict(before, **{'new.image': b'y' * extent}), after)
+
     def test_required_four_physical_failure_cannot_become_resource_acceptance(self):
         from . import required_four_physical as physical
         def failed(root,*,publication_observer):

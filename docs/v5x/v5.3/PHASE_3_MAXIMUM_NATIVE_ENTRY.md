@@ -835,3 +835,22 @@ The complete guest backup was verified on D before the VM, 32 GiB boot disk
 and 1 TiB work disk were retired. The archive directory contains the GitHub
 artifacts, `guest-evidence.sqlite` and `retired.json`. The cloud workflow
 conclusion remains failure for this attempt.
+
+### Publication image retention during local replay
+
+On WSL, replay of the archived original with a 9 GiB address-space limit
+reached physical validation and raised `MemoryError` after 950.6 seconds.
+The publication reader was retaining fresh copies of equal image bytes in
+the before/after maps for successive voters and indices. The corrected
+reader shares byte-equal immutable payloads within one derivation. Each
+owner, path and publication boundary still contributes its own storage charge.
+
+A focused comparison restored the image paths for all 34 certificate-selected
+publications from the D-drive backup and verified them against the producer's
+original file inventory. Under the same 1.25 GiB process limit, the archived
+reader exhausted memory after 18 image reads. The corrected reader retained
+and rechecked all 204 paths, covering 13,690,201,728 logical bytes, with a
+peak resident set of 567,956 KiB. This measurement covers the publication
+maps only. The formal native gate measures a separate child across the
+whole physical replay and its 150 evidence mutations.
+[Scoped measurements and original artifact identity](phase3-evidence/maximum-publication-memory-48751825853.json)

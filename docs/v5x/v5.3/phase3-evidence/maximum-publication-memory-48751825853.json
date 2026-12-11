@@ -1,0 +1,42 @@
+{
+  "run": 48751825853,
+  "attempt": 1,
+  "source": "7bcd1141014a9132c01e3b7ed9a31309a27c2576",
+  "artifactId": 16560975695,
+  "zipSha256": "d744d17447cd64329e21bf2aa1cd4a80e4362828a24e393d014ee47dbe9ca098",
+  "collectionSha256": "cf7fb09155e5ce25c39359130b11802ca4767156d1b1c171b593a7f451e774ae",
+  "scope": "wsl-publication-image-retention-only",
+  "fullNativeQualification": false,
+  "originalReaderSha256": "4b65c8d63ab09ef894e2341b498a6b40dcd4d7d378b174a28732048ff72b01d7",
+  "fixedReaderSha256": "191f4f3a022daf7e5ef0bf1ff1505da17065d82b7015dbbff89ab8c1c9dd5927",
+  "imageSha256": "00c4e3a425872f7f7167f4366f1f1b34499443dcf481667ca212171e1dd5f181",
+  "imageBytes": 67108832,
+  "publications": 34,
+  "appliedPaths": 102,
+  "publishedPaths": 102,
+  "originalPhysicalDiagnostic": {
+    "addressSpaceLimitBytes": 9663676416,
+    "elapsedSeconds": 950.6,
+    "outcome": "MemoryError"
+  },
+  "originalRetention": {
+    "status": "REPRODUCED_MEMORY_ERROR",
+    "scope": "publication-image-retention-only",
+    "reader": "archived",
+    "qualified": false,
+    "objectsRead": 18,
+    "logicalBytesRead": 1207958976,
+    "rssHighWaterKiB": 1288944,
+    "addressSpaceLimitBytes": 1342177280
+  },
+  "fixedRetention": {
+    "status": "PASS",
+    "scope": "publication-image-retention-only",
+    "reader": "fixed",
+    "qualified": false,
+    "objectsRead": 204,
+    "logicalBytesRead": 13690201728,
+    "rssHighWaterKiB": 567956,
+    "addressSpaceLimitBytes": 1342177280
+  }
+}
